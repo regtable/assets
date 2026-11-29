@@ -1,0 +1,489 @@
+{
+  "coordinateSystem": "world-space Three.js Y-up",
+  "modules": [
+    {
+      "file": "back-robot-gallery.glb",
+      "colliders": [
+        {
+          "name": "Gallery | closed back",
+          "min": [
+            -82.6500015258789,
+            0.08000004291534424,
+            -79.92750549316406
+          ],
+          "max": [
+            -76.29999542236328,
+            3.690000057220459,
+            -79.89250183105469
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "name": "Gallery robot 00",
+          "properties": {
+            "interactionId": "Gallery robot 00",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 01",
+          "properties": {
+            "interactionId": "Gallery robot 01",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 02",
+          "properties": {
+            "interactionId": "Gallery robot 02",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 10",
+          "properties": {
+            "interactionId": "Gallery robot 10",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 11",
+          "properties": {
+            "interactionId": "Gallery robot 11",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 12",
+          "properties": {
+            "interactionId": "Gallery robot 12",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 20",
+          "properties": {
+            "interactionId": "Gallery robot 20",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 21",
+          "properties": {
+            "interactionId": "Gallery robot 21",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Gallery robot 22",
+          "properties": {
+            "interactionId": "Gallery robot 22",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "file": "floor-piano.glb",
+      "colliders": [
+        {
+          "name": "Piano | low platform",
+          "min": [
+            -74.68000030517578,
+            0.004999998956918716,
+            -77.40999603271484
+          ],
+          "max": [
+            -73.15999603271484,
+            0.125,
+            -71.48999786376953
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "name": "KEY | white MIDI 48",
+          "properties": {
+            "pianoNote": 48,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 50",
+          "properties": {
+            "pianoNote": 50,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 52",
+          "properties": {
+            "pianoNote": 52,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 53",
+          "properties": {
+            "pianoNote": 53,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 55",
+          "properties": {
+            "pianoNote": 55,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 57",
+          "properties": {
+            "pianoNote": 57,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 59",
+          "properties": {
+            "pianoNote": 59,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 60",
+          "properties": {
+            "pianoNote": 60,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 62",
+          "properties": {
+            "pianoNote": 62,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 64",
+          "properties": {
+            "pianoNote": 64,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 65",
+          "properties": {
+            "pianoNote": 65,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 67",
+          "properties": {
+            "pianoNote": 67,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 69",
+          "properties": {
+            "pianoNote": 69,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 71",
+          "properties": {
+            "pianoNote": 71,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | white MIDI 72",
+          "properties": {
+            "pianoNote": 72,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.018,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 49",
+          "properties": {
+            "pianoNote": 49,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 51",
+          "properties": {
+            "pianoNote": 51,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 54",
+          "properties": {
+            "pianoNote": 54,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 56",
+          "properties": {
+            "pianoNote": 56,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 58",
+          "properties": {
+            "pianoNote": 58,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 61",
+          "properties": {
+            "pianoNote": 61,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 63",
+          "properties": {
+            "pianoNote": 63,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 66",
+          "properties": {
+            "pianoNote": 66,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 68",
+          "properties": {
+            "pianoNote": 68,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "KEY | black MIDI 70",
+          "properties": {
+            "pianoNote": 70,
+            "interaction": "piano.step",
+            "triggerOn": "enter_or_land",
+            "keyTravel": 0.015,
+            "exportable": true
+          }
+        },
+        {
+          "name": "Piano | mode selector pedestal",
+          "properties": {
+            "interaction": "piano.mode",
+            "modes": "free_play,tune_steps",
+            "tune": "Chopsticks",
+            "generationAction": "none",
+            "exportable": true
+          }
+        }
+      ]
+    },
+    {
+      "file": "left-glass-counter.glb",
+      "colliders": [
+        {
+          "name": "Counter | plinth",
+          "min": [
+            -82.93000030517578,
+            0.004999995231628418,
+            -78.29999542236328
+          ],
+          "max": [
+            -82.0300064086914,
+            0.1550000011920929,
+            -72.4000015258789
+          ]
+        },
+        {
+          "name": "Counter | walnut top",
+          "min": [
+            -82.96000671386719,
+            1.1050000190734863,
+            -78.33000183105469
+          ],
+          "max": [
+            -82.0,
+            1.1949999332427979,
+            -72.3699951171875
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "name": "Counter collectible 0",
+          "properties": {
+            "interactionId": "Counter collectible 0",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Counter collectible 1",
+          "properties": {
+            "interactionId": "Counter collectible 1",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Counter collectible 2",
+          "properties": {
+            "interactionId": "Counter collectible 2",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        },
+        {
+          "name": "Counter collectible 3",
+          "properties": {
+            "interactionId": "Counter collectible 3",
+            "generationAction": "undecided",
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "file": "robot-dollhouse.glb",
+      "colliders": [
+        {
+          "name": "Dollhouse | display plinth",
+          "min": [
+            -75.76499938964844,
+            0.019999980926513672,
+            -79.62000274658203
+          ],
+          "max": [
+            -73.51499938964844,
+            0.9399999976158142,
+            -78.12000274658203
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "name": "Dollhouse resident 0",
+          "properties": {
+            "interactionId": "Dollhouse resident 0",
+            "generationAction": "undecided",
+            "prompt": "",
+            "animationLoop": true
+          }
+        },
+        {
+          "name": "Dollhouse resident 1",
+          "properties": {
+            "interactionId": "Dollhouse resident 1",
+            "generationAction": "undecided",
+            "prompt": "",
+            "animationLoop": true
+          }
+        },
+        {
+          "name": "Dollhouse resident 2",
+          "properties": {
+            "interactionId": "Dollhouse resident 2",
+            "generationAction": "undecided",
+            "prompt": "",
+            "animationLoop": true
+          }
+        }
+      ]
+    }
+  ]
+}
