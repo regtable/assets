@@ -1,5 +1,5 @@
 {
-  "version": "bce20080515771ce90ddbd4076393afb915aff5a",
+  "version": "0482903679486f87dc0ad09932791954f20873a4",
   "rooms": [
     6,
     7,
@@ -9,5 +9,5 @@
     16
   ],
   "channelsUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/upper-rooms/76-tv-channels/channels.json",
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@bce20080515771ce90ddbd4076393afb915aff5a/retro-road/sunset-76/upper-rooms/hotel76-upstairs.mjs"
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@0482903679486f87dc0ad09932791954f20873a4/retro-road/sunset-76/upper-rooms/hotel76-upstairs.mjs"
 }
