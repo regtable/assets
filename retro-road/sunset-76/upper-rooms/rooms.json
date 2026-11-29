@@ -22,7 +22,7 @@
       },
       "module": "rooms/room-06.mjs",
       "glb": "rooms/room-06.glb",
-      "eclipseImageUrl": "",
+      "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6459.jpg",
       "colliders": [
         {
           "name": "BED | upholstered platform",
@@ -150,7 +150,7 @@
       },
       "module": "rooms/room-07.mjs",
       "glb": "rooms/room-07.glb",
-      "eclipseImageUrl": "",
+      "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6462.jpg",
       "colliders": [
         {
           "name": "BED | upholstered platform.001",
@@ -278,7 +278,7 @@
       },
       "module": "rooms/room-08.mjs",
       "glb": "rooms/room-08.glb",
-      "eclipseImageUrl": "",
+      "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6464.jpg",
       "colliders": [
         {
           "name": "BED | upholstered platform.002",
@@ -406,7 +406,7 @@
       },
       "module": "rooms/room-14.mjs",
       "glb": "rooms/room-14.glb",
-      "eclipseImageUrl": "",
+      "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6475.jpg",
       "colliders": [
         {
           "name": "BED | upholstered platform.003",
@@ -534,7 +534,7 @@
       },
       "module": "rooms/room-15.mjs",
       "glb": "rooms/room-15.glb",
-      "eclipseImageUrl": "",
+      "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6477.jpg",
       "colliders": [
         {
           "name": "BED | upholstered platform.004",
@@ -662,7 +662,7 @@
       },
       "module": "rooms/room-16.mjs",
       "glb": "rooms/room-16.glb",
-      "eclipseImageUrl": "",
+      "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6494.jpg",
       "colliders": [
         {
           "name": "BED | upholstered platform.005",
