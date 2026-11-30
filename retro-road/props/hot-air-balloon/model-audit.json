@@ -1,0 +1,79 @@
+{
+  "source": "hot-air-balloon(1).glb",
+  "parts": [
+    {
+      "name": "Envelope_Gore_00",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_01",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_02",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_03",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_04",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_05",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_06",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_07",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_08",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_09",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_10",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_11",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_12",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_13",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_14",
+      "vertices": 333
+    },
+    {
+      "name": "Envelope_Gore_15",
+      "vertices": 726
+    },
+    {
+      "name": "Envelope_Gore_16",
+      "vertices": 604
+    },
+    {
+      "name": "Envelope_Gore_17",
+      "vertices": 724
+    }
+  ],
+  "originalBodyPreserved": true,
+  "originalTexturesPreserved": true
+}
