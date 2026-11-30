@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@e6e451cf3f2bd7636ac3a823658766389ccf1dd9/retro-road/props/hot-air-balloon/town.mjs",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/e6e451cf3f2bd7636ac3a823658766389ccf1dd9/retro-road/props/hot-air-balloon/",
+  "sourceCommit": "e6e451cf3f2bd7636ac3a823658766389ccf1dd9",
+  "launch": {
+    "x": -44,
+    "y": 0.01,
+    "z": 12
+  },
+  "model": "supplied hot-air-balloon(1).glb with preserved PBR body and added envelope morphs"
+}
