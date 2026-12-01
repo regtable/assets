@@ -9,3 +9,7 @@
 The local `proceduralGenerator.ts` is a small facade with matching exports. The record-sleeve and clerk dialog wrappers wait for it before mounting their original content, with retry/close controls on failure. SDK generation, React UI and scene geometry remain in Flow.
 
 The module is shared once per page so repeat-avoidance history is shared between both dialogs. Reloading resets that history, as before.
+
+## Upstairs stem-wall gear
+
+`stem-gear.json` holds the 20 studio instrument names/categories/stem prompts, 20 `gear_*` stem crate records (60 variants, colours, tags, banner URLs, crate indices), and crate-to-instrument mapping. Edit these data entries on `main` and reload the space. Existing geometry and click handling stay local. Preserve IDs and the mapping; crateIndex controls ordering. The local loader validates the JSON and startup waits until the gear catalogue is available, with retry on failure.
