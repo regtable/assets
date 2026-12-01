@@ -1,8 +1,8 @@
 {
-  "version": 1,
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@6fadf82d5d71d41d919532db50b0222122e7b503/retro-road/sunset-76/plushie-palace/palace.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/6fadf82d5d71d41d919532db50b0222122e7b503/retro-road/sunset-76/plushie-palace/",
-  "sourceCommit": "6fadf82d5d71d41d919532db50b0222122e7b503",
+  "version": 2,
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@c9a75dbda0aa55c7a93be581488a3ffcaa1c09ed/retro-road/sunset-76/plushie-palace/palace.mjs",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/c9a75dbda0aa55c7a93be581488a3ffcaa1c09ed/retro-road/sunset-76/plushie-palace/",
+  "sourceCommit": "c9a75dbda0aa55c7a93be581488a3ffcaa1c09ed",
   "placement": {
     "room": 10,
     "orientation": "native +X and +Z wings = left and back when looking south from north doorway",
@@ -15,5 +15,11 @@
       -43
     ]
   },
-  "collisions": "collisions.json; cabinet subset only, whole-room aggregate bounds excluded"
+  "collisions": "collisions.json; 67 cabinet-only local boxes, transforms follow cabinet",
+  "placements": {
+    "file": "placement.json",
+    "count": 72,
+    "parent": "centred cabinet GLB scene root",
+    "position": "cabinetLocalPosition"
+  }
 }
