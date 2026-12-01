@@ -1,12 +1,15 @@
 {
-  "version": 1,
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@e6e451cf3f2bd7636ac3a823658766389ccf1dd9/retro-road/props/hot-air-balloon/town.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/e6e451cf3f2bd7636ac3a823658766389ccf1dd9/retro-road/props/hot-air-balloon/",
-  "sourceCommit": "e6e451cf3f2bd7636ac3a823658766389ccf1dd9",
+  "version": 2,
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@f8ffc15630d355dde324e8e9b42f8c2ada7e1442/retro-road/props/hot-air-balloon/town.mjs",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/f8ffc15630d355dde324e8e9b42f8c2ada7e1442/retro-road/props/hot-air-balloon/",
+  "sourceCommit": "f8ffc15630d355dde324e8e9b42f8c2ada7e1442",
   "launch": {
-    "x": -44,
-    "y": 0.01,
-    "z": 12
+    "x": -86,
+    "y": 12.03,
+    "z": -72
   },
-  "model": "supplied hot-air-balloon(1).glb with preserved PBR body and added envelope morphs"
+  "autoLaunchSeconds": 300,
+  "minFireIntervalSeconds": 900,
+  "unmannedFireChance": 0.1,
+  "riderFireChancePerLap": 0.025
 }
