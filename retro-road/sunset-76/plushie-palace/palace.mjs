@@ -2,33 +2,37 @@ import {createBouncingClouds} from './bouncingClouds.mjs';
 export function createPlushiePalaceAssets({THREE,GLTFLoader,assetBase}) {
  const group=new THREE.Group();group.name='PlushiePalace_CabinetAndClouds';
  const clouds=createBouncingClouds(THREE,{ceilingY:5.90});clouds.group.position.set(-78,0,-43);group.add(clouds.group);
- let disposed=false,cabinet=null;const collisionBoxes=[],resources=new Set();
+ let disposed=false,cabinet=null;const collisionBoxes=[],resources=new Set(),loader=new GLTFLoader(),worldBox=new THREE.Box3();
  function collect(root){root.traverse(o=>{if(o.geometry)resources.add(o.geometry);for(const m of [].concat(o.material||[])){resources.add(m);for(const v of Object.values(m))if(v?.isTexture)resources.add(v);}});}
+ function release(){resources.forEach(r=>r.dispose());resources.clear();}
+ async function read(name){const r=await fetch(assetBase+name);if(!r.ok)throw new Error(name+' HTTP '+r.status);return r.json();}
  const ready=(async()=>{
-  const [gltf,response]=await Promise.all([new GLTFLoader().loadAsync(assetBase+'pp_corner_cabinet.glb'),fetch(assetBase+'collisions.json')]);
-  if(!response.ok)throw new Error('Palace collision JSON '+response.status);const collisions=await response.json();cabinet=gltf.scene;collect(cabinet);
-  if(disposed){resources.forEach(r=>r.dispose());resources.clear();return;}
-  // North doorway looks south: +Z is back, +X is the viewer's left.
-  // Supplied model already has its cabinet wings on +X and +Z. Keep rotation/scale.
+  const [gltf,collisions,placement]=await Promise.all([loader.loadAsync(assetBase+'pp_corner_cabinet.glb'),read('collisions.json'),read('placement.json')]);
+  cabinet=gltf.scene;collect(cabinet);if(disposed){release();return;}
   const bounds=new THREE.Box3().setFromObject(cabinet);
-  cabinet.position.x+=-73.08-bounds.max.x;cabinet.position.z+=-38.08-bounds.max.z;cabinet.position.y+=0.005-bounds.min.y;
-  group.add(cabinet);group.updateMatrixWorld(true);
-  // JSON covers the FULL source room, not only this cabinet. Use its cabinet section.
-  // Floor/room-envelope boxes and merged L-shaped AABBs would block empty floor.
-  const list=collisions.colliders,first=list.findIndex(c=>c.name==='Southeast_Corner_Countertop_Slab')-1;
-  const end=list.findIndex((c,i)=>i>first&&c.name==='Cabinet_Door_And_Drawer_Frames')+1;
-  if(first<0||end<=first)throw new Error('Cabinet collider section missing');
-  const offset=cabinet.getObjectByName('Plushie_Palace_Corner_Cabinet').position;
-  for(const c of list.slice(first,end)){
-   const size=c.max.map((v,i)=>v-c.min[i]);
-   if(size[0]>2&&size[2]>2)continue; // Broad AABB of merged L geometry, not solid space.
-   if(size.some(v=>v<=0))continue;
-   const b=new THREE.Box3(new THREE.Vector3(...c.min),new THREE.Vector3(...c.max));
-   b.translate(new THREE.Vector3(cabinet.position.x+offset.x,cabinet.position.y,cabinet.position.z+offset.z));collisionBoxes.push(b);
+  cabinet.position.x+=-73.08-bounds.max.x;cabinet.position.z+=-38.08-bounds.max.z;cabinet.position.y+=.005-bounds.min.y;
+  group.add(cabinet);
+  for(const c of collisions.colliders)collisionBoxes.push(new THREE.Box3(new THREE.Vector3(...c.min),new THREE.Vector3(...c.max)));
+  // Identity child of the centred GLB SCENE root, not its internally offset cabinet node.
+  const shelves=new THREE.Group();shelves.name='PlushiePalace_ShelfPlushies';cabinet.add(shelves);
+  const templates=new Map();
+  await Promise.all(Object.entries(placement.assets).map(async([key,asset])=>{
+   try{const gltf=await loader.loadAsync(asset.modelUrl),model=gltf.scene;collect(model);
+    model.traverse(o=>{if(!o.isMesh||!o.material)return;const convert=m=>{const basic=new THREE.MeshBasicMaterial({map:m.map||null,color:m.color?.clone()||0xffffff,alphaMap:m.alphaMap||null,transparent:!!m.transparent,opacity:m.opacity??1,side:THREE.DoubleSide,fog:false});resources.add(basic);return basic;};o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);});
+    templates.set(key,model);
+   }catch(error){if(!disposed)console.error('Plushie model failed: '+key,error);}
+  }));
+  if(disposed){release();return;}
+  for(const item of placement.placements){
+   const template=templates.get(item.asset);if(!template)continue;
+   const model=template.clone(true),box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3()),scale=item.targetHeight/(size.y||1);
+   model.scale.setScalar(scale);model.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
+   const wrapper=new THREE.Group();wrapper.name=item.id;wrapper.userData={plushieName:item.name,asset:item.asset,bay:item.bay,tier:item.tier,copy:item.copy};wrapper.position.fromArray(item.cabinetLocalPosition);wrapper.rotation.set(...item.rotation,item.rotationOrder||'XYZ');wrapper.add(model);shelves.add(wrapper);
   }
- })().catch(error=>{if(!disposed)console.error('Plushie Palace cabinet failed to load',error);});
+  group.updateMatrixWorld(true);
+ })().catch(error=>{if(!disposed)console.error('Plushie Palace assets failed to load',error);});
  return {group,ready,update(dt){if(!disposed&&group.visible&&group.parent?.visible)clouds.update(Math.max(0,Math.min(.1,Number.isFinite(dt)?dt:0)));},
-  checkCollision(candidate,current,r=.35){if(disposed)return false;return collisionBoxes.some(b=>candidate.y> b.min.y&&candidate.y-2<b.max.y&&candidate.x>b.min.x-r&&candidate.x<b.max.x+r&&candidate.z>b.min.z-r&&candidate.z<b.max.z+r);},
-  dispose(){if(disposed)return;disposed=true;group.removeFromParent();clouds.dispose();resources.forEach(r=>r.dispose());resources.clear();collisionBoxes.length=0;}
+  checkCollision(candidate,current,r=.35){if(disposed||!cabinet)return false;cabinet.updateWorldMatrix(true,false);return collisionBoxes.some(box=>{worldBox.copy(box).applyMatrix4(cabinet.matrixWorld);return candidate.y>worldBox.min.y&&candidate.y-2<worldBox.max.y&&candidate.x>worldBox.min.x-r&&candidate.x<worldBox.max.x+r&&candidate.z>worldBox.min.z-r&&candidate.z<worldBox.max.z+r;});},
+  dispose(){if(disposed)return;disposed=true;group.removeFromParent();clouds.dispose();release();collisionBoxes.length=0;}
  };
 }
