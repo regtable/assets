@@ -10,7 +10,7 @@ export function createIncidentTrip(bayX,target){
   update(dt,doorOpen){
    dt=Number.isFinite(dt)?Math.max(0,Math.min(.1,dt)):0;let travelled=0;
    if(phase==='done')return 0;
-   if(phase==='spray'){hold+=dt;if(released||hold>45){phase='return';route=[{x:-44,z:-29},{x:bayX,z:-29},{x:bayX,z:-24},{x:bayX,z:-13.5}];point=0;}return 0;}
+   if(phase==='spray'){hold+=dt;if(released){phase='return';route=[{x:-44,z:-29},{x:bayX,z:-29},{x:bayX,z:-24},{x:bayX,z:-13.5}];point=0;}return 0;}
    if(!doorOpen&&((phase==='depart'&&pose.z>-26)||(phase==='return'&&point>=2)))return 0;
    let budget=dt*(phase==='return'&&point>=2?2.3:5);
    while(budget>0&&point<route.length){const t=route[point],dx=t.x-pose.x,dz=t.z-pose.z,d=Math.hypot(dx,dz),step=Math.min(budget,d);if(d>.001){pose.x+=dx/d*step;pose.z+=dz/d*step;let yaw=Math.atan2(-dx,-dz);if(phase==='return'&&point>=2)yaw+=Math.PI;let diff=Math.atan2(Math.sin(yaw-pose.yaw),Math.cos(yaw-pose.yaw));pose.yaw+=Math.max(-dt*2.8,Math.min(dt*2.8,diff));}travelled+=step;budget-=step;if(d<=step+.001)point++;}

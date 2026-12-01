@@ -23,8 +23,8 @@ if(uBurn>.01 && grain<uBurn*.88)discard;
  const ropeGeo=new THREE.BufferGeometry(),ropeData=new Float32Array(8*3);ropeGeo.setAttribute('position',new THREE.BufferAttribute(ropeData,3));const ropeMat=new THREE.LineBasicMaterial({color:0x9b8054});const ropes=new THREE.LineSegments(ropeGeo,ropeMat);root.add(ropes);
  const glow=new THREE.PointLight(0xffa83d,0,14,2);root.add(glow);glow.position.set(0,3.4,0);
  const v=new THREE.Vector3();
- function resetPieces(){for(const p of pieces.values()){p.position.set(0,0,0);p.rotation.set(0,0,0);p.velocity.set(0,0,0);p.spin.set(0,0,0);}for(const o of envelopes){o.position.copy(o.userData.restPosition);o.rotation.copy(o.userData.restRotation);}burnUniform.value=0;effects.clear();}
- function fracture(style){wreckStyle=style;for(const p of pieces.values()){const a=p.index/24*Math.PI*2;p.velocity.set(Math.cos(a)*(style==='fragment'?3.3:.5),style==='fragment'?3+Math.random()*3:0,Math.sin(a)*(style==='fragment'?3.3:.5));p.spin.set((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.8);}}
+ function resetPieces(){for(const p of pieces.values()){p.position.set(0,0,0);p.rotation.set(0,0,0);p.velocity.set(0,0,0);p.spin.set(0,0,0);}for(const o of envelopes){o.visible=true;o.position.copy(o.userData.restPosition);o.rotation.copy(o.userData.restRotation);}burnUniform.value=0;effects.clear();}
+ function fracture(){for(const o of envelopes)o.visible=false;}
  function ropeUpdate(inflation,fallen){
   let k=0;
   for(const [x,z]of [[-.78,-.55],[.78,-.55],[.78,.55],[-.78,.55]]){
@@ -54,17 +54,13 @@ if(uBurn>.01 && grain<uBurn*.88)discard;
    for(const o of envelopes){
     if(o.morphTargetInfluences){o.morphTargetInfluences[o.morphTargetDictionary.Collapsed]=collapsed;o.morphTargetInfluences[o.morphTargetDictionary.SideInflated]=side;}
     const piece=o.userData.piece;
-    if(crashed){
-     // Integrate once per gore; load tape shares that gore's rigid fragment pose.
-     if(piece.frame!==clothFrame){piece.frame=clothFrame;piece.velocity.y-=9.81*dt;piece.position.addScaledVector(piece.velocity,dt);const floor=-.08;if(piece.position.y<floor){piece.position.y=floor;piece.velocity.y=Math.abs(piece.velocity.y)*.16;piece.velocity.x*=.96;piece.velocity.z*=.96;}piece.rotation.addScaledVector(piece.spin,dt);}
-     o.position.copy(o.userData.restPosition).add(piece.position);o.rotation.set(o.userData.restRotation.x+piece.rotation.x,o.userData.restRotation.y+piece.rotation.y,o.userData.restRotation.z+piece.rotation.z);
-    }else if(s.phase!=='collapsed'){
+    if(crashed){o.visible=false;    }else if(s.phase!=='collapsed'){
      o.position.copy(o.userData.restPosition);o.position.x+=Math.sin(age*2+piece.index*.8)*.025*(1-collapsed);o.position.z+=Math.cos(age*1.7+piece.index)*.025*(1-collapsed);
     }
     o.material.transparent=fade<1;o.material.opacity=fade;
    }clothFrame++;
    ropeUpdate(s.inflation,crashed);ropes.visible=!crashed;
-   const burnerOn=['inflating','ascending','circling'].includes(s.phase)&&(s.phase!=='circling'||Math.sin(age*1.4)>.15);
+   const burnerOn=['inflating','ascending','circling','landing'].includes(s.phase)&&(s.phase!=='circling'||Math.sin(age*1.4)>.15);
    glow.intensity=burnerOn?8+Math.sin(age*39)*2:0;
    const burner=burnerOn?root.localToWorld(v.set(0,3.05,0)).clone():null;
    const firePosition=burning?{x:p.x,y:p.y+(s.phase==='burning'?10:0),z:p.z,radius:s.phase==='burning'?5.7:3,height:s.phase==='burning'?6:0}:null;

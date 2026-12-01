@@ -12,7 +12,7 @@ export async function createFleet(group,loader){
  function dispatch(i){if(!disposed&&Number.isInteger(i)&&models[i]&&active!==i&&!queue.includes(i)&&!(i===1&&incidents.length))queue.push(i);}
  const onDispatch=e=>dispatch(e.detail?.vehicle==='pickup'?0:e.detail?.vehicle==='pump'?1:e.detail?.vehicle);
  const onIncident=e=>{const d=e.detail;if(disposed||!d?.id||!d.target||![d.target.x,d.target.y,d.target.z].every(Number.isFinite)||known.has(d.id))return;known.add(d.id);incidents.push({id:d.id,target:{...d.target}});if(known.size>32)known.delete(known.values().next().value);window.dispatchEvent(new CustomEvent('balloon-fire-status',{detail:{id:d.id,phase:'queued'}}));};
- const onRelease=e=>{if(e.detail?.id===incident?.id)trip?.release?.();};
+ const onRelease=e=>{const id=e.detail?.id;if(id===incident?.id)trip?.release?.();for(let i=incidents.length-1;i>=0;i--)if(incidents[i].id===id){incidents.splice(i,1);known.delete(id);}};
  window.addEventListener('fire-dispatch',onDispatch);window.addEventListener('balloon-fire-request',onIncident);window.addEventListener('balloon-fire-release',onRelease);
  return {
   dispatch,needsDoor:i=>active===i&&!!trip?.needsDoor,
@@ -25,7 +25,7 @@ export async function createFleet(group,loader){
    if(audible){siren.volume=.3/(1+(distance/12)**2);siren.muted=false;if(siren.paused)siren.play().catch(()=>{});}else silence();
    if(incident&&trip.arrived&&!announced){announced=true;emit('arrived');}
    if(incident&&trip.spraying)emit('spraying',{hose:{from:{x:p.x,y:3,z:p.z},to:{x:incident.target.x,y:incident.target.y+1,z:incident.target.z}}});
-   if(trip.done){emit('home');m.position.set(xs[i],.015,-13.5);m.rotation.y=0;m.visible=true;beacons[i].forEach(b=>b.material.emissiveIntensity=0);active=-1;trip=null;incident=null;silence();}
+   if(trip.done){emit('home');if(incident)known.delete(incident.id);m.position.set(xs[i],.015,-13.5);m.rotation.y=0;m.visible=true;beacons[i].forEach(b=>b.material.emissiveIntensity=0);active=-1;trip=null;incident=null;silence();}
   },
   dispose(){if(disposed)return;disposed=true;silence();siren.removeAttribute('src');siren.load();document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('fire-dispatch',onDispatch);window.removeEventListener('balloon-fire-request',onIncident);window.removeEventListener('balloon-fire-release',onRelease);const resources=new Set();models.forEach(m=>{group.remove(m);m.traverse(o=>{if(o.geometry)resources.add(o.geometry);for(const mat of [].concat(o.material||[])){resources.add(mat);for(const v of Object.values(mat))if(v?.isTexture)resources.add(v);}});});resources.forEach(r=>r.dispose());queue.length=0;incidents.length=0;}
  };
