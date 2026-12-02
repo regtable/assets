@@ -1,0 +1,115 @@
+import bpy,math,json,bmesh
+from pathlib import Path
+from mathutils import Vector,Quaternion
+OUT=Path(__file__).resolve().parent
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+scene=bpy.context.scene;scene.unit_settings.system='METRIC'
+root=bpy.data.collections.new('REGGIES ROBOTS | game coordinates');scene.collection.children.link(root)
+def collection(name):
+ c=bpy.data.collections.new(name);root.children.link(c);return c
+ref=collection('REFERENCE ONLY | existing room | NEVER EXPORT');ref.hide_render=False
+cols={k:collection('EXPORT | '+k) for k in ['back robot gallery','left glass counter','floor piano','robot dollhouse']}
+preview=collection('PREVIEW ONLY | lights and camera');marks=collection('REFERENCE ONLY | tesseract and circulation')
+def mat(name,c,metal=0,rough=.45,alpha=1):
+ m=bpy.data.materials.new(name);m.diffuse_color=(*c,alpha);m.use_nodes=True
+ n=m.node_tree.nodes.get('Principled BSDF');n.inputs['Base Color'].default_value=(*c,alpha);n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough;n.inputs['Alpha'].default_value=alpha
+ if alpha<1:n.inputs['Transmission Weight'].default_value=.75
+ return m
+black=mat('Black lacquer',(.018,.022,.026),.25,.28);gold=mat('Antique brass',(.53,.32,.085),.75,.27)
+wood=mat('Warm walnut',(.13,.055,.027),0,.38);white=mat('Ivory piano keys',(.88,.85,.72),0,.27)
+blue=mat('Robot enamel teal',(.055,.28,.32),.4,.29);red=mat('Robot enamel red',(.5,.055,.035),.3,.3)
+steel=mat('Brushed steel',(.34,.37,.4),.8,.35);glass=mat('Display cabinet glass',(.65,.84,.86),0,.08,.22)
+wall=mat('REFERENCE existing wall',(.11,.095,.08));floor=mat('REFERENCE existing floor',(.12,.09,.06));eye=mat('Warm robot eyes',(.9,.57,.08),.1,.25)
+def move(o,col):
+ for c in list(o.users_collection):c.objects.unlink(o)
+ col.objects.link(o)
+def box(name,x,y,z,w,h,d,m,col,bevel=.015,parent=None):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=(x,-z,y));o=bpy.context.object;o.name=name;o.dimensions=(w,d,h)
+ bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+ if bevel:
+  mod=o.modifiers.new('Rounded manufactured edges','BEVEL');mod.width=min(bevel,min(w,h,d)*.23);mod.segments=3;bpy.ops.object.modifier_apply(modifier=mod.name)
+ o.data.materials.append(m);move(o,col)
+ if parent:o.parent=parent
+ if col==ref:o['referenceOnly']=True;o.hide_select=True
+ return o
+def empty(name,col,x,y,z):
+ bpy.ops.object.empty_add(type='PLAIN_AXES',location=(x,-z,y));o=bpy.context.object;o.name=name;move(o,col);return o
+# Exact interior reference faces from sunset76.ts. No room shell is exported.
+box('REF | floor',-78,-.04,-75.04,10,.09,9.92,floor,ref,0)
+box('REF | north wall',-78,2.95,-80.03,10,5.9,.08,wall,ref,0)
+box('REF | west wall',-83.035,2.95,-75.075,.08,5.9,9.85,wall,ref,0)
+east=box('REF | east wall (hide for overview)',-72.965,2.95,-75.075,.08,5.9,9.85,wall,ref,0);east.hide_render=True
+for x in [-81.5,-74.5]:
+ o=box('REF | entrance flank',x,2.95,-70.08,3,5.9,.16,wall,ref,0);o.hide_render=True
+box('REF | entrance header',-78,4.95,-70.08,4,1.9,.16,wall,ref,0).hide_render=True
+for x in [-79,-77]:
+ o=box('REF | sliding door closed',x,2,-70.08,2,4,.04,wood,ref,0);o.display_type='WIRE';o.hide_render=True
+ceiling=box('REF | ceiling hidden for editing',-78,5.94,-75.04,10,.08,9.92,wall,ref,0);ceiling.hide_render=True;ceiling.hide_set(True)
+# Back-wall gallery: three wide bays, three display tiers, continuous butt-jointed shelves.
+c=cols['back robot gallery'];x0=-82.65;x1=-76.3
+for y in [.12,1.25,2.45,3.65]:box('Gallery | walnut shelf',(x0+x1)/2,y,-79.57,x1-x0,.08,.64,wood,c)
+for i in range(4):
+ x=x0+i*(x1-x0)/3
+ for bottom,top in [(.16,1.21),(1.29,2.41),(2.49,3.61)]:box('Gallery | fitted brass upright',x,(bottom+top)/2,-79.57,.055,top-bottom,.64,gold,c)
+box('Gallery | closed back',(x0+x1)/2,1.885,-79.91,x1-x0,3.61,.035,black,c)
+# Left wall counter with low transparent fronts, two shelves, substantial slab top.
+c=cols['left glass counter'];box('Counter | plinth',-82.48,.08,-75.35,.9,.15,5.9,black,c)
+box('Counter | walnut top',-82.48,1.15,-75.35,.96,.09,5.96,wood,c)
+for z in [-78.3,-76.825,-75.35,-73.875,-72.4]:box('Counter | end/divider',-82.48,.61,z,.9,1.04,.04,gold,c)
+for y in [.19,.62]:box('Counter | inner shelf',-82.48,y,-75.35,.83,.035,5.86,wood,c)
+box('Counter | wall backing',-82.91,.65,-75.35,.035,1.02,5.9,black,c)
+for z in [-77.56,-76.09,-74.61,-73.14]:
+ box('Counter | glass display front',-82.015,.66,z,.012,.91,1.42,glass,c,.001)
+# Walk-on keyboard on east side, with 25 individually identified solid keys.
+c=cols['floor piano'];box('Piano | low platform',-73.92,.065,-74.45,1.52,.12,5.92,black,c,.035)
+notes=[48,50,52,53,55,57,59,60,62,64,65,67,69,71,72];start=-77.30;step=.38
+for i,note in enumerate(notes):
+ o=box('KEY | white MIDI '+str(note),-74.035,.14,start+(i+.5)*step,1.23,.08,step-.009,white,c,.009)
+ o['pianoNote']=note;o['interaction']='piano.step';o['triggerOn']='enter_or_land';o['keyTravel']=.018
+for i,note in [(0,49),(1,51),(3,54),(4,56),(5,58),(7,61),(8,63),(10,66),(11,68),(12,70)]:
+ o=box('KEY | black MIDI '+str(note),-73.77,.205,start+(i+1)*step,.70,.065,.21,black,c,.009)
+ o['pianoNote']=note;o['interaction']='piano.step';o['triggerOn']='enter_or_land';o['keyTravel']=.015
+control=box('Piano | mode selector pedestal',-74.2,.64,-71.18,.5,1.15,.36,wood,c,.035)
+control['interaction']='piano.mode';control['modes']='free_play,tune_steps';control['tune']='Chopsticks';control['generationAction']='none'
+# Dollhouse: back-right, separate from keyboard. Two furnished open-front levels.
+c=cols['robot dollhouse'];box('Dollhouse | display plinth',-74.64,.48,-78.87,2.25,.92,1.5,wood,c,.035)
+for y in [.98,1.78,2.58]:box('Dollhouse | floor',-74.64,y,-78.87,2.12,.055,1.37,wood,c)
+for x in [-75.68,-73.60]:box('Dollhouse | side wall',x,1.8,-78.87,.05,1.64,1.37,white,c)
+box('Dollhouse | back wall',-74.64,1.8,-79.54,2.12,1.64,.045,white,c)
+box('Dollhouse | room divider',-74.64,1.8,-79.1,.045,1.6,.9,wood,c)
+for side in [-1,1]:
+ o=box('Dollhouse | pitched roof',-74.64+side*.56,2.91,-78.87,1.3,.065,1.5,red,c);o.rotation_euler.y=side*math.radians(29)
+for x,y in [(-75.18,1.03),(-74.1,1.83)]:
+ box('Dollhouse | tiny table',x,y+.15,-79.12,.32,.03,.23,wood,c,.004)
+ for dx in [-.12,.12]:box('Dollhouse | table leg',x+dx,y+.07,-79.12,.025,.14,.18,gold,c,.003)
+scene.frame_start=1;scene.frame_end=120;scene.frame_set(1)
+for x,y,z,name in [(-78,1,-75.8,'TESSERACT RESERVED | 2m clearance'),(-78,.05,-71.2,'ENTRY KEEP CLEAR')]:
+ e=empty(name,marks,x,y,z);e.empty_display_type='CUBE';e.empty_display_size=1;e['referenceOnly']=True
+# Explicit collision ownership: frames/keyboards have simple platform boxes; small robots nonblocking.
+for c in cols.values():
+ for o in c.objects:
+  if o.type=='MESH':o['exportable']=True
+ for o in c.objects:
+  if o.type=='MESH' and any(k in o.name for k in ['plinth','platform','walnut top','closed back']):o['collision']=True
+bad=[]
+for c in cols.values():
+ for o in c.objects:
+  if o.type!='MESH':continue
+  bm=bmesh.new();bm.from_mesh(o.data)
+  if any(not e.is_manifold for e in bm.edges):bad.append(o.name)
+  bm.free()
+assert not bad,bad
+scene.world.color=(.16,.16,.16);scene.render.engine='CYCLES';scene.cycles.samples=24
+for at,energy,size in [((-78,75,5.5),1600,7),((-78,70,4),1300,6)]:
+ bpy.ops.object.light_add(type='AREA',location=at);o=bpy.context.object;o.data.energy=energy;o.data.shape='DISK';o.data.size=size;move(o,preview)
+ o.rotation_euler=(Vector((-78,75,1.5))-o.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.camera_add(location=(-70,66.7,10.8));cam=bpy.context.object;move(cam,preview);cam.rotation_euler=(Vector((-78,75,1.5))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.type='ORTHO';cam.data.ortho_scale=15;scene.camera=cam
+scene.render.resolution_x=1400;scene.render.resolution_y=1100;scene.render.resolution_percentage=100
+bpy.ops.object.select_all(action='DESELECT')
+for a in bpy.context.screen.areas:
+ if a.type=='VIEW_3D':a.spaces.active.region_3d.view_location=(-78,75,1.5);a.spaces.active.region_3d.view_distance=16
+text=bpy.data.texts.new('README | room workflow');text.write('Reggies Robots, room 2. Game bounds X -83..-73, Z -80..-70.16; floor Y .005, ceiling 5.90. Blender = (game X,-game Z,game Y). Export collections only; reference architecture and preview lights/camera never export. Keys have MIDI metadata, not a wired audio runtime. Display shelves and dollhouse are empty, reserved for replacement robots. Spark actors and their piano duet are supplied externally. Run export_room.py for four world-position GLBs and a collision/interaction manifest. Keep 360-mode host logic in the space; shell is not replaced.\n')
+OUT.joinpath('model-audit.json').write_text(json.dumps({'nonManifoldMeshes':bad,'meshCount':sum(o.type=='MESH' for c in cols.values() for o in c.objects),'keys':25,'worldOrigin':[-78,.005,-75.04],'gameIntegration':'not applied'},indent=2))
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'reggies-robots-in-situ.blend'))
+scene.render.filepath=str(OUT/'layout-preview.png');bpy.ops.render.render(write_still=True)
+print('REGGIES ROBOTS IN-SITU LAYOUT CREATED')

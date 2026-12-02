@@ -4,7 +4,7 @@ import {batchStaticMeshes} from './static-batching.mjs';
 
 export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
   const group=new THREE.Group();group.name="Reggie’s Robots | furniture and walk-on piano";
-  const piano=createStepPiano(),loader=new GLTFLoader(),mixers=[],keys=[],obstacles=[];
+  const piano=createStepPiano(),loader=new GLTFLoader(),keys=[],obstacles=[];
   const loads=new Map(),controllers=new Map(),ownedGeometries=new Set(),ownedMaterials=new Set(),ownedTextures=new Set();
   let disposed=false,active=false,elapsed=0,lastPlayer=null,lastKey=null,modeSign=null,modeContext=null,modeTexture=null,duetSign=null,duetContext=null,duetTexture=null;
   const inside=p=>p.x>-82.995&&p.x<-73.005&&p.z>-79.99&&p.z<-70.16&&p.y>.5&&p.y<5.9;
@@ -31,7 +31,6 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
     });
     const exclude=new Set();root.traverse(o=>{if(o.userData?.pianoNote!==undefined||o.userData?.interaction)exclude.add(o);});
     batchStaticMeshes(THREE,root,{exclude});
-    if(gltf.animations?.length){const mixer=new THREE.AnimationMixer(root);for(const clip of gltf.animations)mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity).play();mixers.push(mixer);}
     if(item.file==='floor-piano.glb')textSign(root);
   })).then(()=>{keys.sort((a,b)=>b.box.max.y-a.box.max.y);});
   const duet=createRobotPianoDuet({THREE,group,piano,keys});
@@ -59,8 +58,7 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
       if(active&&!flying){const surface=key?key.box.max.y:.005;if(player.y<3)player.y=surface+2;}
       if(key&&key!==lastKey&&!duet.playing){piano.strike(key.note);}lastKey=key;
       for(const k of keys){k.down=THREE.MathUtils.lerp(k.down,(k===key||duet.keyDown(k.note))?1:0,Math.min(1,delta*18));k.mesh.position.copy(k.base);k.mesh.position.y-=k.down*k.travel;}
-      for(const mixer of mixers)mixer.update(Math.min(delta,.1));
     },
-    dispose(){if(disposed)return;disposed=true;duet.dispose();piano.dispose();mixers.forEach(m=>m.stopAllAction());for(const root of loads.values())release(root);ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());ownedTextures.forEach(t=>t.dispose());group.removeFromParent();group.clear();}
+    dispose(){if(disposed)return;disposed=true;duet.dispose();piano.dispose();for(const root of loads.values())release(root);ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());ownedTextures.forEach(t=>t.dispose());group.removeFromParent();group.clear();}
   };
 }

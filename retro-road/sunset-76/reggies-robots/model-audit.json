@@ -1,11 +1,12 @@
 {
   "nonManifoldMeshes": [],
-  "meshCount": 250,
+  "meshCount": 74,
   "keys": 25,
   "worldOrigin": [
     -78,
     0.005,
     -75.04
   ],
-  "gameIntegration": "not applied"
+  "placeholderRobots": 0,
+  "removedRobotInstances": 16
 }
