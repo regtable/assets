@@ -1,17 +1,18 @@
+import {CHOPSTICKS_EVENTS} from './chopsticks-score.mjs';
 // Local, polyphonic percussive piano voice. No SDK calls, background music or global click handlers.
 export function createStepPiano({ AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext } = {}) {
   let context=null,master=null,disposed=false,muted=false,mode='free_play',cursor=0;
   const voices=new Set();
-  const phrase=[...[...Array(6)].map(()=>[65,67]),...[...Array(6)].map(()=>[64,67]),...[...Array(6)].map(()=>[62,71]),...[...Array(6)].map(()=>[60,72]),...[...Array(6)].map(()=>[62,71]),...[...Array(6)].map(()=>[64,67]),...[...Array(6)].map(()=>[65,67])];
+  const beats=new Map();for(const e of CHOPSTICKS_EVENTS){if(!beats.has(e.beat))beats.set(e.beat,[]);beats.get(e.beat).push(...e.notes);}const phrase=[...beats.values()].map(notes=>[...new Set(notes)]);
   function ensure(){
     if(disposed||!AudioContextClass)return false;
     if(!context){context=new AudioContextClass();master=context.createGain();master.gain.value=muted?0:.35;master.connect(context.destination);}
     return true;
   }
   function unlock(){if(!ensure())return Promise.resolve(false);return context.resume().then(()=>!disposed&&context.state==='running').catch(()=>false);}
-  function note(midi){
+  function note(midi,delay=0){
     if(disposed||muted||!context||context.state!=='running')return false;
-    const t=context.currentTime,f=440*2**((midi-69)/12);
+    const t=context.currentTime+Math.max(0,delay),f=440*2**((midi-69)/12);
     // Decaying partials and slight inharmonicity create a struck-string timbre.
     for(const [multiple,level,decay]of [[1,.52,1.5],[2,.23,.85],[3,.12,.5],[4,.055,.32]]){
       if(voices.size>=48){const v=voices.values().next().value;v.stop();voices.delete(v);}
@@ -23,6 +24,8 @@ export function createStepPiano({ AudioContextClass = globalThis.AudioContext ||
   }
   return {
     unlock,
+    get now(){return context?.currentTime??0;},
+    playNotes(notes,delay=0){for(const midi of notes)note(midi,delay);},
     get mode(){return mode;},
     toggleMode(){mode=mode==='free_play'?'tune_steps':'free_play';cursor=0;return mode;},
     strike(midi){if(disposed||muted||!context||context.state!=='running')return [];const notes=mode==='free_play'?[midi]:phrase[cursor++%phrase.length];for(const n of notes)note(n);return notes;},

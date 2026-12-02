@@ -1,4 +1,5 @@
 import {createStepPiano} from './piano.mjs';
+import {createRobotPianoDuet} from './robot-piano-duet.mjs';
 import {batchStaticMeshes} from './static-batching.mjs';
 
 export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
@@ -31,9 +32,11 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
     if(gltf.animations?.length){const mixer=new THREE.AnimationMixer(root);for(const clip of gltf.animations)mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity).play();mixers.push(mixer);}
     if(item.file==='floor-piano.glb')textSign(root);
   })).then(()=>{keys.sort((a,b)=>b.box.max.y-a.box.max.y);});
+  const duet=createRobotPianoDuet({THREE,group,piano,keys});
   function keyAt(p){return keys.find(k=>p.x>=k.box.min.x&&p.x<=k.box.max.x&&p.z>=k.box.min.z&&p.z<=k.box.max.z)||null;}
   return {
     group,ready,
+    toggleRobotPerformance(){if(lastPlayer&&inside(lastPlayer))duet.toggle();},
     handleGesture(player){if(inside(player))void piano.unlock();},
     handleClick(object){
       if(!lastPlayer||!inside(lastPlayer))return false;
@@ -45,14 +48,16 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
     checkCollision(candidate,current,r=.35){if(disposed||candidate.y>5.9||current.y>5.9)return false;const feet=candidate.y-2;return obstacles.some(b=>candidate.y>b.min.y&&feet<b.max.y&&candidate.x>=b.min.x-r&&candidate.x<=b.max.x+r&&candidate.z>=b.min.z-r&&candidate.z<=b.max.z+r);},
     update(delta,player,{flying=false,muted=false}={}){
       lastPlayer=player;elapsed+=Math.max(0,Math.min(delta,.1));const wasActive=active;active=inside(player);piano.setMuted(muted||!active);
-      if(wasActive&&!active){piano.stop();lastKey=null;}
+      if(wasActive&&!active){duet.stop();piano.stop();lastKey=null;}
+      if(muted)duet.stop();
+      duet.update(Math.min(delta,.1));
       const key=active&&!flying?keyAt(player):null;
       // The keyboard is a shallow walkable surface, not a blocking hull.
       if(active&&!flying){const surface=key?key.box.max.y:.005;if(player.y<3)player.y=surface+2;}
-      if(key&&key!==lastKey){piano.strike(key.note);}lastKey=key;
-      for(const k of keys){k.down=THREE.MathUtils.lerp(k.down,k===key?1:0,Math.min(1,delta*18));k.mesh.position.copy(k.base);k.mesh.position.y-=k.down*k.travel;}
+      if(key&&key!==lastKey&&!duet.playing){piano.strike(key.note);}lastKey=key;
+      for(const k of keys){k.down=THREE.MathUtils.lerp(k.down,(k===key||duet.keyDown(k.note))?1:0,Math.min(1,delta*18));k.mesh.position.copy(k.base);k.mesh.position.y-=k.down*k.travel;}
       for(const mixer of mixers)mixer.update(Math.min(delta,.1));
     },
-    dispose(){if(disposed)return;disposed=true;piano.dispose();mixers.forEach(m=>m.stopAllAction());for(const root of loads.values())release(root);ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());ownedTextures.forEach(t=>t.dispose());group.removeFromParent();group.clear();}
+    dispose(){if(disposed)return;disposed=true;duet.dispose();piano.dispose();mixers.forEach(m=>m.stopAllAction());for(const root of loads.values())release(root);ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());ownedTextures.forEach(t=>t.dispose());group.removeFromParent();group.clear();}
   };
 }
