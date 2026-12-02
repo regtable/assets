@@ -1,7 +1,7 @@
 {
-  "version": "ac2bee5334d2ed2308b8ba8a809d10855df12a15",
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@ac2bee5334d2ed2308b8ba8a809d10855df12a15/retro-road/sunset-76/reggies-robots/room.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/6a11534846d6390891a3d003200e27341250f2d8/retro-road/sunset-76/reggies-robots/",
+  "version": "d00d71d3941fa0ca83f5af92814855867f2bd129",
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@d00d71d3941fa0ca83f5af92814855867f2bd129/retro-road/sunset-76/reggies-robots/room.mjs",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/d00d71d3941fa0ca83f5af92814855867f2bd129/retro-road/sunset-76/reggies-robots/",
   "coordinateSystem": "world-space Three.js Y-up",
   "modules": [
     {
@@ -21,80 +21,7 @@
           ]
         }
       ],
-      "interactions": [
-        {
-          "name": "Gallery robot 00",
-          "properties": {
-            "interactionId": "Gallery robot 00",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 01",
-          "properties": {
-            "interactionId": "Gallery robot 01",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 02",
-          "properties": {
-            "interactionId": "Gallery robot 02",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 10",
-          "properties": {
-            "interactionId": "Gallery robot 10",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 11",
-          "properties": {
-            "interactionId": "Gallery robot 11",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 12",
-          "properties": {
-            "interactionId": "Gallery robot 12",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 20",
-          "properties": {
-            "interactionId": "Gallery robot 20",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 21",
-          "properties": {
-            "interactionId": "Gallery robot 21",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Gallery robot 22",
-          "properties": {
-            "interactionId": "Gallery robot 22",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        }
-      ]
+      "interactions": []
     },
     {
       "file": "floor-piano.glb",
@@ -406,40 +333,7 @@
           ]
         }
       ],
-      "interactions": [
-        {
-          "name": "Counter collectible 0",
-          "properties": {
-            "interactionId": "Counter collectible 0",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Counter collectible 1",
-          "properties": {
-            "interactionId": "Counter collectible 1",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Counter collectible 2",
-          "properties": {
-            "interactionId": "Counter collectible 2",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        },
-        {
-          "name": "Counter collectible 3",
-          "properties": {
-            "interactionId": "Counter collectible 3",
-            "generationAction": "undecided",
-            "prompt": ""
-          }
-        }
-      ]
+      "interactions": []
     },
     {
       "file": "robot-dollhouse.glb",
@@ -458,35 +352,7 @@
           ]
         }
       ],
-      "interactions": [
-        {
-          "name": "Dollhouse resident 0",
-          "properties": {
-            "interactionId": "Dollhouse resident 0",
-            "generationAction": "undecided",
-            "prompt": "",
-            "animationLoop": true
-          }
-        },
-        {
-          "name": "Dollhouse resident 1",
-          "properties": {
-            "interactionId": "Dollhouse resident 1",
-            "generationAction": "undecided",
-            "prompt": "",
-            "animationLoop": true
-          }
-        },
-        {
-          "name": "Dollhouse resident 2",
-          "properties": {
-            "interactionId": "Dollhouse resident 2",
-            "generationAction": "undecided",
-            "prompt": "",
-            "animationLoop": true
-          }
-        }
-      ]
+      "interactions": []
     }
   ]
 }
