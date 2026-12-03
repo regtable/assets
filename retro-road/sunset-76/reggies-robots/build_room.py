@@ -45,13 +45,47 @@ box('REF | entrance header',-78,4.95,-70.08,4,1.9,.16,wall,ref,0).hide_render=Tr
 for x in [-79,-77]:
  o=box('REF | sliding door closed',x,2,-70.08,2,4,.04,wood,ref,0);o.display_type='WIRE';o.hide_render=True
 ceiling=box('REF | ceiling hidden for editing',-78,5.94,-75.04,10,.08,9.92,wall,ref,0);ceiling.hide_render=True;ceiling.hide_set(True)
-# Back-wall gallery: three wide bays, three display tiers, continuous butt-jointed shelves.
-c=cols['back robot gallery'];x0=-82.65;x1=-76.3
-for y in [.12,1.25,2.45,3.65]:box('Gallery | walnut shelf',(x0+x1)/2,y,-79.57,x1-x0,.08,.64,wood,c)
-for i in range(4):
- x=x0+i*(x1-x0)/3
- for bottom,top in [(.16,1.21),(1.29,2.41),(2.49,3.61)]:box('Gallery | fitted brass upright',x,(bottom+top)/2,-79.57,.055,top-bottom,.64,gold,c)
-box('Gallery | closed back',(x0+x1)/2,1.885,-79.91,x1-x0,3.61,.035,black,c)
+# Rear gallery: four columns and four rows between the west return and corner house.
+c=cols['back robot gallery']
+x0,x1=-82.94,-75.58
+width=x1-x0
+cx=(x1+x0)/2
+walnut=mat('Gallery | oiled ribbon walnut',(.20,.082,.034),0,.35)
+# Embedded veneer image, with lengthwise grain on the shelf faces.
+import array
+size=256
+pixels=array.array('f')
+for j in range(size):
+ for i in range(size):
+  u,v=i/size,j/size
+  wave=2*math.pi*(v*19+.62*math.sin(2*math.pi*u)+.24*math.sin(4*math.pi*u+6*math.pi*v))
+  grain=.5+.5*math.sin(wave)
+  fine=.5+.5*math.sin(2*math.pi*73*v+2*math.sin(wave))
+  pixels.extend((.28+.15*grain+.025*fine,.145+.10*grain,.08+.057*grain,1))
+image=bpy.data.images.new('Quarter-cut walnut veneer',size,size)
+image.pixels.foreach_set(pixels);image.pack()
+tex=walnut.node_tree.nodes.new('ShaderNodeTexImage');tex.image=image
+walnut.node_tree.links.new(tex.outputs['Color'],walnut.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+lining=mat('Gallery | deep petrol velvet',(.025,.091,.086),0,.88)
+lining.node_tree.nodes.get('Principled BSDF').inputs['Sheen Weight'].default_value=.32
+def shelfpart(name,x,y,z,w,h,d,m):
+ return box('Gallery | '+name,x,y,z,w,h,d,m,c,.008)
+shelfpart('recessed plinth',cx,.08,-79.59,width-.08,.15,.59,wood)
+for row in range(5):
+ y=.20+.88*row
+ shelfpart('walnut shelf',cx,y,-79.57,width,.084,.72,walnut)
+ shelfpart('inlaid brass lip',cx,y,-79.205,width-.022,.012,.012,gold)
+for col in range(5):
+ x=x0+.036+(width-.072)*col/4
+ for row in range(4):
+  y=.64+.88*row
+  shelfpart('walnut stile',x,y,-79.57,.072,.796,.72,walnut)
+  shelfpart('vertical brass fillet',x,y,-79.205,.012,.796,.012,gold)
+for col in range(4):
+ x=x0+.036+(width-.072)*(col+.5)/4
+ for row in range(4):
+  shelfpart('velvet back %d-%d'%(row+1,col+1),x,.64+.88*row,-79.907,(width-.072)/4-.072,.796,.044,lining)
+shelfpart('stepped cornice',cx,3.79,-79.565,width,.05,.75,walnut)
 # Left wall counter with low transparent fronts, two shelves, substantial slab top.
 c=cols['left glass counter'];box('Counter | plinth',-82.48,.08,-75.35,.9,.15,5.9,black,c)
 box('Counter | walnut top',-82.48,1.15,-75.35,.96,.09,5.96,wood,c)
