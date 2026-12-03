@@ -20,7 +20,7 @@
           -70.08000000000001
         ]
       },
-      "module": "rooms/room-06.mjs",
+      "module": "https://cdn.jsdelivr.net/gh/regtable/assets@9d9fed5a874e886880cc6c24f0b92c08fa2b7fda/retro-road/sunset-76/upper-rooms/rooms/room-06.mjs",
       "glb": "rooms/room-06.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6459.jpg",
       "colliders": [
