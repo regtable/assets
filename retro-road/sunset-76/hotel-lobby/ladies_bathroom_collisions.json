@@ -1,0 +1,343 @@
+{
+  "asset_name": "ladies_bathroom",
+  "version": "1.0.0",
+  "units": "meters",
+  "coordinate_system": "Y-up, right-handed (glTF/Three.js standard)",
+  "description": "Universal collision boundary volumes for ladies_bathroom",
+  "glb_normalization_offset": {
+    "offset_x": -85.5227,
+    "offset_y": 0.005,
+    "offset_z": -77.7537,
+    "description": "local_position = world_position - offset"
+  },
+  "room_bounds": {
+    "min": [
+      -2.4122,
+      0,
+      -2.1853
+    ],
+    "max": [
+      2.3607,
+      1.3546,
+      1.9487
+    ],
+    "size": [
+      4.7729,
+      1.3546,
+      4.134
+    ]
+  },
+  "colliders_count": 10,
+  "colliders": [
+    {
+      "id": "ladies_bathroom_obstacle_1",
+      "name": "Ladies_Double_Sink_Vanity",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        2.0592,
+        0.6773,
+        -0.0463
+      ],
+      "size": [
+        0.603,
+        1.3546,
+        2.23
+      ],
+      "min": [
+        1.7577,
+        0,
+        -1.1613
+      ],
+      "max": [
+        2.3607,
+        1.3546,
+        1.0687
+      ],
+      "worldPosition": [
+        -83.4635,
+        0.6823,
+        -77.8
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_2",
+      "name": "Ladies_Gold_Toilet",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -1.913,
+        0.533,
+        -1.0463
+      ],
+      "size": [
+        0.9984,
+        1.066,
+        0.5928
+      ],
+      "min": [
+        -2.4122,
+        0,
+        -1.3427
+      ],
+      "max": [
+        -1.4138,
+        1.066,
+        -0.7499
+      ],
+      "worldPosition": [
+        -87.4357,
+        0.538,
+        -78.8
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_3",
+      "name": "Ladies_Toilet_Paper_Roll",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -1.6273,
+        0.7491,
+        0.0881
+      ],
+      "size": [
+        0.3146,
+        0.2334,
+        0.2013
+      ],
+      "min": [
+        -1.7846,
+        0.6324,
+        -0.0126
+      ],
+      "max": [
+        -1.47,
+        0.8658,
+        0.1888
+      ],
+      "worldPosition": [
+        -87.15,
+        0.7541,
+        -77.6657
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_4",
+      "name": "Ladies_Gold_Magazine_Rack",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.2173,
+        0.3975,
+        -0.2663
+      ],
+      "size": [
+        0.24,
+        0.795,
+        0.56
+      ],
+      "min": [
+        -2.3373,
+        0,
+        -0.5463
+      ],
+      "max": [
+        -2.0973,
+        0.795,
+        0.0137
+      ],
+      "worldPosition": [
+        -87.74,
+        0.4025,
+        -78.02
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_5",
+      "name": "Ladies_Gold_Marble_Plunger",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.2173,
+        0.326,
+        -1.5963
+      ],
+      "size": [
+        0.185,
+        0.652,
+        0.185
+      ],
+      "min": [
+        -2.3098,
+        0,
+        -1.6888
+      ],
+      "max": [
+        -2.1248,
+        0.652,
+        -1.5038
+      ],
+      "worldPosition": [
+        -87.74,
+        0.331,
+        -79.35
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_6",
+      "name": "Ladies_Corner_Gold_Trash_Can",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.2093,
+        0.2094,
+        -2.0083
+      ],
+      "size": [
+        0.354,
+        0.4187,
+        0.354
+      ],
+      "min": [
+        -2.3863,
+        0,
+        -2.1853
+      ],
+      "max": [
+        -2.0323,
+        0.4188,
+        -1.8313
+      ],
+      "worldPosition": [
+        -87.732,
+        0.2144,
+        -79.762
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_7",
+      "name": "Ladies_Gold_Palm_Planter_North_Vanity",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        1.8627,
+        0.5982,
+        -1.7263
+      ],
+      "size": [
+        0.43,
+        1.1964,
+        0.43
+      ],
+      "min": [
+        1.6477,
+        0,
+        -1.9413
+      ],
+      "max": [
+        2.0777,
+        1.1964,
+        -1.5113
+      ],
+      "worldPosition": [
+        -83.66,
+        0.6032,
+        -79.48
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_8",
+      "name": "Ladies_Gold_Palm_Planter_South_Vanity",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        1.8627,
+        0.5982,
+        1.7337
+      ],
+      "size": [
+        0.43,
+        1.1964,
+        0.43
+      ],
+      "min": [
+        1.6477,
+        0,
+        1.5187
+      ],
+      "max": [
+        2.0777,
+        1.1964,
+        1.9487
+      ],
+      "worldPosition": [
+        -83.66,
+        0.6032,
+        -76.02
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_9",
+      "name": "Ladies_Gold_Flamingo_Tall",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.4216,
+        0.5833,
+        -1.8802
+      ],
+      "size": [
+        0.4627,
+        1.1665,
+        0.5456
+      ],
+      "min": [
+        -0.6529,
+        0,
+        -2.153
+      ],
+      "max": [
+        -0.1903,
+        1.1666,
+        -1.6074
+      ],
+      "worldPosition": [
+        -85.9443,
+        0.5883,
+        -79.634
+      ]
+    },
+    {
+      "id": "ladies_bathroom_obstacle_10",
+      "name": "Ladies_Gold_Flamingo_Preening",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.2652,
+        0.437,
+        -1.8743
+      ],
+      "size": [
+        0.4214,
+        0.8739,
+        0.5028
+      ],
+      "min": [
+        1.0545,
+        0,
+        -2.1257
+      ],
+      "max": [
+        1.4759,
+        0.874,
+        -1.6229
+      ],
+      "worldPosition": [
+        -84.2575,
+        0.442,
+        -79.6281
+      ]
+    }
+  ]
+}
