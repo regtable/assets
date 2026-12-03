@@ -1,23 +1,23 @@
 {
   "version": "af6076f656ca81289b269f8fd1caf704b56c0ee3",
   "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@af6076f656ca81289b269f8fd1caf704b56c0ee3/retro-road/sunset-76/reggies-robots/room.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/c9217cbc36b1511ade5e9ee591394b05568246b5/retro-road/sunset-76/reggies-robots/",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/28ad64c2ccc6f219854c9e3ef20e20025e81ca74/retro-road/sunset-76/reggies-robots/",
   "coordinateSystem": "world-space Three.js Y-up",
   "modules": [
     {
       "file": "back-robot-gallery.glb",
       "colliders": [
         {
-          "name": "Gallery | closed back",
+          "name": "Gallery | fitted cabinet",
           "min": [
-            -82.6500015258789,
-            0.08000004291534424,
-            -79.92750549316406
+            -82.94,
+            0.005,
+            -79.94
           ],
           "max": [
-            -76.29999542236328,
-            3.690000057220459,
-            -79.89250183105469
+            -75.58,
+            3.815,
+            -79.19
           ]
         }
       ],
