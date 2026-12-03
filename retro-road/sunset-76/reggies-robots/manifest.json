@@ -1,7 +1,7 @@
 {
-  "version": "af6076f656ca81289b269f8fd1caf704b56c0ee3",
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@af6076f656ca81289b269f8fd1caf704b56c0ee3/retro-road/sunset-76/reggies-robots/room.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/28ad64c2ccc6f219854c9e3ef20e20025e81ca74/retro-road/sunset-76/reggies-robots/",
+  "version": "e04a989f2715f51f20c889d85402c4de3385a6cc",
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@e04a989f2715f51f20c889d85402c4de3385a6cc/retro-road/sunset-76/reggies-robots/room.mjs",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/e04a989f2715f51f20c889d85402c4de3385a6cc/retro-road/sunset-76/reggies-robots/",
   "coordinateSystem": "world-space Three.js Y-up",
   "modules": [
     {
