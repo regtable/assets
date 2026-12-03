@@ -1,7 +1,7 @@
 {
   "version": "af6076f656ca81289b269f8fd1caf704b56c0ee3",
   "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@af6076f656ca81289b269f8fd1caf704b56c0ee3/retro-road/sunset-76/reggies-robots/room.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/d00d71d3941fa0ca83f5af92814855867f2bd129/retro-road/sunset-76/reggies-robots/",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/c9217cbc36b1511ade5e9ee591394b05568246b5/retro-road/sunset-76/reggies-robots/",
   "coordinateSystem": "world-space Three.js Y-up",
   "modules": [
     {
@@ -339,16 +339,16 @@
       "file": "robot-dollhouse.glb",
       "colliders": [
         {
-          "name": "Dollhouse | display plinth",
+          "name": "Dollhouse | display footprint",
           "min": [
-            -75.76499938964844,
-            0.019999980926513672,
-            -79.62000274658203
+            -75.52165693681947,
+            0.00800000037997961,
+            -79.87840197291511
           ],
           "max": [
-            -73.51499938964844,
-            0.9399999976158142,
-            -78.12000274658203
+            -73.1216034978984,
+            3.0210000397637486,
+            -77.4783483851841
           ]
         }
       ],
