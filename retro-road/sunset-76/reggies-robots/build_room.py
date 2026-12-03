@@ -71,17 +71,49 @@ for i,note in [(0,49),(1,51),(3,54),(4,56),(5,58),(7,61),(8,63),(10,66),(11,68),
  o['pianoNote']=note;o['interaction']='piano.step';o['triggerOn']='enter_or_land';o['keyTravel']=.015
 control=box('Piano | mode selector pedestal',-74.2,.64,-71.18,.5,1.15,.36,wood,c,.035)
 control['interaction']='piano.mode';control['modes']='free_play,tune_steps';control['tune']='Chopsticks';control['generationAction']='none'
-# Dollhouse: back-right, separate from keyboard. Two furnished open-front levels.
-c=cols['robot dollhouse'];box('Dollhouse | display plinth',-74.64,.48,-78.87,2.25,.92,1.5,wood,c,.035)
-for y in [.98,1.78,2.58]:box('Dollhouse | floor',-74.64,y,-78.87,2.12,.055,1.37,wood,c)
-for x in [-75.68,-73.60]:box('Dollhouse | side wall',x,1.8,-78.87,.05,1.64,1.37,white,c)
-box('Dollhouse | back wall',-74.64,1.8,-79.54,2.12,1.64,.045,white,c)
-box('Dollhouse | room divider',-74.64,1.8,-79.1,.045,1.6,.9,wood,c)
+# Open-front Victorian display house, local +Z faces the room.
+c=cols['robot dollhouse']
+house=empty('Corner dollhouse | shelf origin',c,-74.31,.008,-78.69)
+house.rotation_euler.z=math.radians(-45)
+cream=mat('Painted buttercream millwork',(.79,.60,.37),0,.36)
+rose=mat('Dusty rose wallpaper',(.52,.23,.17),0,.70)
+sage=mat('Sage parlour wallpaper',(.23,.37,.30),0,.72)
+tiles=[mat('Fired clay tile '+str(i),v,0,.65) for i,v in enumerate([(.28,.065,.04),(.36,.09,.055),(.22,.048,.038)])]
+def piece(name,x,y,z,w,h,d,m):
+ return box('Dollhouse | '+name,x,y,z,w,h,d,m,c,.008,house)
+piece('walnut display plinth',0,.17,0,2.22,.34,.84,wood)
+for y in [.065,.32,.38,1.19,2.0]:
+ piece('shelf with nosing',0,y,0,2.25,.065,.87,wood)
+ piece('brass shelf bead',0,y,.439,2.25,.018,.012,gold)
+for level,m in enumerate([sage,rose]):
+ y=.785+level*.81
+ piece('wallpaper',0,y,-.395,2.16,.75,.045,m)
+ for i in range(-12,13):
+  piece('wallpaper pinstripe',i*.083,y,-.369,.008,.73,.006,cream)
+ for x in [-1.07,0,1.07]:
+  piece('shelf side',x,y,0,.044,.75,.81,cream)
+  piece('carved pilaster',x,y,.413,.062,.75,.034,wood)
+ for x in [-.54,.54]:
+  piece('wainscot',x,y-.265,-.354,1.01,.22,.025,wood)
+  piece('chair rail',x,y-.15,-.333,1.01,.025,.036,gold)
+  for dx in [-.33,0,.33]:
+   piece('panel stile',x+dx,y-.265,-.333,.018,.18,.025,cream)
+# Shingled gable and cream bargeboards frame an open attic shelf.
+angle=math.radians(38)
 for side in [-1,1]:
- o=box('Dollhouse | pitched roof',-74.64+side*.56,2.91,-78.87,1.3,.065,1.5,red,c);o.rotation_euler.y=side*math.radians(29)
-for x,y in [(-75.18,1.03),(-74.1,1.83)]:
- box('Dollhouse | tiny table',x,y+.15,-79.12,.32,.03,.23,wood,c,.004)
- for dx in [-.12,.12]:box('Dollhouse | table leg',x+dx,y+.07,-79.12,.025,.14,.18,gold,c,.003)
+ for row in range(7):
+  x=(row+.5)*.17
+  y=2.96-x*math.tan(angle)
+  for j in range(5):
+   o=piece('roof shingle',side*x,y,(j-2)*.19,.228,.040,.187,tiles[(j+row*2)%3]);o.rotation_euler.y=side*angle
+ o=piece('gable fascia',side*.59,2.96-.59*math.tan(angle),.483,1.51,.075,.045,cream);o.rotation_euler.y=side*angle
+piece('ridge cap',0,2.983,0,.09,.06,.99,wood)
+for i in range(-9,10):
+ x=i*.11;h=.88-abs(x)*math.tan(angle)
+ piece('attic beadboard',x,2.035+h/2,-.39,.107,h,.035,cream)
+piece('chimney',.75,2.55,-.26,.22,.69,.22,tiles[0])
+piece('chimney crown',.75,2.90,-.26,.27,.07,.27,cream)
+
 scene.frame_start=1;scene.frame_end=120;scene.frame_set(1)
 for x,y,z,name in [(-78,1,-75.8,'TESSERACT RESERVED | 2m clearance'),(-78,.05,-71.2,'ENTRY KEEP CLEAR')]:
  e=empty(name,marks,x,y,z);e.empty_display_type='CUBE';e.empty_display_size=1;e['referenceOnly']=True
