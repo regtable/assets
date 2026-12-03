@@ -87,13 +87,18 @@ for col in range(4):
   shelfpart('velvet back %d-%d'%(row+1,col+1),x,.64+.88*row,-79.907,(width-.072)/4-.072,.796,.044,lining)
 shelfpart('stepped cornice',cx,3.79,-79.565,width,.05,.75,walnut)
 # Left wall counter with low transparent fronts, two shelves, substantial slab top.
-c=cols['left glass counter'];box('Counter | plinth',-82.48,.08,-75.35,.9,.15,5.9,black,c)
-box('Counter | walnut top',-82.48,1.15,-75.35,.96,.09,5.96,wood,c)
-for z in [-78.3,-76.825,-75.35,-73.875,-72.4]:box('Counter | end/divider',-82.48,.61,z,.9,1.04,.04,gold,c)
-for y in [.19,.62]:box('Counter | inner shelf',-82.48,y,-75.35,.83,.035,5.86,wood,c)
-box('Counter | wall backing',-82.91,.65,-75.35,.035,1.02,5.9,black,c)
+c=cols['left glass counter'];box('Counter | plinth',-82.48,.08,-75.35,.9,.15,5.9,lining,c)
+box('Counter | walnut top',-82.48,1.15,-75.35,.96,.09,5.96,walnut,c)
+for z in [-78.3,-76.825,-75.35,-73.875,-72.4]:box('Counter | end/divider',-82.48,.61,z,.9,1.04,.04,walnut,c)
+for y in [.19,.62]:box('Counter | inner shelf',-82.48,y,-75.35,.83,.035,5.86,walnut,c)
+box('Counter | wall backing',-82.91,.65,-75.35,.035,1.02,5.9,lining,c)
 for z in [-77.56,-76.09,-74.61,-73.14]:
  box('Counter | glass display front',-82.015,.66,z,.012,.91,1.42,glass,c,.001)
+
+for y in [.19,.62,1.15]:
+ box('Counter | flush brass stringing',-81.998,y,-75.35,.009,.014,5.92,gold,c,.002)
+for z in [-78.3,-76.825,-75.35,-73.875,-72.4]:
+ box('Counter | brass glazing bar',-82.001,.66,z,.025,.94,.021,gold,c,.004)
 # Walk-on keyboard on east side, with 25 individually identified solid keys.
 c=cols['floor piano'];box('Piano | low platform',-73.92,.065,-74.45,1.52,.12,5.92,black,c,.035)
 notes=[48,50,52,53,55,57,59,60,62,64,65,67,69,71,72];start=-77.30;step=.38

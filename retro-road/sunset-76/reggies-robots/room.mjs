@@ -1,3 +1,4 @@
+import {createTesseract} from './tesseract.mjs';
 import {createStepPiano} from './piano.mjs';
 import {createRobotPianoDuet} from './robot-piano-duet.mjs';
 import {batchStaticMeshes} from './static-batching.mjs';
@@ -7,6 +8,18 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
   const piano=createStepPiano(),loader=new GLTFLoader(),keys=[],obstacles=[];
   const loads=new Map(),controllers=new Map(),ownedGeometries=new Set(),ownedMaterials=new Set(),ownedTextures=new Set();
   let disposed=false,active=false,elapsed=0,lastPlayer=null,lastKey=null,modeSign=null,modeContext=null,modeTexture=null,duetSign=null,duetContext=null,duetTexture=null;
+  const exhibit=new THREE.Group();
+  exhibit.position.set(-81.9,.005,-71.25);
+  group.add(exhibit);
+  const cube=createTesseract(THREE,{scale:.65,position:new THREE.Vector3(0,.75,0)});
+  exhibit.add(cube.group);
+  for(const [radius,height,y,color] of [[.55,.11,.055,0x453025],[.49,.57,.395,0x533427],[.51,.035,.685,0xc89553],[.54,.065,.735,0x23332e]]){
+    const geo=new THREE.CylinderGeometry(radius,radius,height,8);
+    const mat=new THREE.MeshStandardMaterial({color,roughness:.33,metalness:color===0xc89553?.7:.15});
+    const tier=new THREE.Mesh(geo,mat);tier.position.y=y;exhibit.add(tier);
+    ownedGeometries.add(geo);ownedMaterials.add(mat);
+  }
+  obstacles.push(new THREE.Box3(new THREE.Vector3(-82.45,.005,-71.80),new THREE.Vector3(-81.35,.78,-70.70)));
   const inside=p=>p.x>-82.995&&p.x<-73.005&&p.z>-79.99&&p.z<-70.16&&p.y>.5&&p.y<5.9;
   const hinges = [];
   let doorOpen = 0;
@@ -92,7 +105,7 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
     },
     checkCollision(candidate,current,r=.35){if(disposed||candidate.y>5.9||current.y>5.9)return false;const feet=candidate.y-2;return obstacles.some(b=>candidate.y>b.min.y&&feet<b.max.y&&candidate.x>=b.min.x-r&&candidate.x<=b.max.x+r&&candidate.z>=b.min.z-r&&candidate.z<=b.max.z+r);},
     update(delta,player,{flying=false,muted=false}={}){
-      lastPlayer=player;elapsed+=Math.max(0,Math.min(delta,.1));const wasActive=active;active=inside(player);piano.setMuted(muted||!active);
+      lastPlayer=player;elapsed+=Math.max(0,Math.min(delta,.1));const wasActive=active;active=inside(player);piano.setMuted(muted||!active);if(active)cube.update(Math.min(delta,.1));
       if(wasActive&&!active){duet.stop();piano.stop();lastKey=null;}
       if(muted)duet.stop();
       const duetWasPlaying=duet.playing;const dt=Math.min(delta,.1);const opening=duet.playing;doorOpen=THREE.MathUtils.clamp(doorOpen+(opening?1:-1)*dt*2,0,1);for(const {hinge,side} of hinges)hinge.rotation.y=side*doorOpen*Math.PI/2; if(!opening||doorOpen>=1)duet.update(dt);if(duetWasPlaying!==duet.playing)drawDuet();
@@ -102,6 +115,6 @@ export function createReggiesRoom({THREE,GLTFLoader,manifest}) {
       if(key&&key!==lastKey&&!duet.playing){piano.strike(key.note);}lastKey=key;
       for(const k of keys){k.down=THREE.MathUtils.lerp(k.down,(k===key||duet.keyDown(k.note))?1:0,Math.min(1,delta*18));k.mesh.position.copy(k.base);k.mesh.position.y-=k.down*k.travel;}
     },
-    dispose(){if(disposed)return;disposed=true;duet.dispose();piano.dispose();for(const root of loads.values())release(root);ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());ownedTextures.forEach(t=>t.dispose());group.removeFromParent();group.clear();}
+    dispose(){if(disposed)return;disposed=true;cube.dispose();duet.dispose();piano.dispose();for(const root of loads.values())release(root);ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());ownedTextures.forEach(t=>t.dispose());group.removeFromParent();group.clear();}
   };
 }
