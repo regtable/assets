@@ -1,0 +1,1304 @@
+{
+  "asset_name": "lobbydeco",
+  "version": "1.0.0",
+  "units": "meters",
+  "coordinate_system": "Y-up, right-handed (glTF/Three.js standard)",
+  "description": "Universal collision boundary volumes for lobbydeco",
+  "glb_normalization_offset": {
+    "offset_x": -88.0683,
+    "offset_y": 0.005,
+    "offset_z": -67.2225,
+    "description": "local_position = world_position - offset"
+  },
+  "room_bounds": {
+    "min": [
+      -4.8617,
+      0,
+      -7.9875
+    ],
+    "max": [
+      4.8083,
+      3.56,
+      8.0525
+    ],
+    "size": [
+      9.67,
+      3.56,
+      16.04
+    ]
+  },
+  "colliders_count": 41,
+  "colliders": [
+    {
+      "id": "sunset_lobby_obstacle_1",
+      "name": "Lobby_Grandfather_Clock",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.5767,
+        1.78,
+        6.0425
+      ],
+      "size": [
+        0.57,
+        3.56,
+        0.94
+      ],
+      "min": [
+        -4.8617,
+        0,
+        5.5725
+      ],
+      "max": [
+        -4.2917,
+        3.56,
+        6.5125
+      ],
+      "worldPosition": [
+        -92.645,
+        1.785,
+        -61.18
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_2",
+      "name": "Lobby_CheckIn_Desk",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.7517,
+        0.7778,
+        2.2225
+      ],
+      "size": [
+        0.86,
+        1.5555,
+        3.66
+      ],
+      "min": [
+        -4.1817,
+        0,
+        0.3925
+      ],
+      "max": [
+        -3.3217,
+        1.5556,
+        4.0525
+      ],
+      "worldPosition": [
+        -91.82,
+        0.7828,
+        -65
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_3",
+      "name": "Lobby_Reception_Stool",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.4497,
+        0.3563,
+        2.2225
+      ],
+      "size": [
+        0.4601,
+        0.7125,
+        0.4815
+      ],
+      "min": [
+        -4.6797,
+        0.0001,
+        1.9818
+      ],
+      "max": [
+        -4.2197,
+        0.7125,
+        2.4632
+      ],
+      "worldPosition": [
+        -92.518,
+        0.3612,
+        -65
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_4",
+      "name": "Lobby_South_Main_Couch",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.0067,
+        0.438,
+        7.5725
+      ],
+      "size": [
+        3.22,
+        0.876,
+        0.96
+      ],
+      "min": [
+        -1.6167,
+        0,
+        7.0925
+      ],
+      "max": [
+        1.6033,
+        0.876,
+        8.0525
+      ],
+      "worldPosition": [
+        -88.075,
+        0.443,
+        -59.65
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_5",
+      "name": "Lobby_Lounge_Armchair_West",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.3567,
+        0.4125,
+        5.7225
+      ],
+      "size": [
+        1.1642,
+        0.8249,
+        1.1979
+      ],
+      "min": [
+        -2.9388,
+        0,
+        5.1235
+      ],
+      "max": [
+        -1.7746,
+        0.825,
+        6.3215
+      ],
+      "worldPosition": [
+        -90.425,
+        0.4175,
+        -61.5
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_6",
+      "name": "Lobby_Lounge_Armchair_East",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        2.3433,
+        0.4125,
+        5.7225
+      ],
+      "size": [
+        1.1642,
+        0.8249,
+        1.1979
+      ],
+      "min": [
+        1.7612,
+        0,
+        5.1235
+      ],
+      "max": [
+        2.9254,
+        0.825,
+        6.3215
+      ],
+      "worldPosition": [
+        -85.725,
+        0.4175,
+        -61.5
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_7",
+      "name": "Lobby_Lounge_Coffee_Table",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.0067,
+        0.334,
+        5.7725
+      ],
+      "size": [
+        1.8,
+        0.588,
+        0.88
+      ],
+      "min": [
+        -0.9067,
+        0.04,
+        5.3325
+      ],
+      "max": [
+        0.8933,
+        0.628,
+        6.2125
+      ],
+      "worldPosition": [
+        -88.075,
+        0.339,
+        -61.45
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_8",
+      "name": "Lobby_End_Table_West",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.0567,
+        0.5413,
+        7.5725
+      ],
+      "size": [
+        0.572,
+        1.0595,
+        0.572
+      ],
+      "min": [
+        -2.3427,
+        0.0115,
+        7.2865
+      ],
+      "max": [
+        -1.7707,
+        1.0711,
+        7.8585
+      ],
+      "worldPosition": [
+        -90.125,
+        0.5463,
+        -59.65
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_9",
+      "name": "Lobby_End_Table_East",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        2.0433,
+        0.5413,
+        7.5725
+      ],
+      "size": [
+        0.572,
+        1.0595,
+        0.572
+      ],
+      "min": [
+        1.7573,
+        0.0115,
+        7.2865
+      ],
+      "max": [
+        2.3293,
+        1.0711,
+        7.8585
+      ],
+      "worldPosition": [
+        -86.025,
+        0.5463,
+        -59.65
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_10",
+      "name": "Lobby_East_Waiting_Bench",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.4883,
+        0.3153,
+        -3.9775
+      ],
+      "size": [
+        0.64,
+        0.6305,
+        2.22
+      ],
+      "min": [
+        4.1683,
+        0,
+        -5.0875
+      ],
+      "max": [
+        4.8083,
+        0.6306,
+        -2.8675
+      ],
+      "worldPosition": [
+        -83.58,
+        0.3203,
+        -71.2
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_11",
+      "name": "Lobby_West_Waiting_Bench",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.5017,
+        0.3153,
+        -3.9775
+      ],
+      "size": [
+        0.64,
+        0.6305,
+        2.22
+      ],
+      "min": [
+        -4.8217,
+        0,
+        -5.0875
+      ],
+      "max": [
+        -4.1817,
+        0.6306,
+        -2.8675
+      ],
+      "worldPosition": [
+        -92.57,
+        0.3203,
+        -71.2
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_12",
+      "name": "Lobby_Grand_Piano_Keys_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.7509,
+        0.5,
+        -3.0785
+      ],
+      "size": [
+        0.28,
+        1,
+        0.28
+      ],
+      "min": [
+        -0.8909,
+        0,
+        -3.2185
+      ],
+      "max": [
+        -0.6109,
+        1,
+        -2.9385
+      ],
+      "worldPosition": [
+        -88.8192,
+        0.505,
+        -70.301
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_13",
+      "name": "Lobby_Grand_Piano_Keys_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.4822,
+        0.575,
+        -2.8098
+      ],
+      "size": [
+        0.28,
+        1.15,
+        0.28
+      ],
+      "min": [
+        -0.6222,
+        0,
+        -2.9498
+      ],
+      "max": [
+        -0.3422,
+        1.15,
+        -2.6698
+      ],
+      "worldPosition": [
+        -88.5505,
+        0.58,
+        -70.0323
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_14",
+      "name": "Lobby_Grand_Piano_Keys_3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.1994,
+        0.575,
+        -2.527
+      ],
+      "size": [
+        0.28,
+        1.15,
+        0.28
+      ],
+      "min": [
+        -0.3394,
+        0,
+        -2.667
+      ],
+      "max": [
+        -0.0594,
+        1.15,
+        -2.387
+      ],
+      "worldPosition": [
+        -88.2677,
+        0.58,
+        -69.7495
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_15",
+      "name": "Lobby_Grand_Piano_Keys_4",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.0693,
+        0.5,
+        -2.2583
+      ],
+      "size": [
+        0.28,
+        1,
+        0.28
+      ],
+      "min": [
+        -0.0707,
+        0,
+        -2.3983
+      ],
+      "max": [
+        0.2093,
+        1,
+        -2.1183
+      ],
+      "worldPosition": [
+        -87.999,
+        0.505,
+        -69.4808
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_16",
+      "name": "Lobby_Grand_Piano_East_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.2956,
+        0.625,
+        -2.4845
+      ],
+      "size": [
+        0.28,
+        1.25,
+        0.28
+      ],
+      "min": [
+        0.1556,
+        0,
+        -2.6245
+      ],
+      "max": [
+        0.4356,
+        1.25,
+        -2.3445
+      ],
+      "worldPosition": [
+        -87.7727,
+        0.63,
+        -69.707
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_17",
+      "name": "Lobby_Grand_Piano_East_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.3805,
+        0.675,
+        -2.7957
+      ],
+      "size": [
+        0.28,
+        1.35,
+        0.28
+      ],
+      "min": [
+        0.2405,
+        0,
+        -2.9357
+      ],
+      "max": [
+        0.5205,
+        1.35,
+        -2.6557
+      ],
+      "worldPosition": [
+        -87.6879,
+        0.68,
+        -70.0182
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_18",
+      "name": "Lobby_Grand_Piano_East_3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.4795,
+        0.7,
+        -3.1209
+      ],
+      "size": [
+        0.28,
+        1.4,
+        0.28
+      ],
+      "min": [
+        0.3395,
+        0,
+        -3.2609
+      ],
+      "max": [
+        0.6195,
+        1.4,
+        -2.9809
+      ],
+      "worldPosition": [
+        -87.5889,
+        0.705,
+        -70.3434
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_19",
+      "name": "Lobby_Grand_Piano_East_4",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.635,
+        0.7,
+        -3.3613
+      ],
+      "size": [
+        0.28,
+        1.4,
+        0.28
+      ],
+      "min": [
+        0.495,
+        0,
+        -3.5013
+      ],
+      "max": [
+        0.775,
+        1.4,
+        -3.2213
+      ],
+      "worldPosition": [
+        -87.4333,
+        0.705,
+        -70.5838
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_20",
+      "name": "Lobby_Grand_Piano_Tail_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.7199,
+        0.725,
+        -3.5876
+      ],
+      "size": [
+        0.28,
+        1.45,
+        0.28
+      ],
+      "min": [
+        0.5799,
+        0,
+        -3.7276
+      ],
+      "max": [
+        0.8599,
+        1.45,
+        -3.4476
+      ],
+      "worldPosition": [
+        -87.3485,
+        0.73,
+        -70.8101
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_21",
+      "name": "Lobby_Grand_Piano_Tail_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.6916,
+        0.75,
+        -3.8139
+      ],
+      "size": [
+        0.28,
+        1.5,
+        0.28
+      ],
+      "min": [
+        0.5516,
+        0,
+        -3.9539
+      ],
+      "max": [
+        0.8316,
+        1.5,
+        -3.6739
+      ],
+      "worldPosition": [
+        -87.3767,
+        0.755,
+        -71.0364
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_22",
+      "name": "Lobby_Grand_Piano_Tail_3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.5219,
+        0.75,
+        -3.9836
+      ],
+      "size": [
+        0.28,
+        1.5,
+        0.28
+      ],
+      "min": [
+        0.3819,
+        0,
+        -4.1236
+      ],
+      "max": [
+        0.6619,
+        1.5,
+        -3.8436
+      ],
+      "worldPosition": [
+        -87.5464,
+        0.755,
+        -71.2061
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_23",
+      "name": "Lobby_Grand_Piano_Tail_4",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.2249,
+        0.75,
+        -4.026
+      ],
+      "size": [
+        0.28,
+        1.5,
+        0.28
+      ],
+      "min": [
+        0.0849,
+        0,
+        -4.166
+      ],
+      "max": [
+        0.3649,
+        1.5,
+        -3.886
+      ],
+      "worldPosition": [
+        -87.8434,
+        0.755,
+        -71.2485
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_24",
+      "name": "Lobby_Grand_Piano_Bass_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.0296,
+        0.75,
+        -3.7998
+      ],
+      "size": [
+        0.3,
+        1.5,
+        0.3
+      ],
+      "min": [
+        -0.1796,
+        0,
+        -3.9498
+      ],
+      "max": [
+        0.1204,
+        1.5,
+        -3.6498
+      ],
+      "worldPosition": [
+        -88.098,
+        0.755,
+        -71.0223
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_25",
+      "name": "Lobby_Grand_Piano_Bass_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.2842,
+        0.75,
+        -3.5452
+      ],
+      "size": [
+        0.3,
+        1.5,
+        0.3
+      ],
+      "min": [
+        -0.4342,
+        0,
+        -3.6952
+      ],
+      "max": [
+        -0.1342,
+        1.5,
+        -3.3952
+      ],
+      "worldPosition": [
+        -88.3525,
+        0.755,
+        -70.7677
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_26",
+      "name": "Lobby_Grand_Piano_Bass_3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.5246,
+        0.675,
+        -3.3048
+      ],
+      "size": [
+        0.3,
+        1.35,
+        0.3
+      ],
+      "min": [
+        -0.6746,
+        0,
+        -3.4548
+      ],
+      "max": [
+        -0.3746,
+        1.35,
+        -3.1548
+      ],
+      "worldPosition": [
+        -88.593,
+        0.68,
+        -70.5273
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_27",
+      "name": "Lobby_Grand_Piano_Core_F",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.1145,
+        0.75,
+        -3.0926
+      ],
+      "size": [
+        0.48,
+        1.5,
+        0.48
+      ],
+      "min": [
+        -0.3545,
+        0,
+        -3.3326
+      ],
+      "max": [
+        0.1255,
+        1.5,
+        -2.8526
+      ],
+      "worldPosition": [
+        -88.1828,
+        0.755,
+        -70.3151
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_28",
+      "name": "Lobby_Grand_Piano_Core_B",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.1966,
+        0.75,
+        -3.4603
+      ],
+      "size": [
+        0.48,
+        1.5,
+        0.48
+      ],
+      "min": [
+        -0.0434,
+        0,
+        -3.7003
+      ],
+      "max": [
+        0.4366,
+        1.5,
+        -3.2203
+      ],
+      "worldPosition": [
+        -87.8717,
+        0.755,
+        -70.6828
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_29",
+      "name": "Lobby_Piano_Bench_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.9347,
+        0.25,
+        -2.527
+      ],
+      "size": [
+        0.3,
+        0.5,
+        0.3
+      ],
+      "min": [
+        -1.0847,
+        0,
+        -2.677
+      ],
+      "max": [
+        -0.7847,
+        0.5,
+        -2.377
+      ],
+      "worldPosition": [
+        -89.0031,
+        0.255,
+        -69.7495
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_30",
+      "name": "Lobby_Piano_Bench_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.7085,
+        0.25,
+        -2.3007
+      ],
+      "size": [
+        0.3,
+        0.5,
+        0.3
+      ],
+      "min": [
+        -0.8585,
+        0,
+        -2.4507
+      ],
+      "max": [
+        -0.5585,
+        0.5,
+        -2.1507
+      ],
+      "worldPosition": [
+        -88.7768,
+        0.255,
+        -69.5232
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_31",
+      "name": "Lobby_Piano_Bench_3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.4822,
+        0.25,
+        -2.0744
+      ],
+      "size": [
+        0.3,
+        0.5,
+        0.3
+      ],
+      "min": [
+        -0.6322,
+        0,
+        -2.2244
+      ],
+      "max": [
+        -0.3322,
+        0.5,
+        -1.9244
+      ],
+      "worldPosition": [
+        -88.5505,
+        0.255,
+        -69.2969
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_32",
+      "name": "Lobby_Gold_Palm_Planter_SW",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.3617,
+        0.7308,
+        7.3575
+      ],
+      "size": [
+        0.46,
+        1.4616,
+        0.46
+      ],
+      "min": [
+        -4.5917,
+        0,
+        7.1275
+      ],
+      "max": [
+        -4.1317,
+        1.4616,
+        7.5875
+      ],
+      "worldPosition": [
+        -92.43,
+        0.7358,
+        -59.865
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_33",
+      "name": "Lobby_Gold_Palm_Planter_SE",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.3483,
+        0.7308,
+        7.3575
+      ],
+      "size": [
+        0.46,
+        1.4616,
+        0.46
+      ],
+      "min": [
+        4.1183,
+        0,
+        7.1275
+      ],
+      "max": [
+        4.5783,
+        1.4616,
+        7.5875
+      ],
+      "worldPosition": [
+        -83.72,
+        0.7358,
+        -59.865
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_34",
+      "name": "Lobby_Gold_Palm_Planter_NW",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.4017,
+        0.6994,
+        -7.1275
+      ],
+      "size": [
+        0.46,
+        1.3987,
+        0.46
+      ],
+      "min": [
+        -4.6317,
+        0,
+        -7.3575
+      ],
+      "max": [
+        -4.1717,
+        1.3988,
+        -6.8975
+      ],
+      "worldPosition": [
+        -92.47,
+        0.7044,
+        -74.35
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_35",
+      "name": "Lobby_Gold_Palm_Planter_NE",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.3883,
+        0.6994,
+        -7.1275
+      ],
+      "size": [
+        0.46,
+        1.3987,
+        0.46
+      ],
+      "min": [
+        4.1583,
+        0,
+        -7.3575
+      ],
+      "max": [
+        4.6183,
+        1.3988,
+        -6.8975
+      ],
+      "worldPosition": [
+        -83.68,
+        0.7044,
+        -74.35
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_36",
+      "name": "Lobby_Gold_Palm_Planter_East_Ent",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.3883,
+        0.6994,
+        -0.9275
+      ],
+      "size": [
+        0.46,
+        1.3987,
+        0.46
+      ],
+      "min": [
+        4.1583,
+        0,
+        -1.1575
+      ],
+      "max": [
+        4.6183,
+        1.3988,
+        -0.6975
+      ],
+      "worldPosition": [
+        -83.68,
+        0.7044,
+        -68.15
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_37",
+      "name": "Lobby_Gold_Palm_Planter_NW_Desk",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.4017,
+        0.6994,
+        -0.9275
+      ],
+      "size": [
+        0.46,
+        1.3987,
+        0.46
+      ],
+      "min": [
+        -4.6317,
+        0,
+        -1.1575
+      ],
+      "max": [
+        -4.1717,
+        1.3988,
+        -0.6975
+      ],
+      "worldPosition": [
+        -92.47,
+        0.7044,
+        -68.15
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_38",
+      "name": "Lobby_Gold_Palm_Planter_SW_Desk",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.4017,
+        0.6949,
+        4.7225
+      ],
+      "size": [
+        0.46,
+        1.3897,
+        0.46
+      ],
+      "min": [
+        -4.6317,
+        0,
+        4.4925
+      ],
+      "max": [
+        -4.1717,
+        1.3898,
+        4.9525
+      ],
+      "worldPosition": [
+        -92.47,
+        0.6999,
+        -62.5
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_39",
+      "name": "Lobby_Luggage_Rack",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.4883,
+        0.9214,
+        5.6725
+      ],
+      "size": [
+        0.6,
+        1.8412,
+        1.24
+      ],
+      "min": [
+        4.1883,
+        0.0008,
+        5.0525
+      ],
+      "max": [
+        4.7883,
+        1.842,
+        6.2925
+      ],
+      "worldPosition": [
+        -83.58,
+        0.9264,
+        -61.55
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_40",
+      "name": "Lobby_Gold_Flamingo_Tall_North",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -1.5217,
+        0.5999,
+        -7.7975
+      ],
+      "size": [
+        0.38,
+        1.1999,
+        0.38
+      ],
+      "min": [
+        -1.7117,
+        0,
+        -7.9875
+      ],
+      "max": [
+        -1.3317,
+        1.1998,
+        -7.6075
+      ],
+      "worldPosition": [
+        -89.59,
+        0.6049,
+        -75.02
+      ]
+    },
+    {
+      "id": "sunset_lobby_obstacle_41",
+      "name": "Lobby_Gold_Flamingo_Preening_North",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.6233,
+        0.4508,
+        -7.7975
+      ],
+      "size": [
+        0.38,
+        0.9015,
+        0.38
+      ],
+      "min": [
+        1.4333,
+        0,
+        -7.9875
+      ],
+      "max": [
+        1.8133,
+        0.9016,
+        -7.6075
+      ],
+      "worldPosition": [
+        -86.445,
+        0.4558,
+        -75.02
+      ]
+    }
+  ]
+}
