@@ -49,6 +49,7 @@ export function createDotsDome({THREE,GLTFLoader}) {
     root.traverse(o=>{if(!o.isMesh)return;geometries.add(o.geometry);for(const material of Array.isArray(o.material)?o.material:[o.material]){materials.add(material);for(const value of Object.values(material))if(value?.isTexture)textures.add(value);}});
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
   }
+  const interior=createDomeInterior({THREE,GLTFLoader,group,release});
   const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
   const ready=Promise.allSettled([
     new GLTFLoader().loadAsync(base+'dome.glb'),
@@ -66,8 +67,61 @@ export function createDotsDome({THREE,GLTFLoader}) {
     group.add(model);state='ready';
   }).catch(error=>{if(state!=='disposed'){state='error';if(model){release(model);model=null;}collision?.dispose();console.warn('Dome unavailable',error);}});
   return {group,ready,get status(){return state;},
-    update(delta){mixer?.update(delta);},
-    checkCollision(next,current,radius){return state==='ready'&&collision.checkCollision(next,current,radius,group.position);},
-    dispose(){if(state==='disposed')return;state='disposed';abort.abort();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);release(model);model=null;}collision?.dispose();group.removeFromParent();group.clear();}
+    update(delta,player){mixer?.update(delta);if(state==='ready')interior.update(player);},
+    surface(pos,feet){return interior.surface(pos,feet);},
+    checkCollision(next,current,radius){return state==='ready'&&(interior.checkCollision(next,current,radius)||collision.checkCollision(next,current,radius,group.position));},
+    dispose(){if(state==='disposed')return;state='disposed';interior.dispose();abort.abort();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);release(model);model=null;}collision?.dispose();group.removeFromParent();group.clear();}
   };
+}
+
+// Separate, exportable interior. Coordinates are already final metres at the dome origin.
+export function createDomeInterior({THREE,GLTFLoader,group,release}) {
+ const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
+ let inside=false,previous=null,model=null,data=null,loading=false,generation=0,disposed=false,retryAt=0;
+ const local=new THREE.Vector3();
+ function unload(){generation++;if(model){model.removeFromParent();release(model);}model=null;data=null;loading=false;}
+ async function load(){
+  if(disposed||!inside||model||loading||Date.now()<retryAt)return;
+  loading=true;const ticket=++generation;
+  const results=await Promise.allSettled([new GLTFLoader().loadAsync(base+'interior-one.glb'),fetch(base+'interior-one-collisions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();})]);
+  const gltf=results[0].status==='fulfilled'?results[0].value:null;
+  if(disposed||!inside||ticket!==generation){if(gltf)release(gltf.scene);return;}
+  loading=false;
+  if(results.some(r=>r.status==='rejected')){if(gltf)release(gltf.scene);retryAt=Date.now()+5000;console.warn('Dome interior unavailable',results);return;}
+  data=results[1].value;model=gltf.scene;model.name='Dome_Interior_One';group.add(model);
+ }
+ function inPolygon(x,z,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
+ function pointDistance(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);}
+ return {
+  get active(){return !!model;},
+  update(player){
+   if(disposed||!player)return;local.copy(player).sub(group.position);
+   // First position supports a saved spawn inside; proximity outside never mounts it.
+   if(!previous)inside=Math.hypot(local.x,local.z)<9.8&&local.y>=0&&local.y<17;
+   else if(Math.abs(local.x)<1.85&&Math.abs(previous.x)<1.85&&local.y<4.5&&previous.y<4.5){
+    for(const side of [-1,1]){
+     const before=previous.z*side-9.9,after=local.z*side-9.9;
+     if(before>=0&&after<0)inside=true;
+     if(before<0&&after>=0)inside=false;
+    }
+   }
+   if(Math.hypot(local.x,local.z)>12.4||local.y<-1||local.y>19)inside=false;
+   previous=local.clone();if(inside)load();else if(model||loading)unload();
+  },
+  surface(pos,feet){
+   if(!data)return null;const x=pos.x-group.position.x,z=pos.z-group.position.z,f=feet-group.position.y;
+   let best=null;
+   for(const s of data.surfaces){if(Math.abs(f-s.y)<=.65&&inPolygon(x,z,s.polygon)&&(best===null||s.y>best))best=s.y;}
+   return best===null?null:best+group.position.y;
+  },
+  checkCollision(next,current,radius){
+   if(!data)return false;
+   const steps=Math.max(1,Math.ceil(next.distanceTo(current)/.1));
+   for(let i=1;i<=steps;i++){
+    local.lerpVectors(current,next,i/steps).sub(group.position);const feet=local.y-2;
+    for(const rail of data.rails){if(feet<rail.top&&local.y>rail.bottom+.15&&pointDistance(local.x,local.z,rail.a,rail.b)<radius+.035)return true;}
+   }return false;
+  },
+  dispose(){disposed=true;inside=false;unload();previous=null;}
+ };
 }
