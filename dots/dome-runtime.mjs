@@ -22,7 +22,7 @@ export function createDomeCollision(THREE,data,scale,offset) {
       const steps=Math.max(1,Math.ceil(next.distanceTo(current)/.12));
       for(let step=1;step<=steps;step++){
         position.lerpVectors(current,next,step/steps).sub(origin);
-        query.min.set(position.x-radius,position.y-2+.15,position.z-radius);
+        query.min.set(position.x-radius,position.y-2+.20,position.z-radius);
         query.max.set(position.x+radius,position.y,position.z+radius);
         const seen=new Set();
         for(let x=Math.floor(query.min.x/cellSize);x<=Math.floor(query.max.x/cellSize);x++){
