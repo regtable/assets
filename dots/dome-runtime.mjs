@@ -69,11 +69,12 @@ export function createDotsDome({THREE,GLTFLoader}) {
   return {group,ready,get status(){return state;},
     update(delta,player){mixer?.update(delta);if(state==='ready')interior.update(player);},
     surface(pos,feet){return interior.surface(pos,feet);},
-    checkCollision(next,current,radius){return state==='ready'&&(interior.checkCollision(next,current,radius)||collision.checkCollision(next,current,radius,group.position));},
+    checkCollision(next,current,radius){if(state==='ready')interior.slideMovement(next,current,radius);return state==='ready'&&(interior.checkCollision(next,current,radius)||collision.checkCollision(next,current,radius,group.position));},
     dispose(){if(state==='disposed')return;state='disposed';interior.dispose();abort.abort();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);release(model);model=null;}collision?.dispose();group.removeFromParent();group.clear();}
   };
 }
 
+// Separate, exportable interior. Coordinates are already final metres at the dome origin.
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
 export function createDomeInterior({THREE,GLTFLoader,group,release}) {
  const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
@@ -121,6 +122,31 @@ export function createDomeInterior({THREE,GLTFLoader,group,release}) {
     local.lerpVectors(current,next,i/steps).sub(group.position);const feet=local.y-2;
     for(const rail of data.rails){if(feet<rail.top&&local.y>rail.bottom+.15&&pointDistance(local.x,local.z,rail.a,rail.b)<radius+.035)return true;}
    }return false;
+  },
+  slideMovement(next,current,radius){
+   if(!data)return;
+   const distance=next.distanceTo(current),steps=Math.max(1,Math.ceil(distance/.08));
+   const dx=(next.x-current.x)/steps,dz=(next.z-current.z)/steps;
+   let x=current.x-group.position.x,z=current.z-group.position.z;
+   const feet=current.y-group.position.y-2,head=current.y-group.position.y,limit=radius+.038;
+   for(let step=0;step<steps;step++){
+    x+=dx;z+=dz;
+    for(let pass=0;pass<6;pass++){
+     let changed=false;
+     for(const rail of data.rails){
+      if(feet>=rail.top||head<=rail.bottom+.15)continue;
+      const vx=rail.b[0]-rail.a[0],vz=rail.b[1]-rail.a[1];
+      const t=Math.max(0,Math.min(1,((x-rail.a[0])*vx+(z-rail.a[1])*vz)/(vx*vx+vz*vz)));
+      const qx=rail.a[0]+t*vx,qz=rail.a[1]+t*vz;
+      let nx=x-qx,nz=z-qz,len=Math.hypot(nx,nz);
+      if(len>=limit)continue;
+      if(len<1e-8){nx=current.x-group.position.x-qx;nz=current.z-group.position.z-qz;len=Math.hypot(nx,nz)||1;}
+      x=qx+nx/len*limit;z=qz+nz/len*limit;changed=true;
+     }
+     if(!changed)break;
+    }
+   }
+   next.x=x+group.position.x;next.z=z+group.position.z;
   },
   dispose(){disposed=true;inside=false;unload();previous=null;}
  };
