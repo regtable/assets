@@ -13,10 +13,10 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  let manifest=fallback,manifestReady=false,selected='woodland',pending=null,disposed=false,inside=false,wasInside=false,selectionTicket=0,activeShowId=null;
  const abort=new AbortController();
  const definition=id=>manifest.interiors.find(d=>d.id===id);
- const woodland=createWoodland({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected:()=>selected==='woodland',getDefinition:()=>definition('woodland'),shouldPreload:()=>selected==='woodland'||pending?.id==='woodland'});
+ const woodland=createWoodland({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected:()=>selected==='woodland',isVisible:()=>selected==='woodland'||pending?.id==='woodland',getDefinition:()=>definition('woodland'),shouldPreload:()=>selected==='woodland'||pending?.id==='woodland'});
  rooms.set('woodland',woodland);
  const consoleRoot=new THREE.Group();consoleRoot.name='Dome inner rail selection plates';consoleRoot.visible=false;group.add(consoleRoot);
- let returnPose=null,guideRequest=null,guideWritten=false;
+ let returnPose=null,guideRequest=null,guideWritten=false,floorBridge=null;
  const lastGuidePose=new THREE.Quaternion(),destination=new THREE.Quaternion(),parentRotation=new THREE.Quaternion();
  const aim=new THREE.Matrix4(),eyeWorld=new THREE.Vector3(),aimWorld=new THREE.Vector3();
  const hudStyle=new WeakMap();
@@ -76,19 +76,24 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  }
  async function ensureRoom(def){
   let room=rooms.get(def.id);
-  if(!room){room=createWoodland({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected:()=>selected===def.id,getDefinition:()=>definition(def.id),shouldPreload:()=>selected===def.id||pending?.id===def.id});rooms.set(def.id,room);}
+  if(!room){room=createWoodland({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected:()=>selected===def.id,isVisible:()=>selected===def.id||pending?.id===def.id,getDefinition:()=>definition(def.id),shouldPreload:()=>selected===def.id||pending?.id===def.id});rooms.set(def.id,room);}
   if(!room.prepared)await room.prepare();if(!room.prepared)throw Error('Interior assets unavailable');return room;
  }
 
  function groundCamera(){if(!camera)return;const feet=group.position.y+.06;if(camera.position.y>feet+2.65||camera.position.y<feet+1.5)camera.position.y=feet+2;if(Math.hypot(camera.position.x-group.position.x,camera.position.z-group.position.z)<1.4)camera.position.z=group.position.z-3;}
  async function select(id,restore=false,mode=null){
-  const def=definition(id);if(disposed||!inside||!def?.enabled||id===selected)return;
+  const def=definition(id);if(disposed||!inside||!def?.enabled||id===selected||pending?.id===id)return;
   if(!restore&&!returnPose&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};
   const ticket=++selectionTicket;message.textContent='Preparing '+def.title+'…';
   try{
    if(def.type==='gltf')await ensureRoom(def);else await ensureShow(def);
    if(disposed||ticket!==selectionTicket||!inside)return;
-   for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=null;pending={id,time:1.08,restore,mode};message.textContent='Changing interior…';panel.style.display='none';
+   const show=shows.get(id);show?.preview?.(mode||{id:'live'});
+   // Reveal the destination first. Selection and collision ownership stay
+   // with the current scene until the incoming floor has finished revealing.
+   pending={id,time:1.08,restore,mode,preview:!!show?.preview};
+   if(show)holograms.show(show.group);
+   message.textContent='Changing interior…';panel.style.display='none';
   }catch(error){if(!disposed)message.textContent='Show unavailable: '+error.message;}
  }
  leave.onclick=()=>select(manifest.defaultInterior,true);
@@ -120,14 +125,24 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   handleClick(object){if(!inside||disposed)return false;for(let o=object;o&&o!==group;o=o.parent)if(o.userData?.isDomeSelector){if(doc.pointerLockElement)doc.exitPointerLock?.();if(selected===manifest.defaultInterior&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};const d=definition(o.userData.domeInterior);if(d)openChoice(d);else{drawChoices();panel.style.display='block';}return true;}return false;},
   update(delta,player){
    if(disposed||!manifestReady)return;for(const room of rooms.values())room.update(player);inside=woodland.inside;consoleRoot.visible=inside&&selected===manifest.defaultInterior&&!pending;
-   if(wasInside&&!inside){selectionTicket++;pending=null;returnPose=null;guideRequest=null;guideWritten=false;panel.style.display='none';for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=manifest.defaultInterior;}
+   if(wasInside&&!inside){selectionTicket++;pending=null;returnPose=null;floorBridge=null;guideRequest=null;guideWritten=false;panel.style.display='none';for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=manifest.defaultInterior;}
    wasInside=inside;
-   let mode=null;
-   if(inside&&pending){pending.time-=delta;if(pending.time<=0){
-    const arrival=pending;pending=null;selected=arrival.id;mode=arrival.mode;
-    if(arrival.restore&&returnPose&&camera){camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);returnPose=null;}
-   }}
-   const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();if(!currentShow.settingsTrigger)settings.replaceChildren(summary,currentShow.controls);currentShow.activate();currentShow.setMode?.(mode||{id:'live'});settings.open=false;
+   if(floorBridge&&(floorBridge.time-=delta)<=0)floorBridge=null;
+   let mode=null,preview=false;
+   if(inside&&pending){
+    const nextShow=shows.get(pending.id);
+    if(pending.preview&&nextShow?.group.visible)nextShow.update(delta);
+    pending.time-=delta;
+    if(pending.time<=0){
+     const arrival=pending,outgoing=shows.get(selected);pending=null;selected=arrival.id;mode=arrival.mode;preview=arrival.preview;
+     if(outgoing&&outgoing!==nextShow)outgoing.deactivate?.();
+     if(arrival.restore&&returnPose&&camera){
+      camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);
+      floorBridge={x:camera.position.x,z:camera.position.z,height:camera.position.y-2,time:.6};returnPose=null;
+     }
+    }
+   }
+   const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();if(!currentShow.settingsTrigger)settings.replaceChildren(summary,currentShow.controls);if(!preview)currentShow.setMode?.(mode||{id:'live'});currentShow.activate({preview});settings.open=false;
     const day=doc.querySelector?.('button[title^="Sky Mode" i],button[aria-label^="Sky Mode" i]');
     (day?.parentElement||host).append(hud);
     hud.style.cssText='display:flex;gap:4px;align-items:center;pointer-events:auto;'+(day?'':'position:absolute;right:10px;top:60px;');
@@ -135,13 +150,19 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
     if(currentShow.settingsTrigger)currentShow.controls.style.cssText='display:grid;gap:6px;color:#d6edff;font:13px system-ui';
     hud.replaceChildren(leave,currentShow.settingsTrigger||settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
     if(currentShow.group.userData.seated&&camera)camera.position.set(group.position.x,group.position.y+2.055,group.position.z);}
-   for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);}
+   for(const [id,show] of shows){if(inside&&(selected===id||pending?.id===id))holograms.show(show.group);else holograms.hide(show.group);}
    if(currentShow?.group.visible)currentShow.update(delta);
    steer(currentShow,delta);
    hud.style.display=inside&&(shows.has(selected)||shows.has(pending?.id))?'flex':'none';
-   onShellVisible?.(!(inside&&[...shows.values()].some(show=>show.group.visible)));
+   onShellVisible?.(!(inside&&shows.has(selected)));
   },
-  surface(pos,feet){if(inside&&shows.has(selected))return shows.get(selected).surface?.(pos,group)??group.position.y+.055;return rooms.get(selected)?.surface(pos,feet)??null;},
+  surface(pos,feet){
+   if(inside&&shows.has(selected))return shows.get(selected).surface?.(pos,group)??group.position.y+.055;
+   const floor=rooms.get(selected)?.surface(pos,feet);
+   if(floor!=null)return floor;
+   if(inside&&floorBridge&&Math.hypot(pos.x-floorBridge.x,pos.z-floorBridge.z)<.8)return floorBridge.height;
+   return null;
+  },
   checkCollision(next,current,radius){return shows.get(selected)?.checkCollision?.(next,current,radius,group)??rooms.get(selected)?.checkCollision(next,current,radius)??false;},
   slideMovement(next,current,radius){const show=shows.get(selected);if(show?.checkCollision){if(show.checkCollision(next,current,radius,group)){const x=next.x;next.x=current.x;if(show.checkCollision(next,current,radius,group)){next.x=x;next.z=current.z;if(show.checkCollision(next,current,radius,group)){next.x=current.x;next.z=current.z;}}}}else rooms.get(selected)?.slideMovement(next,current,radius);},
   dispose(){if(disposed)return;disposed=true;selectionTicket++;abort.abort();for(const room of rooms.values())room.dispose();rooms.clear();for(const show of shows.values()){holograms.forget(show.group);show.dispose();show.group.removeFromParent();release(show.group);}shows.clear();hud.remove();host.remove();consoleRoot.removeFromParent();release(consoleRoot);onShellVisible?.(true);}

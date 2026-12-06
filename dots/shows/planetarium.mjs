@@ -449,12 +449,13 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    const currentR=Math.hypot(current.x-parent.position.x,current.z-parent.position.z);
    return nextR>boundary&&nextR>currentR;
   },
+  preview(mode){activeViewer=false;intro=0;brightness=0;this.setMode(mode);},
   setMode(mode){chooseSite(mode?.observer);restoreAnnotations();for(const o of bodySprites.values())o.reveal=0;for(const v of cometVisuals)v.reveal=0;for(const cue of cues.values())cue.strength=0;tour=mode?.kind==='day-tour'?mode:null;guideElapsed=0;guideFocus=-1;guideStage=-1;showerSite=null;focusSite=null;featuredName=null;clearLook();live=true;demo=false;group.userData.seated=!!tour;const midnight=new Date();midnight.setUTCHours(0,0,0,0);tourMidnight=+midnight;delete group.userData.tourTarget;
    if(tour){group.userData.tourTarget=new THREE.Vector3(0,7,-9);}
    refresh();tourCaption.textContent=tour?'Starting · A day beneath the stars':'Live sky at '+location.name;},
-  activate(){activeViewer=true;intro=0;brightness=0;refresh();},
+  activate({preview=false}={}){activeViewer=true;if(!preview){intro=0;brightness=0;}refresh();},
   update(delta){if(disposed||!group.visible)return;intro+=delta;brightness=Math.min(1,Math.max(0,(intro-.55)/.6));
-   if(tour?.kind==='day-tour'){
+   if(activeViewer&&tour?.kind==='day-tour'){
     guideElapsed+=delta;live=false;const daySeconds=120,showerSeconds=18,cometSeconds=26,showerCount=3;
     const stage=guideElapsed<daySeconds?0:guideElapsed<daySeconds+showerSeconds*showerCount?1+Math.floor((guideElapsed-daySeconds)/showerSeconds):4;
     if(guideElapsed>=daySeconds+showerSeconds*showerCount+cometSeconds){tour=null;featuredName=null;clearLook();live=true;demo=false;delete group.userData.tourTarget;group.userData.seated=false;refresh();tourCaption.textContent='Show complete · returned to live system time at '+location.name;}
@@ -469,7 +470,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
     }
    }
    currentDate=now();uiTick-=delta;updateSky(currentDate);clouds.update(delta,prefs.weather,Math.max(0,sunAltitude*2));
-   if(!skyModal.isOpen())updateLook(delta);syncStarLayers(delta);
+   if(activeViewer&&!skyModal.isOpen())updateLook(delta);syncStarLayers(delta);
    for(const body of ['Sun','Moon']){
     const lamp=lamps[body];
     lamp.position.copy(bodySprites.get(body).anchor.position).applyQuaternion(celestialFrame.quaternion);
