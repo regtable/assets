@@ -54,9 +54,21 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const celestialFrame=new THREE.Group();celestialFrame.name='Shared equatorial sky frame';celestialFrame.position.y=eye;group.add(celestialFrame);
  for(let i=0;i<attr.count;i++)attr.setXYZ(i,eq[i*3]*radius,eq[i*3+1]*radius,eq[i*3+2]*radius);attr.needsUpdate=true;geometry.computeBoundingSphere();sky.position.y=eye;
  const orientationMatrix=new THREE.Matrix4();
- function orient(date){matrix=skyRotation(date,location);const m=matrix;
+ let orientationStart=-Infinity, orientationSite=null;
+ const firstRotation=new THREE.Quaternion(),lastRotation=new THREE.Quaternion();
+ function rotationAt(date,out){const m=skyRotation(date,location);
   orientationMatrix.set(-m[0][1],-m[1][1],-m[2][1],0,m[0][2],m[1][2],m[2][2],0,-m[0][0],-m[1][0],-m[2][0],0,0,0,0,1);
-  sky.quaternion.setFromRotationMatrix(orientationMatrix);celestialFrame.quaternion.copy(sky.quaternion);
+  out.setFromRotationMatrix(orientationMatrix).normalize();
+ }
+ function orient(date){
+  const time=date.getTime(),interval=60000;
+  if(location!==orientationSite||time<orientationStart||time>=orientationStart+interval){
+   orientationStart=time;orientationSite=location;
+   rotationAt(date,firstRotation);rotationAt(new Date(time+interval),lastRotation);
+   matrix=skyRotation(date,location);
+  }
+  sky.quaternion.slerpQuaternions(firstRotation,lastRotation,(time-orientationStart)/interval);
+  celestialFrame.quaternion.copy(sky.quaternion);
  }
  const bodySprites=new Map();
  const bodyColors={Sun:'#ffd46c',Moon:'#cbd3d8',Mercury:'#a99c8c',Venus:'#e3c18b',Mars:'#c66b42',Jupiter:'#c5a582',Saturn:'#d8c08a',Uranus:'#96dedc',Neptune:'#587dd6'};
@@ -164,7 +176,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
       const focus=Math.floor(guideElapsed/15);if(focus!==guideFocus){guideFocus=focus;const preferred=['Ursa Major','Cassiopeia','Orion','Cygnus','Leo','Scorpius','Taurus','Gemini'];let list=constellations.constellations.filter(c=>preferred.includes(c.name));const rot=skyRotation(fixedDate,location);list=list.filter(c=>toHorizon(equatorialVector(...c.position),rot).up>.15);const c=list[focus%Math.max(1,list.length)];if(c){group.userData.guideName=c.name;matrix=rot;group.userData.tourTarget=point(equatorialVector(...c.position));}}
      }else if(stage<4){const names=['Quadrantids','Perseids','Geminids'],shower=events.meteorShowers.find(x=>x.name===names[stage-1]);if(shower){const date=new Date(events.reviewedYear+'-'+shower.peak+'T02:00:00Z');for(let h=0;h<24;h++){date.setUTCHours(h);if(toHorizon(equatorialVector(shower.ra,shower.dec),skyRotation(date,location)).up>.4)break;}fixedDate=date;demo=true;tourCaption.textContent=shower.name+' · calendar peak demonstration · accelerated illustrative meteors, not a prediction of individual streaks.';if(stage!==guideStage){matrix=skyRotation(date,location);group.userData.tourTarget=point(equatorialVector(shower.ra,shower.dec));nextMeteor=0;}}}
      else{demo=false;const comet=events.comets?.[0];fixedDate=new Date((comet.elements.tp-2440587.5)*86400000+(guideElapsed-daySeconds-showerSeconds*3-cometSeconds/2)*86400000*2);const pos=cometEquatorial(comet,fixedDate);tourCaption.textContent=comet.name+' · replay near perihelion · approximate orbit; tail and marker enlarged for explanation.';if(pos&&stage!==guideStage){matrix=skyRotation(fixedDate,location);group.userData.tourTarget=point(equatorialVector(pos.ra,pos.dec));}}
-     guideStage=stage;rotate=0;if(repaint>.5)repaint=.5;
+     if(stage!==guideStage)repaint=0;guideStage=stage;if(repaint>5)repaint=5;
     }
    }
    currentDate=now();repaint-=delta;rotate-=delta;uiTick-=delta;orient(currentDate);if(repaint<=0){paint(currentDate);repaint=30;}
