@@ -21,7 +21,7 @@ export function cometEquatorial(comet,date){
  const gx=ex-earth.x,gy=ey*Math.cos(ob)-ez*Math.sin(ob)-earth.y,gz=ey*Math.sin(ob)+ez*Math.cos(ob)-earth.z;
  return {ra:(Math.atan2(gy,gx)/RAD+360)%360,dec:Math.atan2(gz,Math.hypot(gx,gy))/RAD};
 }
-export async function createPlanetarium({THREE,GLTFLoader,base,definition,observer,signal,camera,interactionElement,release,document:doc=globalThis.document}){
+export async function createPlanetarium({THREE,GLTFLoader,base,definition,observer,signal,camera,interactionElement,release,onExit,document:doc=globalThis.document}){
  const json=async path=>{const r=await fetch(new URL(path,base),{signal,cache:'no-store'});if(!r.ok)throw Error('Sky catalogue HTTP '+r.status);return r.json();};
  const [stars,constellations,events]=await Promise.all([json(definition.stars),json(definition.constellations),json(definition.events)]);
  const group=new THREE.Group();group.name='Dome_Interior_Planetarium';
@@ -405,9 +405,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const controls=doc.createElement('div');controls.style.cssText='display:grid;gap:8px;color:#d6edff;font:13px system-ui';
  const heading=doc.createElement('strong');heading.textContent='Astronomical sky';controls.append(heading);
  const status=doc.createElement('div');status.style.cssText='max-width:340px;line-height:1.4';controls.append(status);
- const toolbar=doc.createElement('div');toolbar.style.cssText='display:flex;gap:6px;align-items:center';
  const actionButton=doc.createElement('button');actionButton.type='button';
- toolbar.append(actionButton);
  function syncLookControls(){
   const [kind,name]=split(aimed),state=annotations.get(aimed)||0;
   const label=!aimed?'Look at the sky':state===0?'Show name':kind==='stars'&&state===1?'Keep lines':'Clear';
@@ -440,9 +438,9 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const skyModal=createSkySettings({doc,preferences:prefs,getObserver:()=>({...location}),getSites:()=>observingSites(observer),
   setObserver(site){chooseSite(site);refresh();if(!tour)tourCaption.textContent='Live sky at '+location.name;},
   onSettings(k){ensurePreferenceCues();syncStarLayers();if(k==='meteors'){nextMeteor=0;if(!prefs.meteors)for(const m of meteors){m.age=m.life;m.line.visible=false;}}},
-  onOpen(){pressed=null;clearLook();},skyInfo:controls});
+  onOpen(){pressed=null;syncLookControls();},onExit,skyInfo:controls,targetAction:actionButton});
  ensurePreferenceCues();
- return {group,controls,toolbar,settingsTrigger:skyModal.trigger,events,getObserver:()=>({...location}),deactivate(){activeViewer=false;skyModal.close();pressed=null;clearLook();delete group.userData.tourTarget;},
+ return {group,controls,settingsTrigger:skyModal.trigger,modalOpen:skyModal.isOpen,events,getObserver:()=>({...location}),deactivate(){activeViewer=false;skyModal.close();pressed=null;clearLook();delete group.userData.tourTarget;},
   checkCollision(next,current,playerRadius,parent){
    const boundary=radius-.25-Math.max(0,playerRadius||0);
    const nextR=Math.hypot(next.x-parent.position.x,next.z-parent.position.z);

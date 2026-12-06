@@ -23,7 +23,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- const page=await browser.newPage();
+ const page=await browser.newPage(process.env.DOME_NARROW_VIEWPORT?{viewport:{width:390,height:844},hasTouch:true}:{});
  // Keep fixtures offline: the runtime still requests its original published URLs.
  await page.route('https://raw.githubusercontent.com/regtable/assets/main/dots/**',async route=>{const suffix=route.request().url().split('/main/dots/')[1];await route.fulfill({response:await page.request.get(origin+'/repo/dots/'+suffix)});});
  await page.route('https://geocoding-api.open-meteo.com/v1/search?**',async route=>{

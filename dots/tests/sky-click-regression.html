@@ -25,6 +25,8 @@ function button(label){const b=[...document.querySelectorAll('button')].find(b=>
 const wait=async(predicate,n=1800)=>{for(let i=0;i<n;i++){step();if(predicate())return;await new Promise(requestAnimationFrame);}throw Error('Timed out: '+predicate);};
 const show=()=>find('Dome_Interior_Planetarium');
 const assert=(c,m)=>{if(!c)throw Error(m);};
+const openGlobe=()=>document.querySelector('button[aria-label="Sky settings and location"]').click();
+const exitSky=()=>{openGlobe();button('Exit sky show').click();};
 const sky=()=>find('Full-sphere astronomical projection');
 const anchor=()=>find('Moon body and label');
 const snap=()=>({sky:sky().quaternion.toArray(),moon:anchor().position.toArray(),camera:camera.quaternion.toArray(),texture:sky().material.map.version});
@@ -82,7 +84,10 @@ window.run=async()=>{
  assert(!dome.checkCollision(pos(0,2,-2.7),pos(0,2,-2.6),.24),'walking is not locked');
  const outer=pos(0,2,-11.4),inner=pos(0,2,-10.9);dome.checkCollision(outer,inner,.24);assert(outer.z===inner.z,'walking cannot leave the sky projection');
  const globe=document.querySelector('button[aria-label="Sky settings and location"]');assert(globe,'globe is in the sky toolbar');
+ assert(globe.parentElement.querySelectorAll('button').length===1,'only the globe in the sky toolbar');
  globe.click();const dialog=document.querySelector('dialog[open].copper-sky-dialog');assert(dialog,'globe opens dialog');
+ const bounds=dialog.getBoundingClientRect();assert(Math.abs(bounds.x+bounds.width/2-innerWidth/2)<2&&Math.abs(bounds.y+bounds.height/2-innerHeight/2)<2,'blue glass dialog centred on the viewport');
+ assert(dialog.contains(document.querySelector('[data-sky-target]'))&&dialog.contains(button('Exit sky show')),'target action and Exit live inside the dialog');
  const input=name=>[...dialog.querySelectorAll('label')].find(e=>e.textContent.trim()===name)?.querySelector('input');
  const ctl=t=>[...dialog.querySelectorAll('button')].find(b=>b.textContent===t);
  const settingsCache=()=>JSON.parse(localStorage.getItem('copper-corner:planetarium:preferences:v1'));
@@ -119,7 +124,7 @@ window.run=async()=>{
  assert(dist(before.sky,after.sky)<1e-9&&dist(before.camera,after.camera)<1e-9,'stationary sky and camera at fixed wall UTC');
  const originalX=camera.position.x;camera.position.x+=.5;state.player.x+=.5;step();
  assert(camera.position.x===originalX+.5,'walking camera retained');camera.position.x=originalX;state.player.x-=.5;
- button('Exit').click();await wait(()=>woodland().visible);
+ exitSky();await wait(()=>woodland().visible);
  assert(show().visible&&Math.abs(dome.surface(camera.position,camera.position.y-2)-12.075)<.005,'woodland returns before the sky releases its floor');
  await wait(()=>{assert(dome.surface(camera.position,camera.position.y-2)!=null,'no unsupported frame when leaving sky');return find('Dome inner rail selection plates').visible;});
  assert(camera.position.distanceTo(upper)<1e-6&&Math.abs(dome.surface(upper,upper.y-2)-railFloor)<1e-5,'exit restores raised rail pose');
@@ -142,7 +147,7 @@ window.run=async()=>{
  const onLine=([a,b])=>frame.localToWorld(a.clone().lerp(b,.5).normalize().multiplyScalar(11.55-.08));
  const point=()=>onLine(pickLine(featured));
  function aimAt(vector){for(let i=0;i<50;i++){camera.lookAt(vector());step();}}
- const act=(label,target)=>{const b=button(label);assert(b.dataset.skyTarget===target,'expected gaze target '+target);b.click();};
+ const act=(label,target)=>{openGlobe();const b=button(label);assert(b.closest('dialog[open]')&&b.dataset.skyTarget===target,'modal retained gaze target '+target);b.click();b.closest('dialog').close();};
  const serpent=catalogue.constellations.find(c=>c.name==='Serpens Caput');
  const aimName=()=>document.querySelector('[data-sky-target]')?.dataset.skyTarget;
  aimAt(()=>frame.localToWorld(new T.Vector3(...equatorialVector(...serpent.position)).multiplyScalar(11.55-.31)));
@@ -188,7 +193,7 @@ window.run=async()=>{
  }
  assert(seen.size===5,'guided stages: '+[...seen]);assert(meteorSeen,'meteor streaks active without a toggle');
  assert(stars.visible&&sky().material.color.r>0&&name.visible&&lines.visible,'sky and cached annotation stay visible through tour');
- button('Exit').click();await wait(()=>find('Dome inner rail selection plates').visible);
+ exitSky();await wait(()=>find('Dome inner rail selection plates').visible);
  assert(camera.position.distanceTo(savedPosition)<1e-9&&dist(camera.quaternion.toArray(),savedQuaternion.toArray())<1e-9,'exact rail pose restored');
  startSky('Live now · Jodrell Bank','Jodrell Bank');
  await new Promise(r=>setTimeout(r,40));tick(25);

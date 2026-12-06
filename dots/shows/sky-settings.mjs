@@ -41,36 +41,44 @@ export function parseCoordinates(value){
  return validateObserver({name:latitude.toFixed(4)+'°, '+longitude.toFixed(4)+'°',latitude,longitude});
 }
 const style=`
-.copper-sky-dialog{color:#f6e9cf;background:#201c19;border:2px solid #b88549;border-radius:22px;padding:0;width:min(510px,calc(100vw - 28px));max-height:88dvh;overflow:auto;box-shadow:0 24px 85px #000b;font:14px system-ui,sans-serif;color-scheme:dark}
-.copper-sky-dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}
+.copper-sky-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;color:#e7f8ff;background:linear-gradient(152deg,rgba(20,49,82,.93),rgba(6,18,38,.94) 66%);border:1px solid #71bed68f;border-radius:22px;padding:0;width:min(530px,calc(100vw - 28px));max-height:88vh;max-height:88dvh;overflow:auto;box-shadow:0 24px 90px #010c26bd,0 0 38px #326bc138,inset 0 1px 0 #ccefff40;font:14px system-ui,sans-serif;color-scheme:dark;backdrop-filter:blur(18px) saturate(1.25)}
+.copper-sky-dialog::backdrop{background:#030b22a3;backdrop-filter:blur(8px) saturate(.8)}
 .copper-sky-dialog *{box-sizing:border-box}
-.copper-sky-dialog header{position:sticky;top:0;z-index:1;background:#231d18;border-bottom:1px solid #604936;padding:14px 17px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.copper-sky-dialog h2{font:700 17px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.10em;margin:0;color:#ffe2af}
-.copper-sky-dialog h3{margin:12px 0 4px;font:700 12px ui-monospace,monospace;color:#f8c787;text-transform:uppercase;letter-spacing:.085em}
-.copper-sky-dialog small{display:block;color:#cabca9;line-height:1.45;margin:7px 0}
+.copper-sky-dialog header{position:sticky;top:0;z-index:1;background:#0d2943f2;border-bottom:1px solid #5388a88f;padding:14px 17px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.copper-sky-dialog h2{font:700 16px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;margin:0;color:#e4f8ff}
+.copper-sky-dialog h3{margin:12px 0 4px;font:700 12px ui-monospace,monospace;color:#a8daff;text-transform:uppercase;letter-spacing:.085em}
+.copper-sky-dialog small{display:block;color:#b7d1e7;line-height:1.45;margin:7px 0}
 .copper-sky-dialog .copper-tabs,.copper-sky-dialog form,.copper-sky-dialog .copper-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.copper-sky-dialog .copper-tabs{padding:12px 17px;background:#1b1714}
+.copper-sky-dialog .copper-tabs{padding:12px 17px;background:#102a475c}
 .copper-sky-dialog .copper-body{padding:2px 17px 18px}
-.copper-sky-dialog button,.copper-sky-dialog select,.copper-sky-dialog input:not([type=range]):not([type=checkbox]){font:inherit;border-radius:8px;padding:7px 10px;border:1px solid #826348;background:#2a231d;color:#fff2dc;min-height:34px}
+.copper-sky-dialog footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;position:sticky;bottom:0;padding:10px 17px;background:#0b213af5;border-top:1px solid #638eac8c;z-index:1}
+.copper-sky-dialog footer .copper-row{flex:1}
+.copper-sky-dialog footer span{color:#b7d1e7}
+.copper-sky-dialog button,.copper-sky-dialog select,.copper-sky-dialog input:not([type=range]):not([type=checkbox]){font:inherit;border-radius:9px;padding:7px 10px;border:1px solid #69a3cc8c;background:#183553e8;color:#eaf8ff;min-height:36px}
 .copper-sky-dialog button{cursor:pointer}
-.copper-sky-dialog button[aria-pressed=true]{background:#e3b77b;color:#22160e;border-color:#f7d49e;font-weight:700}
+.copper-sky-dialog button:hover:not(:disabled){background:#254f75}
+.copper-sky-dialog button:disabled{opacity:.6;cursor:default}
+.copper-sky-dialog button[aria-pressed=true]{background:#a2dbfd;color:#09283f;border-color:#cef3ff;font-weight:700}
 .copper-sky-dialog input[type=search],.copper-sky-dialog input[type=text]{flex:1;min-width:0}
 .copper-sky-dialog input[type=range]{min-width:110px;flex:1}
-.copper-sky-dialog input{accent-color:#f0b878}
-.copper-sky-dialog button:focus-visible,.copper-sky-dialog select:focus-visible,.copper-sky-dialog input:focus-visible,.copper-sky-dialog a:focus-visible{outline:2px solid #ffcd91;outline-offset:2px}
+.copper-sky-dialog input{accent-color:#8bd8ff}
+.copper-sky-dialog button:focus-visible,.copper-sky-dialog select:focus-visible,.copper-sky-dialog input:focus-visible,.copper-sky-dialog a:focus-visible{outline:2px solid #99e5ff;outline-offset:2px}
 .copper-sky-dialog label{min-height:30px}
 .copper-sky-dialog .copper-range label{width:min(145px,38%);display:flex;align-items:center}
 .copper-sky-dialog .copper-range output{min-width:32px;text-align:right}
-.copper-sky-dialog a{color:#ffd097}
+.copper-sky-dialog a{color:#a4e4ff}
 .copper-sky-dialog [hidden]{display:none!important}
 `;
-export function createSkySettings({doc,preferences,getObserver,setObserver,getSites,onSettings,onOpen,skyInfo}){
+export function createSkySettings({doc,preferences,getObserver,setObserver,getSites,onSettings,onOpen,onExit,skyInfo,targetAction}){
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.addEventListener('click',fn);return b;};
  const dialog=el('dialog');dialog.className='copper-sky-dialog';dialog.setAttribute('aria-label','Sky settings and location');
  const css=el('style',style);dialog.append(css);
  const header=el('header');const heading=el('h2','Sky observatory');header.append(heading,button('Close',()=>dialog.close()));dialog.append(header);
  const nav=el('div');nav.className='copper-tabs';const body=el('div');body.className='copper-body';dialog.append(nav,body);
+ const footer=el('footer'),actions=el('div');actions.className='copper-row';
+ if(targetAction)actions.append(el('span','Aimed object'),targetAction);
+ footer.append(actions,button('Exit sky show',()=>{dialog.close();onExit?.();}));dialog.append(footer);
  const display=el('section'),place=el('section');body.append(display,place);
  const setTab=(view)=>{display.hidden=view!=='settings';place.hidden=view!=='location';settings.setAttribute('aria-pressed',String(!display.hidden));where.setAttribute('aria-pressed',String(!place.hidden));};
  const settings=button('Settings',()=>setTab('settings'));const where=button('Location',()=>setTab('location'));nav.append(settings,where);setTab('settings');
@@ -119,11 +127,11 @@ export function createSkySettings({doc,preferences,getObserver,setObserver,getSi
  row(place).append(coord,button('Use coordinates',()=>{const s=parseCoordinates(coord.value);if(s)apply(s);else{const t=coord.value.trim().replace(/^\/\/\//,'');if(/^[\p{L}\p{M}-]+\.[\p{L}\p{M}-]+\.[\p{L}\p{M}-]+$/u.test(t)){words.href='https://what3words.com/'+encodeURIComponent(t);notice.textContent='Open the three-word square on the map, then paste its latitude and longitude here.';}else notice.textContent='Enter decimal latitude and longitude, or paste a full map link.';}}));
  row(place).append(words,button('Use my location',()=>{cancel();const ticket=version;const geo=doc.defaultView?.navigator?.geolocation;if(!geo){notice.textContent='Device location is unavailable here. Paste coordinates instead.';return;}notice.textContent='Waiting for location permission…';geo.getCurrentPosition(({coords:c})=>{if(ticket===version&&!disposed)apply({name:'My location',latitude:c.latitude,longitude:c.longitude,heightMetres:c.altitude});},()=>{if(ticket===version)notice.textContent='Could not use device location. Paste coordinates instead.';},{timeout:8500,maximumAge:60000});}));
  place.append(el('small','Includes full map links with coordinates. Three-word lookups stay on the what3words map.'),notice);
- const trigger=button('',()=>{if(dialog.open)return;doc.exitPointerLock?.();onOpen?.();currentText();notice.textContent='';dialog.showModal();});
- trigger.title='Sky settings and location';trigger.setAttribute('aria-label',trigger.title);trigger.setAttribute('aria-haspopup','dialog');
- trigger.style.cssText='display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #956e46;border-radius:50%;color:#ffe3b3;background:#29211a;cursor:pointer;';
+ const trigger=button('',()=>{if(dialog.open)return;doc.exitPointerLock?.();onOpen?.();currentText();notice.textContent='';dialog.showModal();trigger.setAttribute('aria-expanded','true');});
+ trigger.title='Sky settings and location';trigger.setAttribute('aria-label',trigger.title);trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
+ trigger.style.cssText='display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #83c9ef99;border-radius:50%;color:#cbefff;background:#173b5cdd;box-shadow:inset 0 1px 0 #aceeff47,0 0 12px #75bcf342;cursor:pointer;';
  const ns='http://www.w3.org/2000/svg',svg=doc.createElementNS(ns,'svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'19',height:'19',fill:'none',stroke:'currentColor','stroke-width':'1.5','aria-hidden':'true'}))svg.setAttribute(k,v);
  const ring=doc.createElementNS(ns,'circle');ring.setAttribute('cx','12');ring.setAttribute('cy','12');ring.setAttribute('r','9');const arcs=doc.createElementNS(ns,'path');arcs.setAttribute('d','M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18');svg.append(ring,arcs);trigger.append(svg);
- dialog.addEventListener('close',()=>{cancel();if(trigger.isConnected)trigger.focus({preventScroll:true});});
+ dialog.addEventListener('close',()=>{cancel();trigger.setAttribute('aria-expanded','false');if(trigger.isConnected)trigger.focus({preventScroll:true});});
  return {trigger,isOpen:()=>dialog.open,close(){if(dialog.open)dialog.close();cancel();},dispose(){disposed=true;cancel();dialog.remove();}};
 }
