@@ -1,5 +1,15 @@
 # Dome interiors and shows
 
+## Active assignment for Dot — finish the sky dome
+
+The visitor still sees continuous jitter after the constellation spheres and lighting update. Reproduce it, identify the cause, implement the repair and publish a testable release. Keep work inside the dome where possible. The owner will do the final in-space walkthrough.
+
+1. Build a minimal browser scene using the published manifest, real sky module, catalogue and landscape. Exercise live sky, a frozen UTC time and the full guided tour. Compare a stationary camera, manual mouse/touch look and walking. Record frame intervals and camera, sky and body transforms around a visible jump. Repeat across a body refresh, a focus change and a show transition.
+2. Trace camera ownership from the host into dome-runtime, the show director and the planetarium. Check for competing writes, repeated seating or restore calls, stale tour targets, time stepping and camera interpolation that changes with frame rate. Separately profile canvas texture uploads, ephemeris calculation, shader warmup and landscape loading. Use the measurements to distinguish transform jitter from dropped frames.
+3. Fix the measured cause. With fixed time and a stationary viewer, projected star centres and lines should stay still across refreshes. In live and accelerated time, artwork, spheres, labels, planets and lines should track together through the sky. Test at 30 and 60 fps. Manual look must remain responsive. Confirm the gentle line pulse only changes opacity, stars remain visible with lines off, and Sun/Moon illumination follows altitude and lunar phase.
+4. Walk the whole show flow. Enter through either doorway, select from the curved rail plates, choose live or curated, change observatory and UTC date, close the menus and run the 24-hour tour through its meteor and comet sequences back to system time. Exit to the plate position and heading, re-enter, and interrupt a transition. Verify the woodland, lake, black floor, collisions and controls switch and clean up correctly. Compare cold and warm transition timings.
+5. Commit the fix and a reproducible regression check in this repo. Document how to run it from a fresh checkout with its dependencies. Record the reproduced cause, before/after measurements, tested modes and any live-only checks for the owner. Publish the tested runtime and update runtimeUrl in the manifest. Verify the raw main manifest resolves to that release and its relative imports load. Supply the release ID and a short in-space walkthrough. If access to the host is required to reproduce the issue, give the owner one precise observation or capture to collect and report which checks passed independently.
+
 ## Entry points and scope
 
 - `dots/interiors.manifest.json` selects the default interior and lists available shows.
@@ -87,7 +97,7 @@ An external module cannot assume it can import the Flow SDK directly. Pass expli
 3. Check central selection, floor-first transition, no forest collision left in sky mode, Leave show, physical doorway exit, re-entry and interrupted changes.
 4. Check pointer/touch UI isolation, rejected media/geolocation requests, failed data loads and disposal.
 5. Preserve unrelated collaborator changes. Stage only explicit files.
-6. Code modules are pinned through the runtime's Git commit in `dotsDome.ts`. If code changes, publish a tested commit and update that single runtime pin. Relative show imports follow that pin. Asset/manifest edits alone do not require a new code pin.
+6. The stable entry point is the raw main dots/interiors.manifest.json. Publish versioned runtime modules first, then point runtimeUrl at the verified release. Confirm the active space adapter reads this field before requesting an adapter edit.
 7. If the adapter changes, send concise exact OLD TEXT / NEW TEXT to the Flow agent, ask it to compile, then stop polling. The user reports when it is done.
 
 ## Inner rail image plates and curated sky tours
