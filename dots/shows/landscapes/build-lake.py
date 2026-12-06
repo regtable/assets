@@ -1,0 +1,84 @@
+import bpy,math,random,json
+from pathlib import Path
+from mathutils import Vector
+out=Path(r'C:/Users/achme/Documents/ChatGPT/latent.fm social radio show system/output/dome-shows');random.seed(76)
+bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+def mat(n,c,metal=0,rough=.8):
+ m=bpy.data.materials.new(n);m.diffuse_color=(*c,1);m.use_nodes=True;p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough;return m
+moss=mat('Moonlit alpine moss',(.045,.095,.072));rock=mat('Blue slate rock',(.075,.095,.13));pine=mat('Deep evergreen needles',(.018,.068,.053));bark=mat('Pine bark',(.085,.055,.034));pathmat=mat('Pale granite trail',(.24,.27,.29));water=mat('Night lake',(.012,.045,.075),.7,.13);wood=mat('Lookout aged timber',(.16,.10,.055));snow=mat('Distant pale summits',(.23,.29,.36))
+# Object coordinates supplied in game axes, converted to Blender Z-up.
+def point(x,y,z):return (x,-z,y)
+def mesh(n,vs,fs,m):
+ me=bpy.data.meshes.new(n);me.from_pydata([point(*v) for v in vs],[],fs);me.update();o=bpy.data.objects.new(n,me);bpy.context.collection.objects.link(o);o.data.materials.append(m);return o
+def height(x,z):
+ lake=(x/5.3)**2+((z+2.7)/3.6)**2
+ if lake<1:return -.38
+ return .08+1.85*math.exp(-((x+6.5)**2+(z+2.2)**2)/15)+.7*math.exp(-((x-6)**2+(z-3)**2)/18)
+vs=[(0,height(0,0),0)];rings=48;segs=160
+for j in range(1,rings+1):
+ r=11.55*j/rings
+ for i in range(segs):
+  a=i*math.tau/segs;x=r*math.cos(a);z=r*math.sin(a);vs.append((x,height(x,z),z))
+fs=[]
+for i in range(segs):fs.append((0,1+i,1+(i+1)%segs))
+for j in range(rings-1):
+ a=1+j*segs;b=a+segs
+ for i in range(segs):k=(i+1)%segs;fs.extend([(a+i,b+i,b+k),(a+i,b+k,a+k)])
+terrain=mesh('Walkable alpine hillside',vs,fs,moss)
+# Trail follows the south bank then climbs onto the west cliff.
+trail=[(0,8),(0,6),(-1,4.5),(-3,3.5),(-5,2.5),(-6.4,1),(-6.9,-.5),(-7,-2.5)]
+for j,((x,z),(xx,zz)) in enumerate(zip(trail,trail[1:])):
+ dx=xx-x;dz=zz-z;ln=math.hypot(dx,dz);nx=-dz/ln*.48;nz=dx/ln*.48
+ v=[]
+ for k in range(13):
+  t=k/12;cx=x+dx*t;cz=z+dz*t
+  for sg in [-1,1]:v.append((cx+nx*sg,height(cx+nx*sg,cz+nz*sg)+.035,cz+nz*sg))
+ mesh('Winding stone footpath',v,[(k*2,k*2+1,k*2+3,k*2+2) for k in range(12)],pathmat)
+# Lake ellipse, below shore.
+v=[(0,.04,-2.7)]+[(5.16*math.cos(i*math.tau/160),.04,-2.7+3.48*math.sin(i*math.tau/160)) for i in range(160)]
+mesh('Lake reflective surface',v,[(0,i+1,(i+1)%160+1) for i in range(160)],water)
+def cone(n,x,z,y,r,h,m,vertices=10):
+ bpy.ops.mesh.primitive_cone_add(vertices=vertices,radius1=r,radius2=0,depth=h,location=point(x,y+h/2,z));o=bpy.context.object;o.name=n;o.data.materials.append(m);return o
+coll=[]
+for i in range(72):
+ x=random.uniform(-10.3,10.3);z=random.uniform(-9.5,9.5)
+ if x*x+z*z>106 or (x/5.9)**2+((z+2.7)/4.1)**2<1 or any(math.hypot(x-a,z-b)<1.1 for a,b in trail):continue
+ y=height(x,z);h=random.uniform(1.5,3.5)
+ cone('Pine trunk',x,z,y,.10,h*.8,bark)
+ for tier in range(4):cone('Pine needle whorl',x,z,y+h*(.22+tier*.16),h*(.23-tier*.04),h*.48,pine,12)
+ coll.append({'x':x,'z':z,'radius':.18,'height':h})
+# Low distant mountain silhouettes tucked against north rim; never overhead.
+for i in range(13):
+ a=math.pi+(i/12)*math.pi;x=10.2*math.cos(a);z=10.2*math.sin(a);h=random.uniform(1.6,3.3)
+ cone('Mountain silhouette',x,z,.02,random.uniform(1.1,1.8),h,rock,7)
+ if i%3==0:cone('Pale mountain peak',x,z,h*.7,.36,h*.3,snow,7)
+# Rock outcrop under lookout and lakeside stones.
+for i in range(25):
+ a=random.random()*math.tau;x=5.65*math.cos(a);z=-2.7+3.95*math.sin(a)
+ bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1,location=point(x,height(x,z),z));o=bpy.context.object;o.name='Shore slate';o.scale=(random.uniform(.15,.4),random.uniform(.18,.4),random.uniform(.15,.32));o.data.materials.append(rock)
+def box(n,x,y,z,sx,sy,sz,m):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=point(x,y,z));o=bpy.context.object;o.name=n;o.scale=(sx,sz,sy);o.data.materials.append(m);return o
+ly=height(-7,-2.5)+.05
+box('Cliff lookout platform',-7,ly,-2.5,1.8,.12,2.0,wood)
+for z in [-3.35,-1.65]:
+ for x in [-7.8,-7.3,-6.8,-6.2]:box('Lookout guard post',x,ly+.5,z,.055,1,.055,wood)
+ box('Lookout guard top rail',-7,ly+1,z,1.85,.06,.07,wood)
+box('Lookout bench seat',-7.6,ly+.45,-2.5,.4,.1,1.1,wood)
+box('Lookout bench back',-7.8,ly+.7,-2.5,.08,.5,1.1,wood)
+for z in [-2.9,-2.1]:box('Bench leg',-7.6,ly+.2,z,.3,.4,.08,wood)
+# Merge by material to keep draw calls modest.
+for m in list(bpy.data.materials):
+ obs=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==m]
+ if not obs:continue
+ bpy.ops.object.select_all(action='DESELECT')
+ for o in obs:o.select_set(True)
+ bpy.context.view_layer.objects.active=obs[0];bpy.ops.object.join()
+# Preview light is kept local; export lighting is supplied by runtime.
+world=bpy.context.scene.world;world.color=(.04,.05,.09)
+bpy.ops.object.light_add(type='AREA',location=(0,0,12));bpy.context.object.data.energy=1700;bpy.context.object.data.shape='DISK';bpy.context.object.data.size=15
+bpy.ops.object.camera_add(location=(15,-20,16));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat('-Z','Y').to_euler();bpy.context.scene.camera=cam
+sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=24;sc.render.resolution_x=1000;sc.render.resolution_y=800;sc.render.resolution_percentage=100
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'mountain-lake.blend'))
+bpy.ops.export_scene.gltf(filepath=str(out/'mountain-lake.glb'),export_format='GLB',export_cameras=False,export_lights=False)
+(out/'mountain-lake-collisions.json').write_text(json.dumps({'schemaVersion':1,'trunks':coll,'lake':{'x':0,'z':-2.7,'rx':5.3,'rz':3.6},'lookout':{'x':-7,'z':-2.5,'y':ly+.06,'sx':1.8,'sz':2.0}}))
+sc.render.filepath=str(out/'mountain-lake-preview.png');bpy.ops.render.render(write_still=True)

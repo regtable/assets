@@ -46,7 +46,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   if(shows.has(def.id))return shows.get(def.id);if(showLoads.has(def.id))return showLoads.get(def.id);
   const ready=(async()=>{
    const factory=def.type==='planetarium'?createPlanetarium:createVideoDome;
-   const p=await factory({THREE,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc});
+   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;
@@ -90,13 +90,13 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
    wasInside=inside;
    if(inside&&pending){pending.time-=delta;if(pending.time<=0){selected=pending.id;pending=null;if(restoreOnArrival&&returnPose&&camera){camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);returnPose=null;restoreOnArrival=false;}}}
    const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();settings.replaceChildren(summary,currentShow.controls);currentShow.activate();currentShow.setMode?.(requestedMode||{id:'live'});settings.open=true;}
-   for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);if(show.group.visible){show.update(delta);if(show.group.userData.tourTarget&&camera){const target=show.group.userData.tourTarget.clone();show.group.localToWorld(target);camera.lookAt(target);delete show.group.userData.tourTarget;}}}
+   for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);if(show.group.visible){show.update(delta);if(show.group.userData.landscapeEntry&&camera){camera.position.set(group.position.x,group.position.y+2.15,group.position.z+8);camera.lookAt(group.position.x,group.position.y+2,group.position.z-3);delete show.group.userData.landscapeEntry;}if(show.group.userData.tourTarget&&camera){const target=show.group.userData.tourTarget.clone();show.group.localToWorld(target);camera.lookAt(target);delete show.group.userData.tourTarget;}}}
    hud.style.display=inside&&(shows.has(selected)||shows.has(pending?.id))?'block':'none';
    onShellVisible?.(!(inside&&[...shows.values()].some(show=>show.group.visible)));
   },
-  surface(pos,feet){if(inside&&shows.has(selected))return group.position.y+.055;return rooms.get(selected)?.surface(pos,feet)??null;},
-  checkCollision(next,current,radius){return rooms.get(selected)?.checkCollision(next,current,radius)??false;},
-  slideMovement(next,current,radius){rooms.get(selected)?.slideMovement(next,current,radius);},
+  surface(pos,feet){if(inside&&shows.has(selected))return shows.get(selected).surface?.(pos,group)??group.position.y+.055;return rooms.get(selected)?.surface(pos,feet)??null;},
+  checkCollision(next,current,radius){return shows.get(selected)?.checkCollision?.(next,current,radius,group)??rooms.get(selected)?.checkCollision(next,current,radius)??false;},
+  slideMovement(next,current,radius){const show=shows.get(selected);if(show?.checkCollision){if(show.checkCollision(next,current,radius,group)){const x=next.x;next.x=current.x;if(show.checkCollision(next,current,radius,group)){next.x=x;next.z=current.z;if(show.checkCollision(next,current,radius,group)){next.x=current.x;next.z=current.z;}}}}else rooms.get(selected)?.slideMovement(next,current,radius);},
   dispose(){if(disposed)return;disposed=true;selectionTicket++;abort.abort();for(const room of rooms.values())room.dispose();rooms.clear();for(const show of shows.values()){holograms.forget(show.group);show.dispose();show.group.removeFromParent();release(show.group);}shows.clear();host.remove();consoleRoot.removeFromParent();release(consoleRoot);onShellVisible?.(true);}
  };
 }

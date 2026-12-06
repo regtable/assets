@@ -48,7 +48,9 @@
             }
           ]
         }
-      ]
+      ],
+      "landscape": "shows/landscapes/mountain-lake.glb",
+      "landscapeCollisions": "shows/landscapes/mountain-lake-collisions.json"
     },
     {
       "id": "cinema360",
