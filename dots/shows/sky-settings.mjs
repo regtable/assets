@@ -1,6 +1,20 @@
 const settingsKey='copper-corner:planetarium:preferences:v1';
 const siteKey='copper-corner:planetarium:observer:v1';
-export const defaults={names:false,density:'minimal',weather:'clear',meteors:1,trail:1,variation:.45,keyStars:false,zodiacNames:true,zodiacLines:false,zodiacHighlight:true,zodiacBoost:false,otherNames:true,otherLines:false,otherHighlight:true,otherBoost:false};
+export const defaults={names:false,density:'minimal',weather:'clear',planets:true,planetNames:true,comets:true,cometNames:true,objectHints:true,gazeNames:false,meteors:1,trail:1,variation:.45,keyStars:false,zodiacNames:true,zodiacLines:false,zodiacHighlight:true,zodiacBoost:false,otherNames:true,otherLines:false,otherHighlight:true,otherBoost:false};
+// Presets own only presentation flags. Observer, clouds and tracer styling
+// are independent and survive both preset application and pin clearing.
+const bare={names:false,density:'minimal',planets:true,planetNames:false,comets:false,cometNames:false,objectHints:false,gazeNames:false,meteors:0,keyStars:false,zodiacNames:false,zodiacLines:false,zodiacHighlight:false,zodiacBoost:false,otherNames:false,otherLines:false,otherHighlight:false,otherBoost:false};
+const skyPresets={
+ standard:['Guessing game (default)',Object.fromEntries(Object.keys(bare).map(k=>[k,defaults[k]])),'Faint constellation outlines when you look. Click to reveal names.'],
+ clear:['Clear',bare,'An uncluttered sky with no labels, hints, comet paths or meteors.'],
+ minimal:['Minimal · Zodiac & planets',{names:true,planetNames:true,objectHints:true,zodiacNames:true,zodiacHighlight:true,meteors:1},'Zodiac labels and planets, with faint zodiac hints.'],
+ maximum:['Maximum',{names:true,density:'all',planetNames:true,comets:true,cometNames:true,objectHints:true,gazeNames:false,meteors:3,keyStars:true,zodiacNames:true,zodiacLines:true,zodiacHighlight:true,zodiacBoost:true,otherNames:true,otherLines:true,otherHighlight:true,otherBoost:true},'All names and lines, brighter stars, comets and more meteors.'],
+ planets:['Planets only',{names:true,planetNames:true,objectHints:true},'Planet, Sun and Moon labels; no constellation guides or events.'],
+ stars:['Constellations & planets',{names:true,density:'all',planetNames:true,objectHints:true,zodiacNames:true,zodiacLines:true,zodiacHighlight:true,otherNames:true,otherLines:true,otherHighlight:true},'All constellation guides, plus the planets, Sun and Moon.'],
+ meteor:['Meteors & shower info',{planets:false,meteors:2},'Just the star background and meteor streaks. Opens the active shower readout.'],
+ zodiac:['Zodiac only',{names:true,planets:false,zodiacNames:true,zodiacLines:true,zodiacHighlight:true},'The zodiac patterns without other labels or events.'],
+ comets:['Comets & planets',{names:true,planetNames:true,comets:true,cometNames:true,objectHints:true},'Planet labels and comet tracks, without constellation overlays.']
+};
 const range={meteors:[0,5],trail:[.5,2.5],variation:[0,1]};
 const bounded=(v,min,max)=>Math.max(min,Math.min(max,v));
 function read(doc,key){try{return JSON.parse(doc.defaultView.localStorage.getItem(key));}catch{return null;}}
@@ -69,7 +83,7 @@ const style=`
 .copper-sky-dialog a{color:#a4e4ff}
 .copper-sky-dialog [hidden]{display:none!important}
 `;
-export function createSkySettings({doc,preferences,getObserver,setObserver,getSites,onSettings,onOpen,onExit,skyInfo,targetAction}){
+export function createSkySettings({doc,preferences,getObserver,setObserver,getSites,onSettings,onOpen,onExit,skyInfo,targetAction,clearPins}){
  const el=(tag,text)=>{const n=doc.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const button=(text,fn)=>{const b=el('button',text);b.type='button';b.addEventListener('click',fn);return b;};
  const dialog=el('dialog');dialog.className='copper-sky-dialog';dialog.setAttribute('aria-label','Sky settings and location');
@@ -85,21 +99,40 @@ export function createSkySettings({doc,preferences,getObserver,setObserver,getSi
  for(const event of ['pointerdown','pointerup','click','dblclick','wheel','keydown','keyup'])dialog.addEventListener(event,e=>e.stopPropagation());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
  doc.body.append(dialog);
+ const syncers=[];
  function change(k,v){preferences[k]=setting(k,v);write(doc,settingsKey,preferences);onSettings?.(k);}
+ const presetNote=el('small');presetNote.setAttribute('role','status');
+ const preset=el('select');preset.setAttribute('aria-label','Sky preset');
+ const choose=el('option','Choose a preset');choose.value='';preset.append(choose);
+ for(const [key,[caption]] of Object.entries(skyPresets)){const opt=el('option',caption);opt.value=key;preset.append(opt);}
+ const applyPreset=button('Apply preset',()=>{
+  const selected=skyPresets[preset.value];if(!selected)return;
+  Object.assign(preferences,bare,selected[1]);write(doc,settingsKey,preferences);
+  clearPins?.();for(const sync of syncers)sync();onSettings?.('preset');
+  if(infoDetails)infoDetails.open=preset.value==='meteor';
+  presetNote.textContent=selected[0]+' applied. Saved pins cleared.';
+ });
+ applyPreset.disabled=true;
+ preset.onchange=()=>{const chosen=skyPresets[preset.value];applyPreset.disabled=!chosen;presetNote.textContent=chosen?.[2]||'';};
+ display.append(el('h3','Sky presets'));row(display).append(preset,applyPreset);
+ row(display).append(button('Clear saved pins',()=>{clearPins?.();presetNote.textContent='Saved names and lines cleared. Display settings kept.';}));
+ display.append(el('small','Applying a preset clears saved name and line pins. It keeps your location, cloud cover, and tracer size and variation.'),presetNote);
  function row(parent,cls=''){const r=el('div');r.className='copper-row '+cls;parent.append(r);return r;}
- function check(parent,k,name){const label=el('label'),i=el('input');i.type='checkbox';i.checked=preferences[k];i.addEventListener('change',()=>change(k,i.checked));label.append(i,doc.createTextNode(' '+name));parent.append(label);return i;}
- const label=el('label','Label coverage '), density=el('select');for(const [name,value] of [['Minimal','minimal'],['All','all']]){const o=el('option',name);o.value=value;density.append(o);}density.value=preferences.density;density.onchange=()=>change('density',density.value);label.append(density);display.append(el('h3','Labels and guide stars'));const top=row(display);check(top,'names','Automatic names');top.append(label);check(row(display),'keyStars','Brighten key guide stars');
- display.append(el('small','Minimal shows key patterns, planets and comets. Clicking an object still lets you pin or clear its own label and lines.'));
+ function check(parent,k,name){const label=el('label'),i=el('input');i.type='checkbox';i.checked=preferences[k];syncers.push(()=>{i.checked=preferences[k];});i.addEventListener('change',()=>change(k,i.checked));label.append(i,doc.createTextNode(' '+name));parent.append(label);return i;}
+ const label=el('label','Label coverage '), density=el('select');for(const [name,value] of [['Minimal','minimal'],['All','all']]){const o=el('option',name);o.value=value;density.append(o);}density.value=preferences.density;syncers.push(()=>{density.value=preferences.density;});density.onchange=()=>change('density',density.value);label.append(density);display.append(el('h3','Labels and guide stars'));const top=row(display);check(top,'names','Automatic names');top.append(label);check(row(display),'keyStars','Brighten key guide stars');check(row(display),'gazeNames','Faint name hints on look');
+ display.append(el('small','Minimal uses the zodiac and key guide constellations. Faint outlines help you guess. Click to reveal names and pin lines, or opt in to faint name hints.'));
+ display.append(el('h3','Planets and comets'));const objects=row(display);check(objects,'planets','Planets, Sun & Moon');check(objects,'planetNames','Planet names');check(objects,'comets','Comet tracks');check(objects,'cometNames','Comet names');check(objects,'objectHints','Hints on look');
  for(const [prefix,title] of [['zodiac','Zodiac constellations'],['other','Other constellations']]){
   display.append(el('h3',title));const controls=row(display);for(const [name,caption] of [['Names','Names'],['Lines','Lines'],['Highlight','Highlight on look'],['Boost','Brighter stars']])check(controls,prefix+name,caption);
  }
  display.append(el('h3','Meteors'),el('small','Visual settings only. Meteor showers still follow the sky calendar.'));
  for(const [k,name,step] of [['meteors','Event intensity',.25],['trail','Tracer size',.1],['variation','Size variation',.05]]){
   const r=row(display,'copper-range'),label=el('label',name),i=el('input'),o=el('output');i.type='range';i.setAttribute('aria-label',name);i.min=range[k][0];i.max=range[k][1];i.step=step;i.value=preferences[k];
-  const update=()=>{o.value=k==='variation'?Math.round(i.value*100)+'%':Number(i.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';};update();i.oninput=()=>{change(k,Number(i.value));update();};r.append(label,i,o);
+  const update=()=>{o.value=k==='variation'?Math.round(i.value*100)+'%':Number(i.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';};update();syncers.push(()=>{i.value=preferences[k];update();});i.oninput=()=>{change(k,Number(i.value));update();};r.append(label,i,o);
  }
  display.append(el('h3','Weather'));const weatherLabel=el('label','Simulated cloud cover '),weather=el('select');for(const [title,v] of [['Clear','clear'],['Drifting clouds','cloudy'],['Random weather','random']]){const o=el('option',title);o.value=v;weather.append(o);}weather.value=preferences.weather;weather.onchange=()=>change('weather',weather.value);weatherLabel.append(weather);display.append(weatherLabel,el('small','Changes cloud cover only. This is not a local weather forecast.'));
- if(skyInfo){const details=el('details');details.append(el('summary','Sky information'),skyInfo);display.append(details);}
+ const infoDetails=skyInfo?el('details'):null;
+ if(infoDetails){infoDetails.append(el('summary','Sky information'),skyInfo);display.append(infoDetails);}
  const current=el('p'),notice=el('small');notice.setAttribute('role','status');place.append(el('h3','Observing from'),current);
  const presets=el('select');presets.setAttribute('aria-label','Observatory presets');const byId=getSites();for(const [i,s] of byId.entries()){const o=el('option',s.name);o.value=i;presets.append(o);}row(place).append(presets,button('Use observatory',()=>apply(byId[Number(presets.value)])));
  function currentText(){const s=getObserver();current.textContent=s.name+' · '+s.latitude.toFixed(4)+'°, '+s.longitude.toFixed(4)+'°';}

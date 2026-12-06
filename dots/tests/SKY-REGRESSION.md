@@ -119,3 +119,9 @@ Only the outgoing scene answers collision queries until the incoming floor is
 ready. The regression enters from the raised woodland deck, checks for
 continuous floor support at every frame in both directions, and checks that
 leaving restores the saved upper deck position and heading.
+
+The default Guessing game shows faint, temporary outlines without writing pins.\nFaint name hints are opt-in. A nameplate is hidden as a unit at the edge of\nthe screen, the floor, or the projection sphere; no plate renders outside\nthe dome or on the outgoing scene.
+Pinned layers show at their regular strength and persist across reloads.
+Presets reset saved pins and select which overlays are present; the
+standalone Clear saved pins action does not change display preferences.
+Presets preserve the selected observatory, clouds and tracer styling.

@@ -66,17 +66,18 @@ window.run=async()=>{
  const orbit=show().children.flatMap(c=>c.children).find(o=>o.name.endsWith('equatorial orbit'));
  const states=()=>new Map(JSON.parse(localStorage.getItem(cacheKey)||'[]'));
  const readCue=name=>cueRoot.getObjectByName(name);
+ const wants=label=>!!label?.userData.wanted;
  if(cacheOnly){
   const active=[...states()].find(([id,state])=>id.startsWith('stars:')&&state===2);
   assert(active,'saved constellation annotation survives reload');
   assert(JSON.parse(localStorage.getItem('copper-corner:planetarium:preferences:v1')).trail===1.8,'settings persist across reload');
   const cue=readCue(active[0].slice(6));
-  assert(cue?.getObjectByName('Featured name').visible&&cue.getObjectByName('Featured lines').visible,'saved name and lines are visible before a new tap');
-  assert(states().get('body:Jupiter')===0&&!bodyName.visible,'cleared planet remains cleared');
+  assert(wants(cue?.getObjectByName('Featured name'))&&cue.getObjectByName('Featured lines').visible,'saved name and lines are visible before a new tap');
+  assert(states().get('body:Jupiter')===0&&!wants(bodyName),'cleared planet remains cleared');
   dome.dispose();renderer.dispose();return {cacheRestored:cue.name};
  }
  assert(stars.visible&&sky().material.color.r>.5,'the unhighlighted sky remains visible');
- assert(!find('Constellation paths')&&!bodyName.visible&&orbit?.visible&&!find('Comet name').visible,'names/lines off; comet remains visible');
+ assert(!find('Constellation paths')&&!wants(bodyName)&&orbit?.visible&&!find('Comet name').visible,'names/lines off; comet remains visible');
  assert(!document.querySelector('input[type=datetime-local]'),'no date/time field');
  assert(![...document.querySelectorAll('button')].some(b=>/^Sky:|^Time ·/.test(b.textContent)),'no sky or time mode switch');
  const flatFloor=find('Planetarium full black circular floor');assert(flatFloor.visible,'live black floor');
@@ -91,14 +92,14 @@ window.run=async()=>{
  const input=name=>[...dialog.querySelectorAll('label')].find(e=>e.textContent.trim()===name)?.querySelector('input');
  const ctl=t=>[...dialog.querySelectorAll('button')].find(b=>b.textContent===t);
  const settingsCache=()=>JSON.parse(localStorage.getItem('copper-corner:planetarium:preferences:v1'));
- input('Automatic names').click();step();assert(bodyName.visible,'automatic planet names on');
+ input('Automatic names').click();step();assert(wants(bodyName),'automatic planet names on');
  const coverage=[...dialog.querySelectorAll('label')].find(l=>l.textContent.startsWith('Label coverage')).querySelector('select');
- assert(!readCue('Antlia')?.getObjectByName('Featured name').visible,'minimal excludes obscure constellations');
+ assert(!wants(readCue('Antlia')?.getObjectByName('Featured name')),'minimal excludes obscure constellations');
  coverage.value='all';coverage.dispatchEvent(new Event('change'));step();
- assert(readCue('Antlia')?.getObjectByName('Featured name').visible,'all includes obscure constellations');
- input('Automatic names').click();step();assert(!bodyName.visible,'automatic names off');
+ assert(wants(readCue('Antlia')?.getObjectByName('Featured name')),'all includes obscure constellations');
+ input('Automatic names').click();step();assert(!wants(bodyName),'automatic names off');
  coverage.value='minimal';coverage.dispatchEvent(new Event('change'));
- const zodiac=dialog.querySelectorAll('section')[0].querySelectorAll('.copper-row')[2];
+ const zodiac=[...dialog.querySelectorAll('h3')].find(h=>h.textContent==='Zodiac constellations').nextElementSibling;
  const lineSetting=[...zodiac.querySelectorAll('label')].find(l=>l.textContent.trim()==='Lines')?.querySelector('input');
  assert(lineSetting,'zodiac has own lines switch');lineSetting.click();tick(2);assert(readCue('Taurus').getObjectByName('Featured lines').visible,'zodiac lines toggle');lineSetting.click();
  input('Brighten key guide stars').click();tick(20);assert(readCue('Taurus').children.some(o=>o.isInstancedMesh&&o.visible),'key stars boosted');input('Brighten key guide stars').click();
@@ -109,6 +110,15 @@ window.run=async()=>{
  const u=clouds.material.uniforms;const version=u.cloudMap.value.version;tick(90);assert(u.cloudMap.value.version===version&&u.shift.value>0,'clouds drift without bitmap uploads');
  weather.value='clear';weather.dispatchEvent(new Event('change'));tick(120);assert(!clouds.visible,'clear weather fades clouds out');
  const trail=dialog.querySelector('[aria-label="Tracer size"]');trail.value='1.8';trail.dispatchEvent(new Event('input'));assert(settingsCache().trail===1.8,'tracer preference saved');
+ const dropdown=dialog.querySelector('[aria-label="Sky preset"]');
+ const applyPreset=(v)=>{dropdown.value=v;dropdown.dispatchEvent(new Event('change'));ctl('Apply preset').click();step();};
+ applyPreset('minimal');assert(wants(bodyName)&&wants(readCue('Taurus').getObjectByName('Featured name'))&&!wants(readCue('Antlia').getObjectByName('Featured name')),'minimal zodiac and planets');
+ applyPreset('maximum');assert(wants(bodyName)&&readCue('Antlia').getObjectByName('Featured lines').visible&&settingsCache().meteors===3,'maximum turns on full sky overlays');
+ applyPreset('planets');assert(wants(bodyName)&&!readCue('Taurus').visible&&orbit.material.opacity===0&&settingsCache().meteors===0,'planets only');
+ applyPreset('stars');assert(wants(bodyName)&&readCue('Antlia').getObjectByName('Featured lines').visible&&orbit.material.opacity===0,'full constellations and planets, no comet paths');
+ applyPreset('meteor');assert(!body.visible&&settingsCache().meteors===2&&[...dialog.querySelectorAll('details')].some(d=>d.open&&d.textContent.includes('Sky information')),'meteor view opens the sky info');
+ applyPreset('clear');assert(!wants(bodyName)&&!readCue('Antlia').visible&&settingsCache().meteors===0,'clear view');
+ applyPreset('standard');assert(settingsCache().comets&&settingsCache().trail===1.8&&!settingsCache().names,'standard restores sky without touching tracer styling');
  ctl('Location').click();
  const town=dialog.querySelector('[aria-label="Town or postcode"]');town.value='Manchester';town.form.requestSubmit();
  await wait(()=>!!ctl('Manchester, England, United Kingdom'));ctl('Manchester, England, United Kingdom').click();
@@ -155,16 +165,29 @@ window.run=async()=>{
  for(const [a,b] of [pickLine(serpent)]){aimAt(()=>onLine([a,b]));assert(aimName()==='Serpens Caput','Serpens triggers on the drawn polyline');}
  aimAt(point);
  const cue=readCue(tourName),name=cue.getObjectByName('Featured name'),lines=cue.getObjectByName('Featured lines'),nodes=cue.getObjectByName('Featured stars');
- assert(nodes.visible&&nodes.renderOrder>clouds.renderOrder&&nodes.material.opacity>.4&&stars.visible&&!name.visible&&!lines.visible,'gaze brightens but does not automatically show lines or names');
- act('Show name',tourName);assert(name.visible&&!lines.visible,'first click shows just the name');
- act('Keep lines',tourName);assert(name.visible&&lines.visible&&states().get('stars:'+tourName)===2,'second click keeps the lines');
+ assert(nodes.visible&&nodes.renderOrder>clouds.renderOrder&&nodes.material.opacity>.4&&stars.visible&&!wants(name)&&lines.visible&&lines.material.opacity<.3&&!states().has('stars:'+tourName),'default gaze shows faint lines but no name');
+ openGlobe();button('Settings').click();
+ input('Faint name hints on look').click();assert(wants(name)&&name.material.opacity<.45,'faint gaze names are opt-in');
+ input('Faint name hints on look').click();dialog.close();
+ act('Show name',tourName);assert(wants(name)&&name.material.opacity>.95&&lines.material.opacity<.3,'first click pins full name, line remains a hint');
+ act('Keep lines',tourName);assert(wants(name)&&lines.visible&&states().get('stars:'+tourName)===2,'second click keeps the lines');
  aimAt(()=>body.getWorldPosition(new T.Vector3()));
- assert(name.visible&&lines.visible,'kept name and lines survive looking away');
- assert(!bodyName.visible&&body.children[0].material.opacity>.95,'planet gaze brightens but name stays hidden');
- act('Show name','Jupiter');assert(bodyName.visible,'planet name appears on click');
- act('Clear','Jupiter');assert(!bodyName.visible&&states().get('body:Jupiter')===0,'planet name off state is cached');
- aimAt(point);act('Clear',tourName);assert(!name.visible&&!lines.visible&&states().get('stars:'+tourName)===0,'third click clears both and remembers off');
- act('Show name',tourName);act('Keep lines',tourName); // Persistence is checked in a fresh page.
+ assert(wants(name)&&lines.visible,'kept name and lines survive looking away');
+ assert(!wants(bodyName)&&body.children[0].material.opacity>.95,'planet gaze brightens but keeps its name hidden');
+ act('Show name','Jupiter');assert(wants(bodyName),'planet name appears on click');
+ act('Clear','Jupiter');assert(!wants(bodyName)&&states().get('body:Jupiter')===0,'clearing planet name hides it again');
+ aimAt(point);act('Clear',tourName);assert(!wants(name)&&lines.material.opacity<.3&&states().get('stars:'+tourName)===0,'third click clears pins back to faint outlines');
+ openGlobe();button('Settings').click();button('Clear saved pins').click();assert(states().size===0&&settingsCache().trail===1.8,'clear cached pins only');dialog.close();
+ aimAt(()=>body.getWorldPosition(new T.Vector3()));act('Show name','Jupiter');act('Clear','Jupiter');
+ aimAt(point);act('Show name',tourName);act('Keep lines',tourName);
+ const labelPoint=name.getWorldPosition(new T.Vector3()),anchorPose=camera.position.clone(),anchorLook=camera.quaternion.clone();
+ camera.lookAt(labelPoint);step();
+ assert(name.visible,'pinned name appears centred and inside the dome');
+ camera.rotateY(Math.atan(1/camera.projectionMatrix.elements[0])-.012);step();
+ assert(!name.visible&&wants(name),'pinned label disappears whole at the frame edge');
+ camera.position.x+=20;camera.lookAt(labelPoint);step();
+ assert(!name.visible&&wants(name),'pinned label does not leak outside the dome');
+ camera.position.copy(anchorPose);camera.quaternion.copy(anchorLook);step(); // Persistence is checked in a fresh page.
  assert(name.material.map.source===bodyName.material.map.source&&name.scale.y===bodyName.scale.y,'labels remain uniform');
  const nameplate=find('Jupiter body and label').getObjectByName('Body name');
   if(nameplate){
@@ -192,7 +215,7 @@ window.run=async()=>{
   if(i%2===0)meteorSeen||=show().children.some(o=>o.isLine&&!o.name&&o.visible&&o.material.opacity>.05);
  }
  assert(seen.size===5,'guided stages: '+[...seen]);assert(meteorSeen,'meteor streaks active without a toggle');
- assert(stars.visible&&sky().material.color.r>0&&name.visible&&lines.visible,'sky and cached annotation stay visible through tour');
+ assert(stars.visible&&sky().material.color.r>0&&wants(name)&&lines.visible,'sky and cached annotation stay visible through tour');
  exitSky();await wait(()=>find('Dome inner rail selection plates').visible);
  assert(camera.position.distanceTo(savedPosition)<1e-9&&dist(camera.quaternion.toArray(),savedQuaternion.toArray())<1e-9,'exact rail pose restored');
  startSky('Live now · Jodrell Bank','Jodrell Bank');
