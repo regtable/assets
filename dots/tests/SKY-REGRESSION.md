@@ -73,3 +73,19 @@ If the fixed sky still jumps, a short capture with the frame-time graph showing
 whether the landscape is on will distinguish a host frame stall from a view jump.
 The standalone test does not establish which runtime an already-open Flow
 session loaded, and no Flow adapter was edited.
+
+## Featured-only curated sky
+
+During the guided day, only the constellation named by the tour has visible
+stars, lines and a label. The full star map stays dark during the meteor and
+comet chapters. The Sun, Moon, planets and the event illustrations still work.
+The full catalogue returns when the tour ends or the visitor switches to live
+or fixed UTC. The regression checks multiple cue changes, the lines and names
+toggles, and the return to the full sky.
+
+**Sky: Focus** works in Live and Curated. Looking near a valid target briefly
+reveals it. A sky tap (not a drag), or the corresponding HUD button, pins it
+at full strength. Click again to unpin. Curated mode never reveals another
+constellation than the current cue. **Sky: Full** restores the normal display
+for the current show. The full catalogue is restored when leaving the tour
+for Live or fixed UTC.

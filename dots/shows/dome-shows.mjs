@@ -66,7 +66,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   if(shows.has(def.id))return shows.get(def.id);if(showLoads.has(def.id))return showLoads.get(def.id);
   const ready=(async()=>{
    const factory=def.type==='planetarium'?createPlanetarium:createVideoDome;
-   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc});
+   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,interactionElement:renderer?.domElement});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;

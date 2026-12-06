@@ -78,14 +78,60 @@ window.run=async()=>{
  await wait(()=>show().visible);const warmTime=performance.now()-warm;
  tick(76,1/60);
  assert(find('Planetarium full black circular floor').visible,'curated floor visible');
+ const cueRoot=find('Curated constellation cues');
+ const visibleCues=()=>cueRoot?.children.filter(c=>c.visible)??[];
+ const cuesSeen=new Set();
+ function checkFeatured(){
+  const active=visibleCues();
+  assert(cueRoot.visible&&active.length===1,'exactly one curated constellation');
+  const cue=active[0];
+  assert(label().includes('Featured: '+cue.name),'visible constellation matches the guide');
+  assert(cue.getObjectByName('Featured stars').count>0,'featured stars have geometry');
+  assert(!stars.visible&&!line.visible&&sky().material.color.r===0,'full catalogue is hidden on tour');
+  cuesSeen.add(cue.name);return cue;
+ }
  const cameraInterrupted=camera.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.16));camera.quaternion.copy(cameraInterrupted);step();
  const manualOverride=camera.quaternion.angleTo(cameraInterrupted);
+ if(cueRoot){
+  const cue=checkFeatured();
+  linesToggle.click();assert(!cue.getObjectByName('Featured lines').visible&&cue.getObjectByName('Featured stars').visible,'featured stars stay when lines are toggled');linesToggle.click();
+  const namesToggle=[...document.querySelectorAll('label')].find(l=>l.textContent.trim()==='Names').querySelector('input');
+  namesToggle.click();assert(!cue.getObjectByName('Featured name').visible,'featured name can be hidden');namesToggle.click();
+  // Focus works without any host input handler: drive the camera then use the
+  // accessible pin button. The unfiltered curated view remains available.
+  const aimAt=o=>camera.lookAt(o.getWorldPosition(new T.Vector3()));
+  const advanceAim=o=>{for(let i=0;i<40;i++){aimAt(o);step();}};
+  button('Sky: Full').click();
+  advanceAim(cue.getObjectByName('Featured name'));
+  const targetPin=button('Pin '+cue.name);
+  const strength=cue.getObjectByName('Featured stars').material.opacity;
+  assert(strength>0&&strength<.7,'look reveal is subtle');
+  targetPin.click();tick(60);
+  assert(cue.getObjectByName('Featured stars').material.opacity>.95,'pinned constellation is full strength');
+  const jupiter=find('Jupiter body and label');
+  advanceAim(jupiter);
+  assert(cue.visible,'pinned constellation survives looking away');
+  assert(jupiter.children[0].material.opacity>.3&&jupiter.children[0].material.opacity<.75,'planet revealed by look');
+  button('Pin Jupiter').click();tick(60);
+  assert(jupiter.children[0].material.opacity>.95,'pinned planet is full strength');
+  button('Unpin Jupiter').click();tick(60);
+  assert(jupiter.children[0].material.opacity<.75,'unpin returns planet to gentle reveal');
+  button('Sky: Focus').click();
+  checkFeatured();
+ 
+ }
  function tourMotion(fps,seconds){let max=0,prev=anchor().position.clone(),v=sky().material.map.version,aligned=0;for(let i=0;i<fps*seconds;i++){step(1/fps);max=Math.max(max,prev.distanceTo(anchor().position));prev.copy(anchor().position);aligned=Math.max(aligned,dist(sky().quaternion.toArray(),anchor().parent.quaternion.toArray()));}return {maxMoonJumpMetres:max,skyUploads:sky().material.map.version-v,maxFrameMismatch:aligned};}
  const fps30=tourMotion(30,34);
  const fps60=tourMotion(60,34);
  const seen=new Set();
- for(let i=0;i<148*30;i++){step(1/30);const s=label();for(const v of ['Quadrantids','Perseids','Geminids','Encke','returned to live system time'])if(s.includes(v))seen.add(v);}
+ for(let i=0;i<148*30;i++){step(1/30);const s=label();for(const v of ['Quadrantids','Perseids','Geminids','Encke','returned to live system time'])if(s.includes(v))seen.add(v);
+  if(cueRoot&&i%30===0){
+   if(s.includes('Featured:'))checkFeatured();
+   else if(!s.includes('returned to live'))assert(!cueRoot.visible&&!stars.visible,'no unrelated stars in meteor/comet chapters');
+  }
+ }
  assert(seen.size===5,'guided stages: '+[...seen]);
+ if(cueRoot)assert(!cueRoot.visible&&stars.visible&&line.visible&&sky().material.color.r>0&&cuesSeen.size>=2,'multiple cues shown and full sky restored after tour');
  button('Exit').click();await wait(()=>find('Dome inner rail selection plates').visible);
  assert(camera.position.distanceTo(savedPosition)<1e-9&&dist(camera.quaternion.toArray(),savedQuaternion.toArray())<1e-9,'exact rail pose restored');
  select('Live now · Jodrell Bank');
@@ -93,7 +139,7 @@ window.run=async()=>{
  state.player=pos(0,2,-10.5);step();tick(120);
  assert(!find('Dome inner rail selection plates').visible,'outside after interrupted transition');
  await enter(-1);assert(!show().visible,'re-entry defaults to woodland');
- const result={lakeTriangles,coldMs:cold,warmMs:warmTime,live:{skyUploads:live.texture-opening.texture,cameraDrift:dist(opening.camera,live.camera),moonMotion:dist(opening.moon,live.moon)},fixed:{skyUploads:after.texture-before.texture,moonMotion:dist(before.moon,after.moon)},fps30,fps60,manualOverride,perf,seen:[...seen],renderTriangles:renderer.info.render.triangles};
+ const result={featuredConstellations:[...cuesSeen],lakeTriangles,coldMs:cold,warmMs:warmTime,live:{skyUploads:live.texture-opening.texture,cameraDrift:dist(opening.camera,live.camera),moonMotion:dist(opening.moon,live.moon)},fixed:{skyUploads:after.texture-before.texture,moonMotion:dist(before.moon,after.moon)},fps30,fps60,manualOverride,perf,seen:[...seen],renderTriangles:renderer.info.render.triangles};
  if(!baseline){
   assert(result.fixed.skyUploads===0&&result.live.skyUploads===0,'no periodic sky canvas uploads');
   for(const mode of [fps30,fps60]){
