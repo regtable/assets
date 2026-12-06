@@ -160,5 +160,7 @@ f=out/'mountain-lake.glb';raw=f.read_bytes();jlen=struct.unpack_from('<I',raw,12
 for m in g.get('materials',[]):
  if m.get('alphaMode')=='BLEND' and m.get('name','').startswith('Dome Botaniq'):m['alphaMode']='MASK';m['alphaCutoff']=.4;m['doubleSided']=True
 encoded=json.dumps(g,separators=(',',':')).encode();encoded+=b' '*((-len(encoded))%4);f.write_bytes(struct.pack('<4sII',b'glTF',2,20+len(encoded)+len(tail))+struct.pack('<I4s',len(encoded),b'JSON')+encoded+tail)
+for i in range(22):
+ a=math.pi+(.08+i/21*.84)*math.pi;coll.append({'x':10.3*math.cos(a),'z':10.3*math.sin(a),'radius':.85,'height':3.5})
 (out/'mountain-lake-collisions.json').write_text(json.dumps({'schemaVersion':1,'trunks':coll,'lake':{'x':0,'z':-2.7,'rx':5.3,'rz':3.6},'lookout':{'x':-7,'z':-2.5,'y':ly+.06,'sx':1.8,'sz':2.0}}))
 sc.render.filepath=str(out/'mountain-lake-preview.png');bpy.ops.render.render(write_still=True)
