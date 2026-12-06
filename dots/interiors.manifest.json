@@ -15,7 +15,8 @@
       "enabled": true,
       "glb": "interior-one.glb",
       "collisions": "interior-one-collisions.json",
-      "description": "Mixed woodland, centre oak and quiet seating."
+      "description": "Mixed woodland, centre oak and quiet seating.",
+      "boardImage": "boards/woodland.svg"
     },
     {
       "id": "planetarium",
@@ -32,7 +33,8 @@
           "kind": "day-tour",
           "title": "A day beneath the stars \u00b7 3\u00bd minutes"
         }
-      ]
+      ],
+      "boardImage": "boards/planetarium.svg"
     },
     {
       "id": "cinema360",
@@ -47,8 +49,9 @@
       "type": "library",
       "title": "Infinite Bookshelves",
       "description": "Climb the spiral stacks or jump back to the reading plinth.",
-      "enabled": true
+      "enabled": true,
+      "boardImage": "boards/infinite-bookshelves.svg"
     }
   ],
-  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@d8eccf016b653792f10d6770c6937cdff5ad7a87/dots/dome-runtime.mjs"
+  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@f97fdb20e00dd5af90d1787d879742e61c79bf53/dots/dome-runtime.mjs"
 }
