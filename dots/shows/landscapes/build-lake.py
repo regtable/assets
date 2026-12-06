@@ -69,7 +69,7 @@ for z in [-2.9,-2.1]:box('Bench leg',-7.6,ly+.2,z,.3,.4,.08,wood)
 
 # Replace all placeholder vegetation and shore rocks with real Botaniq models.
 for o in list(bpy.context.scene.objects):
- if o.name.startswith(('Pine trunk','Pine needle','Shore slate')):bpy.data.objects.remove(o,do_unlink=True)
+ if o.name.startswith(('Pine trunk','Pine needle','Shore slate','Mountain silhouette','Pale mountain peak')):bpy.data.objects.remove(o,do_unlink=True)
 library=Path('C:/Users/achme/polygoniq_asset_packs/botaniq_full')
 def game_material(old):
  name='Dome Botaniq | '+old.name
@@ -91,7 +91,7 @@ def game_material(old):
   bs=m.node_tree.nodes.get('Principled BSDF');m.node_tree.links.new(node.outputs['Color'],bs.inputs['Base Color'])
   if any(t in old.name for t in ['Leaf','Grass','Flower']):m.node_tree.links.new(node.outputs['Alpha'],bs.inputs['Alpha']);m.use_backface_culling=False
   normal=next((im for im in nodes if 'normal' in im.name.lower()),None)
-  if normal and 'Bark' in old.name:
+  if normal:
    normal_path=library/'textures'/Path(normal.filepath.replace('\\','/')).name
    if normal_path.exists():
     ni=bpy.data.images.load(str(normal_path),check_existing=True)
@@ -111,6 +111,15 @@ def grounded(source,height):
  lo=min(v.co.z for v in source.data.vertices);hi=max(v.co.z for v in source.data.vertices);scale=height/(hi-lo)
  for v in source.data.vertices:v.co.x*=scale;v.co.y*=scale;v.co.z=(v.co.z-lo)*scale
 
+# Photogrammetry rock outcrops replace every primitive mountain cone.
+ridge_sources=[]
+for rel in ['rocks/bq_Rock_Granite-Photoscan_A_spring-summer-autumn.blend','rocks/bq_Rock_Granite-Photoscan_C_spring-summer-autumn.blend','rocks/bq_Rock_Basalt-Photoscan_B_spring-summer-autumn.blend']:
+ o=asset(rel,'Botaniq photoscan ridge prototype');grounded(o,2.9);ridge_sources.append(o)
+for i in range(22):
+ a=math.pi+(.08+i/21*.84)*math.pi;x=10.3*math.cos(a);z=10.3*math.sin(a)
+ source=ridge_sources[i%3];o=source.copy();bpy.context.collection.objects.link(o);o.name='Botaniq photoscanned mountain outcrop';o.location=point(x,-.25,z);o.rotation_euler.z=random.random()*math.tau
+ k=random.uniform(.7,1.35);o.scale=(k*random.uniform(.8,1.2),k*.72,k)
+for o in ridge_sources:bpy.data.objects.remove(o,do_unlink=True)
 protos=[]
 for rel in ['coniferous/bq_Tree_Picea-abies_A_spring-summer-autumn.blend','coniferous/bq_Tree_Abies-concolor_B_spring-summer-autumn.blend']:
  o=asset(rel,'Botaniq alpine conifer');grounded(o,3.4);protos.append(o)
