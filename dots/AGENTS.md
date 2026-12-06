@@ -89,3 +89,8 @@ An external module cannot assume it can import the Flow SDK directly. Pass expli
 5. Preserve unrelated collaborator changes. Stage only explicit files.
 6. Code modules are pinned through the runtime's Git commit in `dotsDome.ts`. If code changes, publish a tested commit and update that single runtime pin. Relative show imports follow that pin. Asset/manifest edits alone do not require a new code pin.
 7. If the adapter changes, send concise exact OLD TEXT / NEW TEXT to the Flow agent, ask it to compile, then stop polling. The user reports when it is done.
+
+## Inner rail image plates and curated sky tours
+Enabled interiors get an image plate arranged around the central ring inner rail at local radius 3.56m and height 6.12m. Keep plates facing the walkway and leave the stair/gantry routes clear. The director creates thumbnail artwork; replace the artwork there when adding a new interior type.
+Clicking a plate captures the visitor camera position and view. Leave show returns to that position only after the default interior is restored. Do not reset the visitor to a fixed spawn.
+Planetarium entries accept `curatedShows`: each has id, title, and steps containing Astronomy Engine body name, seconds, and text. The initial Sun & Moon tour also visits Jupiter. Each step selects a time today with the subject above 25 degrees where possible and points the view there once; labels retain the selected UTC time. It is a curated demonstration, not live-now mode. The live button cancels the tour.

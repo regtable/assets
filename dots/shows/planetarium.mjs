@@ -21,6 +21,7 @@ export async function createPlanetarium({THREE,base,definition,observer,signal,d
  const json=async path=>{const r=await fetch(new URL(path,base),{signal,cache:'no-store'});if(!r.ok)throw Error('Sky catalogue HTTP '+r.status);return r.json();};
  const [stars,constellations,events]=await Promise.all([json(definition.stars),json(definition.constellations),json(definition.events)]);
  const group=new THREE.Group();group.name='Dome_Interior_Planetarium';
+ let tour=null,tourTime=0,tourIndex=0;
  let location={...observer},live=true,fixedDate=new Date(),showLines=true,showNames=true,demo=false,disposed=false,intro=0,repaint=0,rotate=0,uiTick=0;
  const radius=11.55,eye=2.0;
  const canvas=doc.createElement('canvas');canvas.width=4096;canvas.height=2048;const ctx=canvas.getContext('2d');
@@ -79,7 +80,7 @@ export async function createPlanetarium({THREE,base,definition,observer,signal,d
  const status=doc.createElement('div');status.style.cssText='max-width:340px;line-height:1.4';controls.append(status);
  const row=doc.createElement('div');row.style.cssText='display:flex;gap:6px;flex-wrap:wrap';controls.append(row);
  function button(label,fn){const b=doc.createElement('button');b.textContent=label;b.type='button';b.style.cssText='border:1px solid #5b9bb9;border-radius:7px;background:#102532;color:#e6f6ff;padding:7px;cursor:pointer';b.onclick=fn;row.append(b);return b;}
- button('Live now',()=>{live=true;refresh();});button('Tonight · 22:00 UTC',()=>{live=false;fixedDate=new Date();fixedDate.setUTCHours(22,0,0,0);refresh();});
+ button('Live now',()=>{tour=null;live=true;refresh();});button('Tonight · 22:00 UTC',()=>{live=false;fixedDate=new Date();fixedDate.setUTCHours(22,0,0,0);refresh();});
  const dateInput=doc.createElement('input');dateInput.type='datetime-local';dateInput.setAttribute('aria-label','Sky date and time in UTC');dateInput.value=new Date().toISOString().slice(0,16);dateInput.style.cssText='max-width:220px';controls.append(dateInput);
  dateInput.onchange=()=>{const date=new Date(dateInput.value+'Z');if(!Number.isNaN(date.getTime())){live=false;fixedDate=date;refresh();}};
  const locRow=doc.createElement('div');locRow.style.cssText='display:flex;gap:6px';controls.append(locRow);
@@ -90,9 +91,12 @@ export async function createPlanetarium({THREE,base,definition,observer,signal,d
  function toggle(label,value,fn){const wrap=doc.createElement('label'),input=doc.createElement('input');input.type='checkbox';input.checked=value;input.onchange=()=>fn(input.checked);wrap.append(input,doc.createTextNode(' '+label));controls.append(wrap);}
  toggle('Constellation lines',true,v=>{showLines=v;baseMap();refresh();});toggle('Names',true,v=>{showNames=v;baseMap();refresh();});toggle('Accelerated meteor illustration',false,v=>{demo=v;nextMeteor=.5;});
  const note=doc.createElement('small');note.textContent='Calculated sky, not a telescope stream. Comet paths are two-body approximations; meteor streaks are illustrative. Calendar: IMO '+events.reviewedYear+'.';controls.append(note);
+ const tourCaption=doc.createElement('p');controls.append(tourCaption);
  return {group,controls,events,
+  setMode(mode){tour=mode?.steps?.length?mode:null;tourTime=0;tourIndex=-1;live=true;refresh();tourCaption.textContent=tour?'Starting '+tour.title:'Live sky at '+location.name;},
   activate(){intro=0;refresh();},
   update(delta){if(disposed||!group.visible)return;intro+=delta;const brightness=Math.min(1,Math.max(0,(intro-.55)/.6));sky.material.color.setScalar(brightness);
+   if(tour){tourTime-=delta;if(tourTime<=0){tourIndex++;if(tourIndex>=tour.steps.length){tour=null;live=true;refresh();tourCaption.textContent='Tour complete · live sky continues.';}else{const step=tour.steps[tourIndex];tourTime=step.seconds||20;tourCaption.textContent=step.body+' · '+step.text;live=false;fixedDate=new Date();for(let hour=0;hour<24;hour++){const trial=new Date();trial.setUTCHours(hour,0,0,0);const eq=Astronomy.Equator(Astronomy.Body[step.body],trial,new Astronomy.Observer(location.latitude,location.longitude,location.heightMetres||0),false,true);const h=Astronomy.Horizon(trial,new Astronomy.Observer(location.latitude,location.longitude,location.heightMetres||0),eq.ra,eq.dec,'normal');if(h.altitude>25){fixedDate=trial;break;}}refresh();const date=now(),q=Astronomy.Equator(Astronomy.Body[step.body],date,new Astronomy.Observer(location.latitude,location.longitude,location.heightMetres||0),false,true),target=point(equatorialVector(q.ra*15,q.dec));if(globalThis.console)console.debug('Dome tour',step.body);group.userData.tourTarget=target;}}}
    currentDate=now();repaint-=delta;rotate-=delta;uiTick-=delta;if(rotate<=0){orient(currentDate);rotate=2;}if(repaint<=0){paint(currentDate);repaint=30;}
    if(uiTick<=0){const names=active.map(s=>s.name).join(', ')||'no major shower in the supplied calendar';status.textContent=location.name+' · '+currentDate.toISOString().replace('T',' ').slice(0,19)+' UTC · '+(live?'LIVE':'SELECTED TIME')+' · '+names+(sunAltitude>0?' · Daylight: stars shown for study.':'')+(currentDate.getUTCFullYear()!==events.reviewedYear?' · Review event dates for this year.':'');uiTick=1;}
    nextMeteor-=delta;if(nextMeteor<=0){spawnMeteor();const rate=active.reduce((n,s)=>n+s.zhr,0)/3600;nextMeteor=demo ? .7+Math.random()*1.3 : Math.max(4,1/Math.max(.001,rate));}
