@@ -1,10 +1,11 @@
-import {makeBalloonFlight,clamp,smooth,mix,surfaceAt} from './flight.mjs';
+import {makeBalloonFlight,smooth,clamp} from './flight.mjs';
 import {makeEffects} from './effects.mjs';
+import {addBasketHardware} from './basket-hardware.mjs';
 
 export async function createBalloon({THREE,GLTFLoader,scene,assetBase,options={},onEvent=()=>{}}){
  const flight=makeBalloonFlight(options),loader=new GLTFLoader(),gltf=await loader.loadAsync(assetBase+'balloon.glb');
  const root=gltf.scene;scene.add(root);root.name='HotAirBalloon';
- let disposed=false,age=0,clothFrame=0,wreckStyle='collapse';const envelopes=[],materials=new Set(),allResources=new Set(),pieces=new Map(),burnUniform={value:0};
+ let disposed=false,age=0;const envelopes=[],materials=new Set(),allResources=new Set(),burnUniform={value:0};
  const effects=makeEffects(THREE,scene,{mobile:options.mobile});
  root.traverse(o=>{
   if(o.geometry)allResources.add(o.geometry);
@@ -15,59 +16,39 @@ export async function createBalloon({THREE,GLTFLoader,scene,assetBase,options={}
 float grain=fract(sin(dot(floor(vFabric*7.),vec3(12.9898,78.233,37.719)))*43758.5453);
 if(uBurn>.01 && grain<uBurn*.88)discard;
 `).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=mix(1.,.12,uBurn);');};
-   const index=Number(o.name.match(/(\d+)$/)?.[1]||0);if(!pieces.has(index))pieces.set(index,{index,position:new THREE.Vector3(),velocity:new THREE.Vector3(),rotation:new THREE.Vector3(),spin:new THREE.Vector3()});
-   o.userData.piece=pieces.get(index);o.userData.restPosition=o.position.clone();o.userData.restRotation=o.rotation.clone();
   }
  });
- const fan=root.getObjectByName('Inflation_Fan_Base'),fanRotor=root.getObjectByName('Fan_Rotor');if(fan){scene.attach(fan);fan.position.add(new THREE.Vector3(flight.launch.x,flight.launch.y,flight.launch.z));}
- const ropeGeo=new THREE.BufferGeometry(),ropeData=new Float32Array(8*3);ropeGeo.setAttribute('position',new THREE.BufferAttribute(ropeData,3));const ropeMat=new THREE.LineBasicMaterial({color:0x9b8054});const ropes=new THREE.LineSegments(ropeGeo,ropeMat);root.add(ropes);
+ const wheel=addBasketHardware(THREE,root,allResources);
  const glow=new THREE.PointLight(0xffa83d,0,14,2);root.add(glow);glow.position.set(0,3.4,0);
  const v=new THREE.Vector3();
- function resetPieces(){for(const p of pieces.values()){p.position.set(0,0,0);p.rotation.set(0,0,0);p.velocity.set(0,0,0);p.spin.set(0,0,0);}for(const o of envelopes){o.visible=true;o.position.copy(o.userData.restPosition);o.rotation.copy(o.userData.restRotation);}burnUniform.value=0;effects.clear();}
- function fracture(){for(const o of envelopes)o.visible=false;}
- function ropeUpdate(inflation,fallen){
-  let k=0;
-  for(const [x,z]of [[-.78,-.55],[.78,-.55],[.78,.55],[-.78,.55]]){
-   ropeData[k++]=x;ropeData[k++]=2.85;ropeData[k++]=z;
-   ropeData[k++]=fallen?x*2:mix(1.3,x*.9,inflation);ropeData[k++]=fallen?.3:mix(.4,3.75,inflation);ropeData[k++]=z*.9;
-  }ropeGeo.attributes.position.needsUpdate=true;ropeGeo.computeBoundingSphere();
- }
+ function place(){const p=flight.pose;root.position.set(p.x,p.y,p.z);root.rotation.set(p.pitch,p.yaw,p.roll,'YXZ');}
+ // Place the fully inflated GLB immediately, before the first host frame.
+ for(const o of envelopes)o.morphTargetInfluences?.fill(0);
+ place();
  return {
   flight,root,
   get state(){return flight.state;},
   board:position=>flight.board(position),launch:()=>flight.launch(),parachute:()=>flight.parachute(),ignite:()=>flight.ignite(),truckArrived:()=>flight.truckArrived(),reset:()=>flight.reset({clearParachute:true}),
   update(dt,{input={},hose=null}={}){
    if(disposed)return;dt=Math.min(.1,Math.max(0,dt));flight.update(dt,input);age+=dt;
-   for(const e of flight.drainEvents()){if(e.type==='dispatch')fracture(e.style);if(e.type==='collapsed')resetPieces();onEvent(e);}
-   const s=flight.state,p=flight.pose;root.position.set(p.x,p.y,p.z);root.rotation.set(p.pitch,p.yaw,p.roll,'YXZ');
-   if(fanRotor&&s.phase==='inflating')fanRotor.rotation.x+=dt*36;
-   const crashed=['wreck','extinguishing','resetting'].includes(s.phase),burning=['burning','wreck','extinguishing'].includes(s.phase);
-   let collapsed=0,side=0;
-   if(s.phase==='collapsed')collapsed=1;
-   else if(s.phase==='inflating'){
-    const pressure=clamp(s.phaseTime/flight.durations.inflate);
-    if(pressure<.64){side=smooth(pressure/.64);collapsed=1-side;}else side=1-smooth((pressure-.64)/.36);
-   }else if(crashed)collapsed=smooth(s.phaseTime/3);
-   burnUniform.value=burning?Math.min(.96,s.burn+(crashed?s.phaseTime*.025:0)):s.phase==='resetting'?.97:0;
+   for(const e of flight.drainEvents()){if(e.type==='parked')effects.clear();onEvent(e);}
+   const s=flight.state,p=flight.pose;place();
+   const wrecked=['wreck','extinguishing','resetting'].includes(s.phase),burning=['burning','wreck','extinguishing'].includes(s.phase);
+   burnUniform.value=s.phase==='burning'?Math.min(.96,s.burn):0;
    const fade=s.phase==='resetting'?1-smooth(s.phaseTime/flight.durations.reset):1;
    root.visible=fade>.01;
-   for(const o of envelopes){
-    if(o.morphTargetInfluences){o.morphTargetInfluences[o.morphTargetDictionary.Collapsed]=collapsed;o.morphTargetInfluences[o.morphTargetDictionary.SideInflated]=side;}
-    const piece=o.userData.piece;
-    if(crashed){o.visible=false;    }else if(s.phase!=='collapsed'){
-     o.position.copy(o.userData.restPosition);o.position.x+=Math.sin(age*2+piece.index*.8)*.025*(1-collapsed);o.position.z+=Math.cos(age*1.7+piece.index)*.025*(1-collapsed);
-    }
-    o.material.transparent=fade<1;o.material.opacity=fade;
-   }clothFrame++;
-   ropeUpdate(s.inflation,crashed);ropes.visible=!crashed;
-   const burnerOn=['inflating','ascending','circling','landing'].includes(s.phase)&&(s.phase!=='circling'||Math.sin(age*1.4)>.15);
-   glow.intensity=burnerOn?8+Math.sin(age*39)*2:0;
-   const burner=burnerOn?root.localToWorld(v.set(0,3.05,0)).clone():null;
+   for(const o of envelopes)o.visible=!wrecked;
+   for(const material of materials){material.transparent=fade<1;material.opacity=fade;}
+   for(const resource of allResources)if(resource.isMaterial){resource.transparent=fade<1;resource.opacity=fade;}
+   const burnerOn=s.burner>0;
+   wheel.rotation.z=-s.burner*.48;
+   glow.intensity=s.burner*(9+Math.sin(age*39)*1.4);
+   const burner=burnerOn?root.localToWorld(v.set(0,3.05,-.0516)).clone():null;
    const firePosition=burning?{x:p.x,y:p.y+(s.phase==='burning'?10:0),z:p.z,radius:s.phase==='burning'?5.7:3,height:s.phase==='burning'?6:0}:null;
    const heat=burning?(s.phase==='extinguishing'?1-smooth(s.phaseTime/flight.durations.extinguish):.85):0;
    effects.update(dt,{time:age,burner,firePosition,heat,hose});
   },
-  dispose(){if(disposed)return;disposed=true;flight.dispose();effects.dispose();scene.remove(root);if(fan)scene.remove(fan);for(const r of allResources)r.dispose();for(const m of materials)m.dispose();ropeGeo.dispose();ropeMat.dispose();glow.dispose?.();}
+  dispose(){if(disposed)return;disposed=true;flight.dispose();effects.dispose();scene.remove(root);for(const r of allResources)r.dispose();for(const m of materials)m.dispose();glow.dispose?.();}
  };
 }
 

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@11217f36cd7b85975660f088513180accfa4a53a/retro-road/props/hot-air-balloon/town.mjs",
-  "assetBase": "https://raw.githubusercontent.com/regtable/assets/f8ffc15630d355dde324e8e9b42f8c2ada7e1442/retro-road/props/hot-air-balloon/",
-  "sourceCommit": "11217f36cd7b85975660f088513180accfa4a53a",
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@ecc11c2add2e8d08da08690fbd26bbc3c375d112/retro-road/props/hot-air-balloon/town.mjs",
+  "assetBase": "https://raw.githubusercontent.com/regtable/assets/ecc11c2add2e8d08da08690fbd26bbc3c375d112/retro-road/props/hot-air-balloon/",
+  "sourceCommit": "ecc11c2add2e8d08da08690fbd26bbc3c375d112",
   "launch": {
     "x": -86,
     "y": 12.03,
