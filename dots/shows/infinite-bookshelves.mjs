@@ -1,4 +1,4 @@
-export function createLibrary({THREE:T,camera,interactionElement:canvas,document:doc}){
+export function createLibrary({audiobook,THREE:T,camera,interactionElement:canvas,document:doc}){
  const group=new T.Group();group.name='Infinite Bookshelves';
  const controls=doc.createElement('div');controls.textContent='Descend the curved steps. Choose one of three stairways around the outer wall. Face the well and double-tap to jump back.';
  const base=4.871543, tau=2*Math.PI,steps=96,turnRise=14.4,starts=3,radius=10.1;
@@ -118,7 +118,7 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
  const form=doc.createElement('form'),pageLabel=doc.createElement('label'),page=doc.createElement('input'),send=doc.createElement('button'),close=doc.createElement('button'),status=doc.createElement('p');
  page.type='number';page.min='1';page.step='1';page.required=true;page.inputMode='numeric';
  page.style.cssText='display:block;width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px';
- pageLabel.append('Page number',page);send.textContent='Prepare narration';send.type='submit';
+ pageLabel.append('Page number',page);send.textContent='Generate or play page';send.type='submit';
  status.setAttribute('aria-live','polite');close.type='button';close.textContent='Close';close.onclick=()=>dialog.close();
  form.append(pageLabel,send);dialog.append(heading,grid,form,status,close);doc.body.append(dialog);
  let shelf=null,chosen=0;
@@ -129,7 +129,11 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
   grid.append(button);return button;
  });
  function paintChoices(){choices.forEach((button,i)=>{button.setAttribute('aria-pressed',String(chosen===i+1));button.style.background=chosen===i+1?'#78582c':'#473932';});}
- form.onsubmit=e=>{
+ let session=0,busy=false,ownsAudio=false;
+ const pages=new Map();
+ function endAudio(){session++;if(ownsAudio)audiobook?.stop();ownsAudio=false;}
+ function saved(id){if(pages.has(id))return pages.get(id);try{return doc.defaultView.localStorage.getItem('library-clip:'+id);}catch{return null;}}
+ form.onsubmit=async e=>{
   e.preventDefault();const n=page.valueAsNumber;
   if(!shelf||!chosen||!Number.isSafeInteger(n)||n<1){page.reportValidity();return;}
   const bookId='library/'+shelf.caseNumber+'/'+shelf.shelfNumber+'/'+chosen;
@@ -137,8 +141,26 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
    sourcePageId:n===1?null:bookId+'/page/1',previousPageId:n===1?null:bookId+'/page/'+(n-1),durationSeconds:180,
    prompt:n===1?'Begin a new audiobook. Introduce yourself by name, announce the title of the book you are performing, and briefly tell the listener what it is about. Then begin Chapter 1. Pace the introduction and chapter to finish within three minutes.':
     'Perform page '+n+' of this audiobook. Use the same book’s page 1 recording and story data as the basis for the extension. Continue from the preceding page in the same voice, style and storyline. Skip the opening introduction and keep this installment within three minutes.'};
-  dialog.dispatchEvent(new CustomEvent('library-audiobook-request',{bubbles:true,detail}));
-  status.textContent='Narration request prepared for Book '+chosen+', page '+n+'.';
+  if(busy)return;
+  if(!audiobook?.generateSong||!audiobook?.extendSong||!audiobook?.play||!audiobook?.stop){status.textContent='Library audio is awaiting the space connection.';return;}
+  const previous=saved(detail.previousPageId),existing=saved(detail.requestId);
+  if(!existing&&n>1&&!previous){status.textContent='Generate page '+(n-1)+' of this book first.';return;}
+  endAudio();const visit=session;busy=true;send.disabled=true;
+  try{
+   status.textContent=existing?'Loading recording…':'Generating narration…';
+   let id=existing;
+   if(!id){
+    const title='Case '+detail.caseNumber+', shelf '+detail.shelfNumber+', book '+chosen;
+    const clip=n===1?await audiobook.generateSong({title,soundPrompt:'Spoken-word audiobook, solo narrator, no music or singing. '+detail.prompt+' Library volume: '+title}):
+     await audiobook.extendSong({clipId:previous,instruction:detail.prompt,extendSeconds:60,title:title+' · Page '+n});
+    if(!clip?.id)throw Error('The generator returned no recording.');
+    id=clip.id;pages.set(detail.requestId,id);try{doc.defaultView.localStorage.setItem('library-clip:'+detail.requestId,id);}catch{}
+   }
+   if(!active||session!==visit)return;
+   ownsAudio=true;await audiobook.play(id);
+   if(active&&session===visit)status.textContent='Playing book '+detail.book+', page '+n+'.';
+  }catch(error){if(active&&session===visit)status.textContent=error.message||'Audio unavailable. Try again.';}
+  finally{busy=false;send.disabled=false;}
  };
  const picker=new T.Raycaster(),pointer=new T.Vector2();picker.far=4;
  function inspectBook(e){
@@ -170,7 +192,7 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
  function position(x,y,z){local.set(x,y,z);group.localToWorld(local);camera.parent?.worldToLocal(local);camera.position.copy(local);}
  place(0);
  return {group,controls,activate(){active=true;path=null;angle=offset=0;drop=null;place(0);position(1.6,base+2,0);camera.lookAt(group.localToWorld(new T.Vector3(5.5,base+1,0)));},
- deactivate(){if(dialog.open)dialog.close();active=false;cancel();drop=null;},
+ deactivate(){endAudio();if(dialog.open)dialog.close();active=false;cancel();drop=null;},
  surface(pos,parent){return parent.position.y+height(pos.x-parent.position.x,pos.z-parent.position.z);},
  checkCollision(next,current,r,parent){return !drop&&!allowed(next.x-parent.position.x,next.z-parent.position.z,r);},
  update(dt){
@@ -188,6 +210,6 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
   if(angle<0||(angle<.18&&Math.hypot(local.x,local.z)<9.02)){path=null;angle=0;return;}
   const alt=angle/tau*turnRise,old=offset;offset=Math.floor(alt/turnRise)*turnRise;
   if(old!==offset)position(local.x,local.y+old-offset,local.z);place(alt);
- },dispose(){active=false;for(const [e,f] of handlers)canvas?.removeEventListener(e,f);dialog.remove();controls.remove();turn.dispose();treadsMesh.dispose();}};
+ },dispose(){endAudio();active=false;for(const [e,f] of handlers)canvas?.removeEventListener(e,f);dialog.remove();controls.remove();turn.dispose();treadsMesh.dispose();}};
 }
 

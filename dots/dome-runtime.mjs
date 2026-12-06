@@ -40,7 +40,7 @@ export function createDomeCollision(THREE,data,scale,offset) {
     dispose(){cells.clear();}
   };
 }
-export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
+export function createDotsDome({audiobook,THREE,GLTFLoader,renderer,camera,scene}) {
   const group=new THREE.Group();group.name='DotsDome_DiscoRoof';
   group.position.set(-20,12.02,-65);
   let state='loading',model=null,collision=null,mixer=null;
@@ -51,7 +51,7 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
   }
   const holograms=createInteriorHolograms({THREE,scene:group});
-  const interior=createDomeShows({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{if(model)model.visible=visible;}});
+  const interior=createDomeShows({audiobook,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{if(model)model.visible=visible;}});
   const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
   let retryAt=0;
   function loadShell(){state='loading';return Promise.allSettled([

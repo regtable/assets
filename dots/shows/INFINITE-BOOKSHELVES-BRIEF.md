@@ -14,7 +14,7 @@ Start with [the library module](infinite-bookshelves.mjs), [the dome director](d
 
 - Tap a visible, reachable book to open a centered modal for its case and shelf. Offer exactly four books in a 2×2 grid. Give each a recognisable cover or spine and a stable identity tied to its staircase, absolute case, shelf 1–3 and book 1–4. A book should retain its identity after a turn is recycled or the room is reopened.
 - After choosing a book, accept a positive whole page number. Make selection, close, keyboard focus and touch targets clear. A drag to look, a modal tap and the inward double-tap jump must remain distinct.
-- Keep the existing library-audiobook-request event compatible. Page 1 prepares a three-minute opening performance: narrator's name, title, a brief premise, then Chapter 1. Later pages identify the same book's page 1 and the immediately preceding page so Extend can preserve voice and story order. Use a stable request ID per book and page. Provide a working local test receiver and representative start/continue fixtures. Clearly indicate that a request was prepared. Live SDK generation, storage and playback wiring are deferred for the owner; document the exact request and result contract for that handoff.
+- Use the host-provided audiobook adapter for real SDK generation, extension and crate-managed playback. Page 1 introduces the narrator and book before chapter one. Each subsequent page extends its saved predecessor. Reuse existing recordings, stop library-owned audio on exit, and test a generation completing after departure.
 
 ## Prove it and release it
 

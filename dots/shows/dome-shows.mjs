@@ -7,7 +7,7 @@ export function validateManifest(m){
  if(!m.interiors.some(d=>d.id===m.defaultInterior&&d.enabled))throw Error('Default interior must be enabled');
  if(!Number.isFinite(m.observer?.latitude)||Math.abs(m.observer.latitude)>90||!Number.isFinite(m.observer?.longitude)||Math.abs(m.observer.longitude)>180)throw Error('Invalid observing location');return m;
 }
-export function createDomeShows({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland,warm,onShellVisible,document:doc=globalThis.document,base='https://raw.githubusercontent.com/regtable/assets/main/dots/'}){
+export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland,warm,onShellVisible,document:doc=globalThis.document,base='https://raw.githubusercontent.com/regtable/assets/main/dots/'}){
  const fallback={schemaVersion:1,defaultInterior:'woodland',observer:{name:'Jodrell Bank',latitude:53.2353,longitude:-2.3054,heightMetres:80},interiors:[{id:'woodland',title:'Woodland retreat',type:'gltf',enabled:true,glb:'interior-one.glb',collisions:'interior-one-collisions.json'}]};
  const shows=new Map(),showLoads=new Map(),rooms=new Map();
  let manifest=fallback,manifestReady=false,selected='woodland',pending=null,disposed=false,inside=false,wasInside=false,selectionTicket=0,activeShowId=null;
@@ -74,7 +74,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   if(showLoads.has(def.id))return showLoads.get(def.id);if(shows.has(def.id))return shows.get(def.id);
   const ready=(async()=>{
    const factory=def.type==='library'?(await import('./infinite-bookshelves.mjs')).createLibrary:def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
-   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true)});
+   const p=await factory({audiobook,THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true)});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;
