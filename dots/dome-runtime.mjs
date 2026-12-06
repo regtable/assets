@@ -53,7 +53,8 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
   const holograms=createInteriorHolograms({THREE,scene:group});
   const interior=createDomeShows({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{if(model)model.visible=visible;}});
   const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
-  const ready=Promise.allSettled([
+  let retryAt=0;
+  function loadShell(){state='loading';return Promise.allSettled([
     new GLTFLoader().loadAsync(base+'dome.glb'),
     fetch(base+'collisions.json',{signal:abort.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dome collisions HTTP '+r.status);return r.json();})
   ]).then(results=>{
@@ -67,9 +68,10 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
     collision=createDomeCollision(THREE,results[1].value,scale,offset);
     if(gltf.animations.length){mixer=new THREE.AnimationMixer(model);gltf.animations.forEach(clip=>mixer.clipAction(clip).play());}
     group.add(model);state='ready';
-  }).catch(error=>{if(state!=='disposed'){state='error';if(model){release(model);model=null;}collision?.dispose();console.warn('Dome unavailable',error);}});
+  }).catch(error=>{if(state!=='disposed'){state='error';retryAt=Date.now()+5000;if(model){release(model);model=null;}collision?.dispose();console.warn('Dome unavailable',error);}});}
+  const ready=loadShell();
   return {group,ready,get status(){return state;},
-    update(delta,player){mixer?.update(delta);if(state==='ready')interior.update(delta,player);holograms.update(delta);},
+    update(delta,player){if(state==='error'&&Date.now()>=retryAt)void loadShell();mixer?.update(delta);if(state==='ready')interior.update(delta,player);holograms.update(delta);},
     surface(pos,feet){return interior.surface(pos,feet);},
     handleClick(object){return state==='ready'&&interior.handleClick(object);},
     checkCollision(next,current,radius){if(state==='ready')interior.slideMovement(next,current,radius);return state==='ready'&&(interior.checkCollision(next,current,radius)||collision.checkCollision(next,current,radius,group.position));},
@@ -247,7 +249,8 @@ export async function warmDomeInterior({THREE,renderer,camera,scene,root,cancell
   if((!mesh.isMesh&&!mesh.isLine&&!mesh.isSprite&&!mesh.isPoints)||!mesh.visible)return;meshes.push(mesh);
   for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])for(const value of Object.values(m))if(value?.isTexture)textures.add(value);
  });
- for(const texture of textures){await nextFrame();if(cancelled())return;renderer.initTexture(texture);}
+ let deadline=performance.now()+4;
+ for(const texture of textures){if(performance.now()>=deadline){await nextFrame();deadline=performance.now()+4;}if(cancelled())return;renderer.initTexture(texture);}
  const stage=new THREE.Scene();stage.environment=scene.environment;stage.fog=scene.fog;
  scene.updateWorldMatrix(true,true);
  scene.traverseVisible(light=>{if(!light.isLight)return;const copy=light.clone(false);copy.castShadow=false;copy.matrixAutoUpdate=false;copy.matrix.copy(light.matrixWorld);stage.add(copy);});
@@ -258,7 +261,7 @@ export async function warmDomeInterior({THREE,renderer,camera,scene,root,cancell
  const target=new THREE.WebGLRenderTarget(1,1,{depthBuffer:true,stencilBuffer:false});
  try {
   for(const copy of copies){
-   await nextFrame();if(cancelled())return;
+   if(performance.now()>=deadline){await nextFrame();deadline=performance.now()+4;}if(cancelled())return;
    const previous=renderer.getRenderTarget(),viewport=renderer.getViewport(new THREE.Vector4()),scissor=renderer.getScissor(new THREE.Vector4()),scissorTest=renderer.getScissorTest();
    try{copy.visible=true;renderer.setRenderTarget(target);renderer.setScissorTest(false);renderer.clear();renderer.render(stage,camera);}
    finally{copy.visible=false;renderer.setRenderTarget(previous);renderer.setViewport(viewport);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);}

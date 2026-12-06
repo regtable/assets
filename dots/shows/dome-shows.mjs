@@ -1,4 +1,4 @@
-import {createPlanetarium,observingSites} from './planetarium.mjs';
+import {observingSites} from './observing-sites.mjs';
 import {createVideoDome} from './video360.mjs';
 export function validateManifest(m){
  if(m?.schemaVersion!==1||!Array.isArray(m.interiors))throw Error('Unsupported dome manifest');
@@ -63,10 +63,10 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  const settings=doc.createElement('details');const summary=doc.createElement('summary');summary.textContent='Sky controls & observing location';summary.style.cursor='pointer';settings.append(summary);hud.append(settings);
  for(const el of [panel,hud])for(const event of ['pointerdown','pointerup','click','dblclick','wheel','keydown','keyup'])el.addEventListener(event,e=>e.stopPropagation());
  async function ensureShow(def){
-  if(shows.has(def.id))return shows.get(def.id);if(showLoads.has(def.id))return showLoads.get(def.id);
+  if(showLoads.has(def.id))return showLoads.get(def.id);if(shows.has(def.id))return shows.get(def.id);
   const ready=(async()=>{
-   const factory=def.type==='planetarium'?createPlanetarium:createVideoDome;
-   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,interactionElement:renderer?.domElement});
+   const factory=def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
+   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;
@@ -96,6 +96,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   panel.style.display='block';message.textContent='';title.textContent=d.title;choices.replaceChildren();
   const add=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:14px;background:#102634;color:#e4f4ff;border:1px solid #ccad69;border-radius:8px';b.onclick=fn;choices.append(b);return b;};
   if(d.type==='planetarium'){
+   void ensureShow(d).catch(()=>{});
    const sites=observingSites(manifest.observer);
    const row=doc.createElement('label');row.textContent='Observatory';row.style.cssText='display:grid;gap:6px;color:#e4f4ff';
    const picker=doc.createElement('select');picker.style.cssText='width:100%;font:inherit;padding:9px;background:#102634;color:#e4f4ff;border:1px solid #447f96;border-radius:7px';

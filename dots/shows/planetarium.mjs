@@ -2,10 +2,8 @@ import * as Astronomy from './astronomy-engine.mjs';
 import {loadLakeIndexLOD,applyLakeIndexLOD} from './landscapes/lake-index-lod.mjs';
 const RAD=Math.PI/180,TAU=2*Math.PI;
 export function observerValid(o){return Number.isFinite(o.latitude)&&Math.abs(o.latitude)<=90&&Number.isFinite(o.longitude)&&Math.abs(o.longitude)<=180;}
-const siteRows=[['Jodrell Bank',53.2353,-2.3054],['Greenwich',51.4779,0],['Mauna Kea',19.82,-155.47],['Paranal',-24.63,-70.40],['La Silla',-29.26,-70.73],['Siding Spring',-31.27,149.07],['Sutherland',-32.38,20.81],['Roque de los Muchachos',28.76,-17.89],['Kitt Peak',31.96,-111.60],['Hanle',32.78,78.96]];
-export function observingSites(observer){
- return [observer,...siteRows.filter(([name])=>name!==observer.name).map(([name,latitude,longitude])=>({name,latitude,longitude,heightMetres:0}))];
-}
+import {observingSites} from './observing-sites.mjs';
+export {observingSites};
 export function equatorialVector(ra,dec){const a=ra*RAD,d=dec*RAD;return [Math.cos(d)*Math.cos(a),Math.cos(d)*Math.sin(a),Math.sin(d)];}
 export function skyRotation(date,o){return Astronomy.Rotation_EQJ_HOR(date,new Astronomy.Observer(o.latitude,o.longitude,o.heightMetres||0)).rot;}
 export function toHorizon(v,m){const [x,y,z]=v;return {east:-(m[0][1]*x+m[1][1]*y+m[2][1]*z),up:m[0][2]*x+m[1][2]*y+m[2][2]*z,north:m[0][0]*x+m[1][0]*y+m[2][0]*z};}
@@ -22,7 +20,7 @@ export function cometEquatorial(comet,date){
  const gx=ex-earth.x,gy=ey*Math.cos(ob)-ez*Math.sin(ob)-earth.y,gz=ey*Math.sin(ob)+ez*Math.cos(ob)-earth.z;
  return {ra:(Math.atan2(gy,gx)/RAD+360)%360,dec:Math.atan2(gz,Math.hypot(gx,gy))/RAD};
 }
-export async function createPlanetarium({THREE,GLTFLoader,base,definition,observer,signal,camera,interactionElement,document:doc=globalThis.document}){
+export async function createPlanetarium({THREE,GLTFLoader,base,definition,observer,signal,camera,interactionElement,release,document:doc=globalThis.document}){
  const json=async path=>{const r=await fetch(new URL(path,base),{signal,cache:'no-store'});if(!r.ok)throw Error('Sky catalogue HTTP '+r.status);return r.json();};
  const [stars,constellations,events]=await Promise.all([json(definition.stars),json(definition.constellations),json(definition.events)]);
  const group=new THREE.Group();group.name='Dome_Interior_Planetarium';
@@ -398,11 +396,20 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const note=doc.createElement('small');note.textContent='Calculated sky, not a telescope stream. Comet paths are two-body approximations; meteor streaks are illustrative. Calendar: IMO '+events.reviewedYear+'.';controls.append(note);
  let landscape=null,landscapeEnabled=false,landscapeData=null;
  const height=(x,z)=>.08+1.85*Math.exp(-((x+6.5)**2+(z+2.2)**2)/15)+.7*Math.exp(-((x-6)**2+(z-3)**2)/18);
- if(definition.landscape&&GLTFLoader?.prototype?.loadAsync){
-  const [asset,data,lod]=await Promise.all([new GLTFLoader().loadAsync(new URL(definition.landscape,base).href),json(definition.landscapeCollisions),loadLakeIndexLOD(signal)]);
+ let loadingLake=false;
+ async function loadLake(){
+  if(loadingLake||landscape||!definition.landscape||!GLTFLoader?.prototype?.loadAsync)return;
+  loadingLake=true;try{
+  const [model,collision,indices]=await Promise.allSettled([new GLTFLoader().loadAsync(new URL(definition.landscape,base).href),json(definition.landscapeCollisions),loadLakeIndexLOD(signal)]);
+  if(model.status==='rejected')throw model.reason;
+  const asset=model.value;
+  if(disposed||signal?.aborted||collision.status==='rejected'){release?.(asset.scene);if(collision.status==='rejected')throw collision.reason;return;}
+  const data=collision.value,lod=indices.value;
   landscape=asset.scene;landscape.name='Planetarium mountain lake';landscapeData=data;applyLakeIndexLOD(THREE,landscape,lod);group.add(landscape);
 
-  landscapeEnabled=true;floor.visible=false;
+  landscapeEnabled=activeViewer&&!tour;landscape.visible=landscapeEnabled;floor.visible=!landscapeEnabled;
+  if(landscapeEnabled)group.userData.landscapeEntry=true;
+  }catch(error){if(!disposed)console.warn('Dome lake unavailable',error);}finally{loadingLake=false;}
  }
 
  const tourCaption=doc.createElement('p');controls.append(tourCaption);
@@ -416,6 +423,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    return false;
   },
   setMode(mode){chooseSite(mode?.observer);restoreAnnotations();for(const o of bodySprites.values())o.reveal=0;for(const v of cometVisuals)v.reveal=0;for(const cue of cues.values())cue.strength=0;tour=mode?.kind==='day-tour'?mode:null;guideElapsed=0;guideFocus=-1;guideStage=-1;showerSite=null;focusSite=null;featuredName=null;clearLook();live=true;demo=false;group.userData.seated=!!tour;const midnight=new Date();midnight.setUTCHours(0,0,0,0);tourMidnight=+midnight;delete group.userData.tourTarget;
+   if(!tour)void loadLake();
    landscapeEnabled=!!landscape&&!tour;if(landscape)landscape.visible=landscapeEnabled;floor.visible=!landscapeEnabled;
    if(landscapeEnabled)group.userData.landscapeEntry=true;
    if(tour){delete group.userData.landscapeEntry;group.userData.tourTarget=new THREE.Vector3(0,7,-9);}
