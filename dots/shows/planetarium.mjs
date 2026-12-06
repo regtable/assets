@@ -42,9 +42,6 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  function text(context,label,x,y,color,font=18){context.font=`${font}px sans-serif`;context.strokeStyle='#000';context.lineWidth=4;context.fillStyle=color;context.save();context.translate(x,y);context.scale(-1,1);context.strokeText(label,0,0);context.fillText(label,0,0);context.restore();}
  function baseMap(){
   bg.fillStyle='#000';bg.fillRect(0,0,background.width,background.height);
-  if(showLines){bg.strokeStyle='rgba(60,145,220,.42)';bg.lineWidth=1.1;
-   for(const c of constellations.constellations)for(const line of c.lines){bg.beginPath();let last=null;for(const [ra,dec] of line){const p=xy(ra,dec);if(!last||Math.abs(p[0]-last[0])>canvas.width/2)bg.moveTo(...p);else bg.lineTo(...p);last=p;}bg.stroke();}
-  }
   for(const [ra,dec,mag,name] of stars.stars){const [x,y]=xy(ra,dec);const r=Math.max(.55,2.6-mag*.31);bg.globalAlpha=Math.max(.22,1-mag/8);bg.fillStyle=mag<1?'#e8f3ff':'#bdcfe4';bg.beginPath();bg.arc(x,y,r,0,TAU);bg.fill();bg.globalAlpha=1;if(showNames&&name&&mag<=2.5)text(bg,name,x+6,y-5,'#d4e7ff',15);}
   if(showNames)for(const c of constellations.constellations){const [x,y]=xy(...c.position);text(bg,c.name,x,y,'#749ec2',17);}
   repaint=0;
@@ -52,6 +49,36 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  let matrix=skyRotation(new Date(),location),active=[],sunAltitude=0,currentDate=new Date();
  function point(v,r=radius-.08){const h=toHorizon(v,matrix);return new THREE.Vector3(h.east*r,eye+h.up*r,-h.north*r);}
  const celestialFrame=new THREE.Group();celestialFrame.name='Shared equatorial sky frame';celestialFrame.position.y=eye;group.add(celestialFrame);
+ const vertices=new Map(),segments=[];
+ for(const constellation of constellations.constellations){
+  for(const line of constellation.lines){
+   let previous=null;
+   for(const [ra,dec] of line){
+    const key=[ra%360,dec].join(',');
+    if(!vertices.has(key))vertices.set(key,new THREE.Vector3(...equatorialVector(ra,dec)));
+    const direction=vertices.get(key);
+    if(previous){
+     const steps=Math.max(1,Math.ceil(previous.angleTo(direction)/.04));
+     let start=previous.clone().multiplyScalar(radius-.08);
+     for(let j=1;j<=steps;j++){
+      const end=previous.clone().lerp(direction,j/steps).normalize().multiplyScalar(radius-.08);
+      segments.push(...start.toArray(),...end.toArray());start=end;
+     }
+    }
+    previous=direction;
+   }
+  }
+ }
+ const starNodes=new THREE.InstancedMesh(new THREE.SphereGeometry(.022,10,8),new THREE.MeshStandardMaterial({color:0xc9dcff,emissive:0xd9e9ff,emissiveIntensity:2}),vertices.size);
+ let index=0;
+ for(const direction of vertices.values())starNodes.setMatrixAt(index++,new THREE.Matrix4().makeTranslation(...direction.clone().multiplyScalar(radius-.08).toArray()));
+ starNodes.name='Constellation stars';celestialFrame.add(starNodes);
+ const paths=new THREE.BufferGeometry();paths.setAttribute('position',new THREE.Float32BufferAttribute(segments,3));
+ const linework=new THREE.LineSegments(paths,new THREE.LineBasicMaterial({color:0x69adff,transparent:true,depthWrite:false,opacity:.36}));
+ linework.name='Constellation paths';celestialFrame.add(linework);
+ const lamps={Sun:new THREE.PointLight(0xffeed2,0,25),Moon:new THREE.PointLight(0xbacfff,0,25)};
+ group.add(lamps.Sun,lamps.Moon);
+ let moonFraction=0;
  for(let i=0;i<attr.count;i++)attr.setXYZ(i,eq[i*3]*radius,eq[i*3+1]*radius,eq[i*3+2]*radius);attr.needsUpdate=true;geometry.computeBoundingSphere();sky.position.y=eye;
  const orientationMatrix=new THREE.Matrix4();
  let orientationStart=-Infinity, orientationSite=null;
@@ -90,7 +117,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   o.map.needsUpdate=true;const v=equatorialVector(q.ra*15,q.dec);o.anchor.position.set(v[0]*(radius-.25),v[1]*(radius-.25),v[2]*(radius-.25));o.label.visible=showNames;
  }
  function paint(date){
-  ctx.drawImage(background,0,0);const obs=new Astronomy.Observer(location.latitude,location.longitude,location.heightMetres||0);
+  moonFraction=Astronomy.Illumination("Moon",date).phase_fraction;ctx.drawImage(background,0,0);const obs=new Astronomy.Observer(location.latitude,location.longitude,location.heightMetres||0);
   const bodies=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune'];
   for(const body of bodies){const q=Astronomy.Equator(Astronomy.Body[body],date,obs,false,true);paintBody(body,date,q);if(body==='Sun')sunAltitude=Math.asin(toHorizon(equatorialVector(q.ra*15,q.dec),matrix).up)/RAD;}
 
@@ -139,7 +166,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  row.style.display='none';dateInput.remove();
  toolbar.addEventListener('keydown',e=>{if(e.key==='Escape')popup.style.display='none';});
  function toggle(label,value,fn){const wrap=doc.createElement('label'),input=doc.createElement('input');input.type='checkbox';input.checked=value;input.onchange=()=>fn(input.checked);wrap.append(input,doc.createTextNode(' '+label));controls.append(wrap);}
- toggle('Constellation lines',true,v=>{showLines=v;baseMap();refresh();});toggle('Names',true,v=>{showNames=v;baseMap();refresh();});toggle('Accelerated meteor illustration',false,v=>{demo=v;nextMeteor=.5;});
+ toggle('Constellation lines',true,v=>{showLines=v;linework.visible=v;});toggle('Names',true,v=>{showNames=v;baseMap();refresh();});toggle('Accelerated meteor illustration',false,v=>{demo=v;nextMeteor=.5;});
  const note=doc.createElement('small');note.textContent='Calculated sky, not a telescope stream. Comet paths are two-body approximations; meteor streaks are illustrative. Calendar: IMO '+events.reviewedYear+'.';controls.append(note);
  let landscape=null,landscapeEnabled=false,landscapeData=null;
  const lakeToggle=doc.createElement('button');lakeToggle.type='button';lakeToggle.textContent='Landscape · loading';lakeToggle.disabled=true;controls.append(lakeToggle);
@@ -147,7 +174,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  if(definition.landscape&&GLTFLoader?.prototype?.loadAsync){
   const [asset,data]=await Promise.all([new GLTFLoader().loadAsync(new URL(definition.landscape,base).href),json(definition.landscapeCollisions)]);
   landscape=asset.scene;landscape.name='Planetarium mountain lake';landscapeData=data;group.add(landscape);
-  const light=new THREE.HemisphereLight(0xabc9ff,0x16221b,1.6);landscape.add(light);const moon=new THREE.DirectionalLight(0xb0caff,2);moon.position.set(-5,12,3);landscape.add(moon);
+
   landscapeEnabled=true;floor.visible=false;lakeToggle.disabled=false;lakeToggle.textContent='Landscape · on';
   lakeToggle.onclick=()=>{landscapeEnabled=!landscapeEnabled;landscape.visible=landscapeEnabled;floor.visible=!landscapeEnabled;lakeToggle.textContent='Landscape · '+(landscapeEnabled?'on':'off');if(landscapeEnabled)group.userData.landscapeEntry=true;};
  }else lakeToggle.textContent='Landscape unavailable';
@@ -180,6 +207,14 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
     }
    }
    currentDate=now();repaint-=delta;rotate-=delta;uiTick-=delta;orient(currentDate);if(repaint<=0){paint(currentDate);repaint=30;}
+   linework.material.opacity=brightness*(.35+.075*Math.sin(intro*.8));
+   for(const body of ['Sun','Moon']){
+    const lamp=lamps[body];
+    lamp.position.copy(bodySprites.get(body).anchor.position).applyQuaternion(celestialFrame.quaternion);
+    const altitudeFactor=Math.max(0,lamp.position.y/lamp.position.length());
+    lamp.intensity=brightness*altitudeFactor*(body==='Sun'?380:5*moonFraction);
+    lamp.position.y+=eye;
+   }
    if(uiTick<=0){timeChip.textContent=currentDate.toISOString().slice(11,16)+" UTC";const names=active.map(s=>s.name).join(', ')||'no major shower in the supplied calendar';status.textContent=location.name+' · '+currentDate.toISOString().replace('T',' ').slice(0,19)+' UTC · '+(live?'LIVE':'SELECTED TIME')+' · '+names+(sunAltitude>0?' · Daylight: stars shown for study.':'')+(currentDate.getUTCFullYear()!==events.reviewedYear?' · Review event dates for this year.':'');uiTick=1;}
    nextMeteor-=delta;if(nextMeteor<=0){spawnMeteor();const rate=active.reduce((n,s)=>n+s.zhr,0)/3600;nextMeteor=demo ? .7+Math.random()*1.3 : Math.max(4,1/Math.max(.001,rate));}
    for(const m of meteors){if(m.age>=m.life)continue;m.age+=delta;const t=Math.min(1,m.age/m.life),head=m.start.clone().lerp(m.end,t).normalize(),tail=m.start.clone().lerp(m.end,Math.max(0,t-.18)).normalize(),a=m.line.geometry.attributes.position;a.setXYZ(0,head.x*(radius-.1),eye+head.y*(radius-.1),head.z*(radius-.1));a.setXYZ(1,tail.x*(radius-.1),eye+tail.y*(radius-.1),tail.z*(radius-.1));a.needsUpdate=true;m.line.material.opacity=Math.sin(t*Math.PI);if(t>=1)m.line.visible=false;}
