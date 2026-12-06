@@ -65,35 +65,34 @@ already-running guide turn.
 
 ## In-space check
 
-Reload Copper Corner so its adapter fetches the current raw manifest. From the
-inner rail, enter **Live now**, turn Landscape off and set a fixed UTC time. Watch
-a bright constellation without moving for 35 seconds. Then start **A day
-beneath the stars**, drag during a guided turn, and exit to the same rail pose.
-If the fixed sky still jumps, a short capture with the frame-time graph showing
-whether the landscape is on will distinguish a host frame stall from a view jump.
-The standalone test does not establish which runtime an already-open Flow
-session loaded, and no Flow adapter was edited.
+Reload Copper Corner and choose an observatory in the entry modal. In either
+show, look at a constellation and tap three times: just its name, then lines
+and name, then neither. Leave a second constellation marked, reload, and
+check that it is restored. Start the curated show for a moving sky and the
+illustrated meteor chapters. If the sky still jumps, a short capture with
+frame timings and the chosen show can help isolate the host behavior. The
+test does not establish which runtime an already-open Flow session loaded;
+no Flow adapter was edited.
 
-## Featured-only curated sky
+## Current sky interaction and defaults
 
-With Focus off during the guided day, only the constellation named by the
-tour has visible stars, lines and a label. In that presentation the full star
-map stays dark during the meteor and comet chapters. The Sun, Moon, planets and the event illustrations still work.
-The full catalogue returns when the tour ends or the visitor switches to live
-or fixed UTC. The regression checks multiple cue changes, the lines and names
-toggles, and the return to the full sky.
+Choose the observatory in the entry modal, then select Live or the curated
+show. Both use the same fixed interaction: stars remain visible; constellation
+lines and names are off initially; comet paths and calendar-based meteor
+effects are enabled. Looking at a constellation, planet, or comet brightens
+it without adding a label. A constellation cycles through name, name and
+lines, then off. A planet or comet cycles its name on and off. A tap or the
+accessible sky action button advances the cycle; a drag does not. Explicit
+choices are cached per object in browser storage. Gaze itself is transient.
 
-Choose the observatory from the entry modal before starting Live or Curated.
-Both start in **Sky: Focus**, which keeps the full sky visible and gently
-brightens the constellation or planet in view. A sky tap (not a drag), or
-the corresponding HUD button, pins it at full strength. Click again to unpin.
-Turn Focus off for the even-brightness Live sky or the **Sky: Featured** Curated
-presentation. The HUD still allows changing observatory later.
+The current regression checks a cold entry, both doors, the full guided
+sequence, the per-object click cycle, local persistence on a fresh reload,
+and the uniform screen-level labels. The baseline comparison described
+above remains about the historical jitter, not the current controls.
 
 ## Uniform sky labels
 
 Names for constellations, named stars, the Sun, Moon, planets and comets are
 screen-facing and use the same type, contrast, height and label offset. They
-scale with the view rather than object distance. The Names switch still
-applies, including in Focus. The regression projects the rendered lettering
+scale with the view rather than object distance. Labels appear only when requested by the per-object click cycle. The regression projects the rendered lettering
 at two distances with camera roll and checks that its screen dimensions agree.

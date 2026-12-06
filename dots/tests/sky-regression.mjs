@@ -28,8 +28,10 @@ try{
  await page.route('https://raw.githubusercontent.com/regtable/assets/main/dots/**',async route=>{const suffix=route.request().url().split('/main/dots/')[1];await route.fulfill({response:await page.request.get(origin+'/repo/dots/'+suffix)});});
  page.on('pageerror',e=>console.error(e.stack));page.on('console',e=>{console.error(e.text());});
  const baseline=process.argv.includes('--baseline');if(baseline&&!old)throw Error('Set DOME_BASELINE_DOTS to the dots directory of the baseline checkout.');
- await page.goto(origin+'/repo/dots/tests/sky-regression.html'+('?'+(baseline?'baseline&':'')+(process.argv.includes('--gpu-warm')?'gpuWarm':'')));
+ const url=origin+'/repo/dots/tests/'+(baseline?'sky-regression.html?baseline&':'sky-click-regression.html?')+(process.argv.includes('--gpu-warm')?'gpuWarm':'');
+ await page.goto(url);
  await page.waitForFunction(()=>typeof window.run==='function',{timeout:15000});
  const r=await page.evaluate(()=>window.run());
+ if(!baseline){await page.goto(url+'&cacheOnly');await page.waitForFunction(()=>typeof window.run==='function');r.reloaded=await page.evaluate(()=>window.run());}
  console.log(JSON.stringify(r,null,2));
 }finally{await browser?.close();server.close();}
