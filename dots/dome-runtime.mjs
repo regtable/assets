@@ -1,3 +1,4 @@
+import {createDomeShows} from './shows/dome-shows.mjs';
 export function createDomeCollision(THREE,data,scale,offset) {
   const cells=new Map(),cellSize=2;
   const bounds=new THREE.Box3(),query=new THREE.Box3();
@@ -50,7 +51,7 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
   }
   const holograms=createInteriorHolograms({THREE,scene:group});
-  const interior=createDomeInterior({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene});
+  const interior=createDomeShows({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{if(model)model.visible=visible;}});
   const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
   const ready=Promise.allSettled([
     new GLTFLoader().loadAsync(base+'dome.glb'),
@@ -68,8 +69,9 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
     group.add(model);state='ready';
   }).catch(error=>{if(state!=='disposed'){state='error';if(model){release(model);model=null;}collision?.dispose();console.warn('Dome unavailable',error);}});
   return {group,ready,get status(){return state;},
-    update(delta,player){mixer?.update(delta);if(state==='ready')interior.update(player);holograms.update(delta);},
+    update(delta,player){mixer?.update(delta);if(state==='ready')interior.update(delta,player);holograms.update(delta);},
     surface(pos,feet){return interior.surface(pos,feet);},
+    handleClick(object){return state==='ready'&&interior.handleClick(object);},
     checkCollision(next,current,radius){if(state==='ready')interior.slideMovement(next,current,radius);return state==='ready'&&(interior.checkCollision(next,current,radius)||collision.checkCollision(next,current,radius,group.position));},
     dispose(){if(state==='disposed')return;state='disposed';interior.dispose();holograms.dispose();abort.abort();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);release(model);model=null;}collision?.dispose();group.removeFromParent();group.clear();}
   };
@@ -79,28 +81,32 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
 
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
-export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene}) {
+
+// Separate, exportable interior. Coordinates are already final metres at the dome origin.
+// Separate, exportable interior. Coordinates are already final metres at the dome origin.
+export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected=()=>true,getDefinition=()=>null,shouldPreload=()=>true}) {
  const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
  let inside=false,previous=null,model=null,data=null,loading=false,prepared=false,generation=0,disposed=false,retryAt=0;
  const local=new THREE.Vector3();
  function unload(){if(model&&prepared){if(holograms)holograms.hide(model);else model.visible=false;}}
  async function load(){
   if(disposed||model||loading||Date.now()<retryAt)return;
-  loading=true;const ticket=++generation;
-  const results=await Promise.allSettled([new GLTFLoader().loadAsync(base+'interior-one.glb'),fetch(base+'interior-one-collisions.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();})]);
+  loading=true;const ticket=++generation;const definition=getDefinition()||{};
+  const results=await Promise.allSettled([new GLTFLoader().loadAsync(new URL(definition.glb||'interior-one.glb',base).href),fetch(new URL(definition.collisions||'interior-one-collisions.json',base).href,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();})]);
   const gltf=results[0].status==='fulfilled'?results[0].value:null;
   if(disposed||ticket!==generation){if(gltf)release(gltf.scene);return;}
   if(results.some(r=>r.status==='rejected')){loading=false;if(gltf)release(gltf.scene);retryAt=Date.now()+5000;console.warn('Dome interior unavailable',results);return;}
-  data=results[1].value;model=gltf.scene;model.name='Dome_Interior_One';model.visible=false;group.add(model);holograms?.register(model);
+  data=results[1].value;model=gltf.scene;model.name='Dome_Interior_'+(definition.id||'One');model.visible=false;group.add(model);holograms?.register(model);
   try {await warmDomeInterior({THREE,renderer,camera,scene,root:model,cancelled:()=>disposed});}
   catch(error){if(!disposed)console.warn('Dome GPU preparation unavailable',error);}
   if(disposed)return;loading=false;prepared=true;
-  if(inside){if(holograms)holograms.show(model);else model.visible=true;}
+  if(inside&&isSelected()){if(holograms)holograms.show(model);else model.visible=true;}
  }
  function inPolygon(x,z,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
  function pointDistance(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);}
  return {
-  get active(){return inside&&prepared&&!!model;},
+  get inside(){return inside;},get prepared(){return prepared;},prepare:async()=>{if(loading){while(loading&&!disposed)await new Promise(resolve=>setTimeout(resolve,16));}else await load();},
+  get active(){return inside&&isSelected()&&prepared&&!!model;},
   update(player){
    if(disposed||!player)return;local.copy(player).sub(group.position);
    // First position supports a saved spawn inside; proximity outside never mounts it.
@@ -115,18 +121,18 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
    if(Math.hypot(local.x,local.z)>12.4||local.y<-1||local.y>19)inside=false;
    previous=local.clone();
    // Prepare on the roof approach, hidden, before crossing either entrance.
-   if(inside||(Math.hypot(local.x,local.z)<18&&local.y>0&&local.y<19))load();
-   if(inside&&model&&prepared){if(holograms)holograms.show(model);else model.visible=true;}
+   if(shouldPreload()&&(inside||(Math.hypot(local.x,local.z)<18&&local.y>0&&local.y<19)))load();
+   if(inside&&isSelected()&&model&&prepared){if(holograms)holograms.show(model);else model.visible=true;}
    else unload();
   },
   surface(pos,feet){
-   if(!inside||!prepared||!data)return null;const x=pos.x-group.position.x,z=pos.z-group.position.z,f=feet-group.position.y;
+   if(!inside||!isSelected()||!prepared||!data)return null;const x=pos.x-group.position.x,z=pos.z-group.position.z,f=feet-group.position.y;
    let best=null;
    for(const s of data.surfaces){if(Math.abs(f-s.y)<=.65&&inPolygon(x,z,s.polygon)&&(best===null||s.y>best))best=s.y;}
    return best===null?null:best+group.position.y;
   },
   checkCollision(next,current,radius){
-   if(!inside||!prepared||!data)return false;
+   if(!inside||!isSelected()||!prepared||!data)return false;
    const steps=Math.max(1,Math.ceil(next.distanceTo(current)/.1));
    for(let i=1;i<=steps;i++){
     local.lerpVectors(current,next,i/steps).sub(group.position);const feet=local.y-2;
@@ -134,7 +140,7 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
    }return false;
   },
   slideMovement(next,current,radius){
-   if(!inside||!prepared||!data)return;
+   if(!inside||!isSelected()||!prepared||!data)return;
    const distance=next.distanceTo(current),steps=Math.max(1,Math.ceil(distance/.08));
    const dx=(next.x-current.x)/steps,dz=(next.z-current.z)/steps;
    let x=current.x-group.position.x,z=current.z-group.position.z;
@@ -206,7 +212,7 @@ export function createInteriorHolograms({THREE,scene,random=Math.random}) {
  function target(root,value){
   if(disposed)return;const r=register(root);if(r.target===value)return;
   r.target=value;root.visible=true;
-  for(const e of r.entries){e.from=e.uniform.value;e.age=0;e.delay=random()*spread;}
+  for(const e of r.entries){e.from=e.uniform.value;e.age=0;e.delay=Number.isFinite(e.mesh.userData.holoDelay)?e.mesh.userData.holoDelay:random()*spread;}
   active.add(r);
  }
  function forget(root){
