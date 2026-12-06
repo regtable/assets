@@ -1,5 +1,5 @@
 import * as Astronomy from './astronomy-engine.mjs';
-import {loadLakeIndexLOD,applyLakeIndexLOD} from './landscapes/lake-index-lod.mjs';
+import {createPedalBoat} from './pedal-boat.mjs';
 const RAD=Math.PI/180,TAU=2*Math.PI;
 export function observerValid(o){return Number.isFinite(o.latitude)&&Math.abs(o.latitude)<=90&&Number.isFinite(o.longitude)&&Math.abs(o.longitude)<=180;}
 import {observingSites} from './observing-sites.mjs';
@@ -34,7 +34,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const eq=new Float32Array(attr.count*3);
  for(let i=0;i<attr.count;i++){const v=equatorialVector(uv.getX(i)*360,(uv.getY(i)-.5)*180);eq.set(v,i*3);}
  const sky=new THREE.Mesh(geometry,skyMaterial);sky.name='Full-sphere astronomical projection';sky.frustumCulled=false;sky.userData.holoDelay=.22;group.add(sky);
- const floor=new THREE.Mesh(new THREE.CircleGeometry(11.7,128),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.DoubleSide,fog:false}));floor.rotation.x=-Math.PI/2;floor.position.y=.055;floor.name='Planetarium full black circular floor';floor.userData.holoDelay=0;group.add(floor);
+ const ride=createPedalBoat(THREE,group);
  const grid=new THREE.Group();grid.name='Horizon compass';group.add(grid);
  for(const [name,x,z,angle] of [['N',0,-10,0],['E',10,0,-Math.PI/2],['S',0,10,Math.PI],['W',-10,0,Math.PI/2]]){
   const c=doc.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.font='bold 44px sans-serif';g.textAlign='center';g.fillStyle='#91d5e8';g.fillText(name,64,49);
@@ -384,7 +384,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  let pressed=null;
  const down=e=>{if(activeViewer&&e.isPrimary&&e.button===0)pressed={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,target:aimed};};
  const motion=e=>{if(pressed?.id===e.pointerId&&(Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)>6||Math.hypot(e.movementX||0,e.movementY||0)>6))pressed.moved=true;};
- const upPointer=e=>{const tap=pressed?.id===e.pointerId&&!pressed.moved&&Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)<=6;const target=pressed?.target;pressed=null;if(tap&&target&&target===aimed)cycleTarget(target);};
+ const upPointer=e=>{const tap=pressed?.id===e.pointerId&&!pressed.moved&&Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)<=6;const target=pressed?.target;pressed=null;if(tap){if(ride.hitWater(camera,interactionElement,e,doc.pointerLockElement))ride.toggle();else if(target&&target===aimed)cycleTarget(target);}};
  const cancelPointer=()=>{pressed=null;};
  const inputHandlers=[['pointerdown',down],['pointermove',motion],['pointerup',upPointer],['pointercancel',cancelPointer],['lostpointercapture',cancelPointer]];
  for(const [event,fn] of inputHandlers)interactionElement?.addEventListener(event,fn);
@@ -394,42 +394,15 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   location={...site};siteChip.textContent=site.name;clearLook();
  }
  const note=doc.createElement('small');note.textContent='Calculated sky, not a telescope stream. Comet paths are two-body approximations; meteor streaks are illustrative. Calendar: IMO '+events.reviewedYear+'.';controls.append(note);
- let landscape=null,landscapeEnabled=false,landscapeData=null;
- const height=(x,z)=>.08+1.85*Math.exp(-((x+6.5)**2+(z+2.2)**2)/15)+.7*Math.exp(-((x-6)**2+(z-3)**2)/18);
- let loadingLake=false;
- async function loadLake(){
-  if(loadingLake||landscape||!definition.landscape||!GLTFLoader?.prototype?.loadAsync)return;
-  loadingLake=true;try{
-  const [model,collision,indices]=await Promise.allSettled([new GLTFLoader().loadAsync(new URL(definition.landscape,base).href),json(definition.landscapeCollisions),loadLakeIndexLOD(signal)]);
-  if(model.status==='rejected')throw model.reason;
-  const asset=model.value;
-  if(disposed||signal?.aborted||collision.status==='rejected'){release?.(asset.scene);if(collision.status==='rejected')throw collision.reason;return;}
-  const data=collision.value,lod=indices.value;
-  landscape=asset.scene;landscape.name='Planetarium mountain lake';landscapeData=data;applyLakeIndexLOD(THREE,landscape,lod);group.add(landscape);
-
-  landscapeEnabled=activeViewer&&!tour;landscape.visible=landscapeEnabled;floor.visible=!landscapeEnabled;
-  if(landscapeEnabled)group.userData.landscapeEntry=true;
-  }catch(error){if(!disposed)console.warn('Dome lake unavailable',error);}finally{loadingLake=false;}
- }
-
  const tourCaption=doc.createElement('p');controls.append(tourCaption);
- return {group,controls,toolbar,events,getObserver:()=>({...location}),deactivate(){activeViewer=false;pressed=null;clearLook();delete group.userData.tourTarget;delete group.userData.landscapeEntry;},
-  surface(pos,parent){if(!landscapeEnabled)return null;const x=pos.x-parent.position.x,z=pos.z-parent.position.z,l=landscapeData.lookout;return parent.position.y+(Math.abs(x-l.x)<l.sx/2&&Math.abs(z-l.z)<l.sz/2?l.y:height(x,z))+.035;},
-  checkCollision(next,current,radius,parent){if(!landscapeEnabled)return false;const x=next.x-parent.position.x,z=next.z-parent.position.z,c=landscapeData.lake;
-   if(Math.hypot(x,z)>11.1-radius)return true;
-   if((x/(c.rx+radius))**2+((z-c.z)/(c.rz+radius))**2<1)return true;
-   for(const t of landscapeData.trunks)if(Math.hypot(x-t.x,z-t.z)<radius+t.radius)return true;
-   const l=landscapeData.lookout;if(x>l.x-l.sx/2-radius&&x<l.x+l.sx/2+radius&&(Math.abs(z-(l.z-l.sz/2))<radius+.06||Math.abs(z-(l.z+l.sz/2))<radius+.06))return true;
-   return false;
-  },
+ return {group,controls,toolbar,events,getObserver:()=>({...location}),deactivate(){activeViewer=false;pressed=null;clearLook();delete group.userData.tourTarget;},
+  seatPosition(target){return ride.eye.getWorldPosition(target);},
+  checkCollision(next,current){return next.x!==current.x||next.z!==current.z;},
   setMode(mode){chooseSite(mode?.observer);restoreAnnotations();for(const o of bodySprites.values())o.reveal=0;for(const v of cometVisuals)v.reveal=0;for(const cue of cues.values())cue.strength=0;tour=mode?.kind==='day-tour'?mode:null;guideElapsed=0;guideFocus=-1;guideStage=-1;showerSite=null;focusSite=null;featuredName=null;clearLook();live=true;demo=false;group.userData.seated=!!tour;const midnight=new Date();midnight.setUTCHours(0,0,0,0);tourMidnight=+midnight;delete group.userData.tourTarget;
-   if(!tour)void loadLake();
-   landscapeEnabled=!!landscape&&!tour;if(landscape)landscape.visible=landscapeEnabled;floor.visible=!landscapeEnabled;
-   if(landscapeEnabled)group.userData.landscapeEntry=true;
-   if(tour){delete group.userData.landscapeEntry;group.userData.tourTarget=new THREE.Vector3(0,7,-9);}
+   if(tour){group.userData.tourTarget=new THREE.Vector3(0,7,-9);}
    refresh();tourCaption.textContent=tour?'Starting · A day beneath the stars':'Live sky at '+location.name;},
-  activate(){activeViewer=true;intro=0;brightness=0;if(landscapeEnabled)group.userData.landscapeEntry=true;refresh();},
-  update(delta){if(disposed||!group.visible)return;intro+=delta;brightness=Math.min(1,Math.max(0,(intro-.55)/.6));
+  activate(){activeViewer=true;intro=0;brightness=0;refresh();},
+  update(delta){if(disposed||!group.visible)return;ride.update(delta);intro+=delta;brightness=Math.min(1,Math.max(0,(intro-.55)/.6));
    if(tour?.kind==='day-tour'){
     guideElapsed+=delta;live=false;const daySeconds=120,showerSeconds=18,cometSeconds=26,showerCount=3;
     const stage=guideElapsed<daySeconds?0:guideElapsed<daySeconds+showerSeconds*showerCount?1+Math.floor((guideElapsed-daySeconds)/showerSeconds):4;

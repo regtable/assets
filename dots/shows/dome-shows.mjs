@@ -135,10 +135,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
    for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);}
    if(currentShow?.group.visible){
     currentShow.update(delta);
-    if(currentShow.group.userData.landscapeEntry&&camera){
-     camera.position.set(group.position.x,group.position.y+2.15,group.position.z+8);
-     camera.lookAt(group.position.x,group.position.y+2,group.position.z-3);delete currentShow.group.userData.landscapeEntry;
-    }
+    if(currentShow.seatPosition&&camera){currentShow.seatPosition(camera.position);camera.parent?.worldToLocal(camera.position);}
    }
    steer(currentShow,delta);
    hud.style.display=inside&&(shows.has(selected)||shows.has(pending?.id))?'flex':'none';
