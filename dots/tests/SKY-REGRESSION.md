@@ -9,7 +9,7 @@ node dots/tests/sky-regression.mjs
 ```
 
 The test launches Chromium on loopback. It runs the actual shell, show director,
-planetarium, woodland, mountain lake, collisions and star/constellation/event
+planetarium, woodland, black floor, collisions and star/constellation/event
 files from the checkout. It intercepts the runtime's raw-GitHub asset requests
 with these local files. No Flow account is necessary. The harness can use
 `CHROMIUM_PATH` to select another Chromium executable and `--gpu-warm` to
@@ -26,7 +26,7 @@ git worktree add --detach ../dome-baseline b7299b35b3feb53d7d119f430ac3a45fa721e
 DOME_BASELINE_DOTS=../dome-baseline/dots node dots/tests/sky-regression.mjs --baseline
 ```
 
-## Reproduction and result
+## Historical jitter and lake optimization measurements
 
 | Probe | Published baseline | Corrected runtime |
 |---|---:|---:|
@@ -41,7 +41,7 @@ by a 1.2 s animation-frame gap on the baseline machine and a ~17 ms gap on the
 corrected run. Both runs had unrelated software-rendering spikes; this does
 not predict Flow's frame rate. Hardware and cold-load times vary. The warm
 selection included the intentional ~1.08 s transition and took ~1.2 s in these
-runs. The unchanged landscape GLB still has to download and decode on first use.
+runs. Those earlier versions downloaded a landscape GLB on first use; the current sky modes do not load it.
 
 At fixed UTC the star frame, body position and camera were already stable
 between update calls: the fixed-time stall was a repeated bitmap repaint/upload,
@@ -57,7 +57,7 @@ to rebuild it if the landscape GLB changes.
 
 The regression exercises both doorway directions, the rail selector, live and
 fixed UTC, observatory change, walking/camera attachment behavior, line toggle,
-landscape/black-floor switching and lake collision, return to the exact saved
+black floors in both modes, free walking within the projection, no boat or water, return to the exact saved
 rail pose, transition cancellation, full day/meteor/comet playback, system UTC
 restoration and teardown. It confirms that the constellation and projected
 background track in the same frame, and that manual movement supersedes an

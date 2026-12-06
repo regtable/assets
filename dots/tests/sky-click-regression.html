@@ -67,10 +67,10 @@ window.run=async()=>{
  assert(!find('Constellation paths')&&!bodyName.visible&&orbit?.visible&&!find('Comet name').visible,'names/lines off; comet remains visible');
  assert(!document.querySelector('input[type=datetime-local],input[type=checkbox]'),'no time or global on/off switches available');
  assert(![...document.querySelectorAll('button')].some(b=>/^Sky:|^Time ·/.test(b.textContent)),'no sky or time mode switch');
- const landscape=find('Planetarium mountain lake');assert(landscape.visible,'live landscape');
- let lakeTriangles=0;landscape.traverse(o=>{if(o.isMesh)lakeTriangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});
- assert(lakeTriangles<2300000,'lake index LOD applied');
- assert(dome.checkCollision(pos(0,2,-2.7),pos(0,2,-2.6),.24),'lake collision preserved');
+ const flatFloor=find('Planetarium full black circular floor');assert(flatFloor.visible,'live black floor');
+ assert(!scene.getObjectByName('Pedal boat')&&!scene.getObjectByName('Planetarium sea')&&!scene.getObjectByName('Planetarium mountain lake'),'no boat, water or lake meshes');
+ assert(!dome.checkCollision(pos(0,2,-2.7),pos(0,2,-2.6),.24),'walking is not locked');
+ const outer=pos(0,2,-11.4),inner=pos(0,2,-10.9);dome.checkCollision(outer,inner,.24);assert(outer.z===inner.z,'walking cannot leave the sky projection');
  const opening=snap();tick(1860);const live=snap();
  freezeClock=true;const before=snap();tick(1860);const after=snap();freezeClock=false;
  assert(dist(before.sky,after.sky)<1e-9&&dist(before.camera,after.camera)<1e-9,'stationary sky and camera at fixed wall UTC');
@@ -81,7 +81,7 @@ window.run=async()=>{
  const savedPosition=camera.position.clone(),savedQuaternion=camera.quaternion.clone(),warm=performance.now();
  startSky('Curated · A day beneath the stars · 3½ minutes','Greenwich');
  await wait(()=>show().visible);const warmTime=performance.now()-warm;tick(76);
- assert(find('Planetarium full black circular floor').visible&&!landscape.visible,'curated floor visible');
+ assert(flatFloor.visible,'curated floor visible');
  const cameraInterrupted=camera.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.16));
  camera.quaternion.copy(cameraInterrupted);step();const manualOverride=camera.quaternion.angleTo(cameraInterrupted);
  const catalogue=await (await fetch('/repo/dots/shows/data/sky-constellations.json')).json();
@@ -139,7 +139,7 @@ window.run=async()=>{
  state.player=pos(0,2,-10.5);step();tick(120);
  assert(!find('Dome inner rail selection plates').visible,'outside after interrupted transition');
  await enter(-1);assert(!show().visible,'re-entry defaults to woodland');
- const result={annotated:tourName,meteorSeen,lakeTriangles,coldMs:cold,warmMs:warmTime,live:{skyUploads:live.texture-opening.texture,cameraDrift:dist(opening.camera,live.camera),moonMotion:dist(opening.moon,live.moon)},fixed:{skyUploads:after.texture-before.texture,moonMotion:dist(before.moon,after.moon)},fps30,fps60,manualOverride,seen:[...seen]};
+ const result={annotated:tourName,meteorSeen,flatFloor:true,coldMs:cold,warmMs:warmTime,live:{skyUploads:live.texture-opening.texture,cameraDrift:dist(opening.camera,live.camera),moonMotion:dist(opening.moon,live.moon)},fixed:{skyUploads:after.texture-before.texture,moonMotion:dist(before.moon,after.moon)},fps30,fps60,manualOverride,seen:[...seen]};
  {
   assert(result.fixed.skyUploads===0&&result.live.skyUploads===0,'no periodic sky canvas uploads');
   for(const mode of [fps30,fps60]){
