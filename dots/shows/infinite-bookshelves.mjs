@@ -112,9 +112,34 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
   if(angle<.18&&dist<radius&&dist>=8.5)return true;
   return dist>=9.04+r&&dist<=10.93-r;
  }
- const dialog=doc.createElement('dialog'),label=doc.createElement('p'),close=doc.createElement('button');
- dialog.setAttribute('aria-label','Library book');dialog.style.cssText='background:#302522;color:#f7e8ce;border:1px solid #ad895a;border-radius:10px;padding:18px 24px;font:16px system-ui';
- close.textContent='Close';close.onclick=()=>dialog.close();dialog.append(label,close);doc.body.append(dialog);
+ const dialog=doc.createElement('dialog'),heading=doc.createElement('h2'),grid=doc.createElement('div');
+ dialog.setAttribute('aria-label','Choose an audiobook');dialog.style.cssText='position:fixed;inset:0;margin:auto;width:min(340px,88vw);height:fit-content;max-height:85vh;overflow:auto;box-sizing:border-box;background:#302522;color:#f7e8ce;border:1px solid #ad895a;border-radius:10px;padding:20px;font:16px system-ui';
+ grid.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';
+ const form=doc.createElement('form'),pageLabel=doc.createElement('label'),page=doc.createElement('input'),send=doc.createElement('button'),close=doc.createElement('button'),status=doc.createElement('p');
+ page.type='number';page.min='1';page.step='1';page.required=true;page.inputMode='numeric';
+ page.style.cssText='display:block;width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px';
+ pageLabel.append('Page number',page);send.textContent='Prepare narration';send.type='submit';
+ status.setAttribute('aria-live','polite');close.type='button';close.textContent='Close';close.onclick=()=>dialog.close();
+ form.append(pageLabel,send);dialog.append(heading,grid,form,status,close);doc.body.append(dialog);
+ let shelf=null,chosen=0;
+ const choices=Array.from({length:4},(_,i)=>{
+  const button=doc.createElement('button');button.type='button';button.textContent='Book '+(i+1);
+  button.style.cssText='padding:12px;border:1px solid #ae9364;border-radius:6px;color:#fff1d7;cursor:pointer';
+  button.onclick=()=>{chosen=i+1;page.value='1';form.hidden=false;status.textContent='';paintChoices();page.focus();};
+  grid.append(button);return button;
+ });
+ function paintChoices(){choices.forEach((button,i)=>{button.setAttribute('aria-pressed',String(chosen===i+1));button.style.background=chosen===i+1?'#78582c':'#473932';});}
+ form.onsubmit=e=>{
+  e.preventDefault();const n=page.valueAsNumber;
+  if(!shelf||!chosen||!Number.isSafeInteger(n)||n<1){page.reportValidity();return;}
+  const bookId='library/'+shelf.caseNumber+'/'+shelf.shelfNumber+'/'+chosen;
+  const detail={...shelf,book:chosen,bookId,page:n,requestId:bookId+'/page/'+n,mode:n===1?'start':'extend',
+   sourcePageId:n===1?null:bookId+'/page/1',previousPageId:n===1?null:bookId+'/page/'+(n-1),durationSeconds:180,
+   prompt:n===1?'Begin a new audiobook. Introduce yourself by name, announce the title of the book you are performing, and briefly tell the listener what it is about. Then begin Chapter 1. Pace the introduction and chapter to finish within three minutes.':
+    'Perform page '+n+' of this audiobook. Use the same book’s page 1 recording and story data as the basis for the extension. Continue from the preceding page in the same voice, style and storyline. Skip the opening introduction and keep this installment within three minutes.'};
+  dialog.dispatchEvent(new CustomEvent('library-audiobook-request',{bubbles:true,detail}));
+  status.textContent='Narration request prepared for Book '+chosen+', page '+n+'.';
+ };
  const picker=new T.Raycaster(),pointer=new T.Vector2();picker.far=4;
  function inspectBook(e){
   const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return false;
@@ -124,7 +149,7 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
   const hit=picker.intersectObjects(runs.flat(),true)[0],address=hit&&books.get(hit.instanceId);
   if(!address||hit.object.userData.stair===undefined)return false;
   const id=(hit.object.userData.turn*starts+hit.object.userData.stair)*steps+address.bay+1;
-  label.textContent='Case '+id+' · Shelf '+address.row+' · Book '+address.book;
+  shelf={caseNumber:id,shelfNumber:address.row};chosen=0;heading.textContent='Case '+id+' · Shelf '+address.row;form.hidden=true;status.textContent='';paintChoices();
   if(doc.pointerLockElement)doc.exitPointerLock?.();dialog.showModal();return true;
  }
  function down(e){if(active&&e.isPrimary&&e.button===0)press=[e.clientX,e.clientY,e.pointerId];}
