@@ -1,62 +1,92 @@
 export function createLibrary({THREE:T,camera,interactionElement:canvas,document:doc}){
  const group=new T.Group();group.name='Infinite Bookshelves';
- const controls=doc.createElement('div');controls.textContent='Climb the spiral. Face the central well and double-tap or double-click to jump down.';
- const base=4.871543,run=Math.PI/4,count=8,rise=.96,low=base-rise;
- const wood=new T.MeshStandardMaterial({color:0x633b26,roughness:.68});
- const gold=new T.MeshStandardMaterial({color:0xb08a50,metalness:.65,roughness:.32});
- const cube=new T.BoxGeometry(),dummy=new T.Object3D();
- function box(parent,x,y,z,w,h,d,mat){
-  const mesh=new T.Mesh(cube,mat);mesh.scale.set(w,h,d);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+ const controls=doc.createElement('div');controls.textContent='Descend the curved steps. Choose one of three stairways around the outer wall. Face the well and double-tap to jump back.';
+ const base=4.871543, tau=2*Math.PI,steps=96,turnRise=14.4,starts=3,radius=10.1;
+ const cube=new T.BoxGeometry(),dummy=new T.Object3D(),local=new T.Vector3(),dir=new T.Vector3();
+ const wood=new T.MeshStandardMaterial({color:0x71452c,roughness:.72});
+ const ground=new T.Group();group.add(ground);
+ function disk(r,top,depth,material){
+  const mesh=new T.Mesh(new T.CylinderGeometry(r,r,depth,96),material);
+  mesh.position.y=top-depth/2;ground.add(mesh);
  }
- const plinth=new T.Mesh(new T.CylinderGeometry(3,3,base,48),wood);
- plinth.position.y=base/2;group.add(plinth);
- for(let i=0;i<8;i++)box(group,2.8+i*.35,base-(i+1)*.12-.12,0,.36,.24,1.6,wood);
- const palette=[0x783634,0x294b45,0x35465c,0x866641,0x653f55,0x777451];
- const slots=[];
- for(let k=0;k<3;k++){
-  const root=new T.Group();group.add(root);
-  const blocks=[];
-  function block(angle,r,y,radial,h,tangent,color){
-   dummy.position.set(Math.cos(angle)*r,y,Math.sin(angle)*r);dummy.rotation.set(0,-angle,0);
-   dummy.scale.set(radial,h,tangent);dummy.updateMatrix();blocks.push([dummy.matrix.clone(),color]);
-  }
-  for(let i=0;i<count;i++){
-   const a=(i+.5)*run/count,y=(i+1)*rise/count;
-   block(a,5.55,y-.11,2.1,.22,.67,0x75492d);
-   block(a,6.64,y+1.08,.12,2.2,.68,0x40291e);
-   for(let row=0;row<3;row++){
-    block(a,6.48,y+.12+row*.67,.46,.07,.67,0xb08750);
-    for(let j=0;j<5;j++)block(a+(j-2)*.018,6.49,y+.155+row*.67+(.43+(i+j)%3*.055)/2,.25,.43+(i+j)%3*.055,.093,palette[(j+row*3+i)%palette.length]);
+ const stone=new T.MeshStandardMaterial({color:0x795d50,roughness:.8});
+ disk(11.65,0,.24,wood);
+ const plinthRadius=1.9, treads=30, treadDepth=.205;
+ for(let i=treads-1;i>=0;i--)disk(plinthRadius+i*treadDepth,base*(1-i/treads),base/treads,stone);
+ function groundHeight(r){
+  const step=Math.max(0,Math.ceil((r-plinthRadius)/treadDepth));
+  return base*Math.max(0,1-step/treads);
+ }
+ // One instanced mesh describes a complete turn. All three stairways reuse its buffers.
+ const blocks=[];
+ function block(a,r,y,w,h,d,color){
+  dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);dummy.rotation.set(0,-a,0);
+  dummy.scale.set(w,h,d);dummy.updateMatrix();blocks.push([dummy.matrix.clone(),color]);
+ }
+ const palette=[0x843b3d,0x34564b,0x435575,0xae884f,0x704558];
+ for(let i=0;i<steps;i++){
+  const a=(i+.5)*tau/steps,y=(i+1)*turnRise/steps;
+  block(a,radius,y-.11,2.15,.22,.75,0x765034);
+  block(a,11.24,y+1.26,.14,2.56,.76,0x38291f);
+  for(let row=0;row<3;row++){
+   block(a,11.04,y+.14+row*.8,.45,.07,.74,0xb78b56);
+   for(let j=0;j<4;j++){
+    const h=.45+.055*((i+j+row)%4);
+    block(a+(j-1.5)*.015,11.05,y+.18+row*.8+h/2,.25,h,.14,palette[(i+j+row)%palette.length]);
    }
-   block(a,4.55,y+.8,.06,.07,.51,0xb99b60);
-   block(a,4.55,y+.38,.055,.78,.055,0xa27b44);
   }
-  const mat=new T.MeshStandardMaterial({roughness:.63});
-  const batch=new T.InstancedMesh(cube,mat,blocks.length);
-  blocks.forEach(([matrix,color],i)=>{batch.setMatrixAt(i,matrix);batch.setColorAt(i,new T.Color(color));});
-  root.add(batch);slots.push(root);
+  block(a,9.07,y+.88,.07,.07,.64,0xc69c61);
+  block(a,9.07,y+.43,.055,.86,.055,0xa47f48);
  }
- const lamp=new T.HemisphereLight(0xffe3af,0x645465,1.4);group.add(lamp);
- let flight=0,offset=0,active=false,drop=null,last=null,press=null;
- const local=new T.Vector3(),dir=new T.Vector3();
- function place(){
-  const first=Math.max(0,flight-1);slots.forEach((root,i)=>{const n=first+i;root.rotation.y=-(n%8)*run;root.position.y=low+n*rise-offset;});
-  plinth.parent.children.slice(0,9).forEach(o=>{o.visible=offset===0;});
+ const turn=new T.InstancedMesh(cube,new T.MeshStandardMaterial({roughness:.65}),blocks.length);
+ blocks.forEach(([matrix,color],i)=>{turn.setMatrixAt(i,matrix);turn.setColorAt(i,new T.Color(color));});
+ // Five slots per stair cover a partial turn plus three ahead and one behind.
+ const runs=Array.from({length:starts},(_,j)=>Array.from({length:5},(_,i)=>{
+  const mesh=new T.InstancedMesh(turn.geometry,turn.material,0);
+  mesh.instanceMatrix=turn.instanceMatrix;mesh.instanceColor=turn.instanceColor;mesh.count=turn.count;
+  mesh.frustumCulled=false;mesh.rotation.y=-j*tau/starts;
+  group.add(mesh);return mesh;
+ }));
+ const wall=new T.Mesh(new T.CylinderGeometry(11.58,11.58,200,96,1,false),new T.MeshBasicMaterial({color:0x20171b,side:T.BackSide}));
+ group.add(wall);
+ // Stacked translucent horizontal veils build optical depth near each streaming boundary.
+ const haze=new T.Group();group.add(haze);
+ for(const sign of [-1,1])for(let i=0;i<9;i++){
+  const veil=new T.Mesh(new T.CircleGeometry(11.59,64),new T.MeshBasicMaterial({color:0x292028,transparent:i<8,opacity:(i+1)/9,depthWrite:i===8,side:T.DoubleSide}));
+  veil.rotation.x=-Math.PI/2;veil.userData.layer=i;veil.userData.side=sign;haze.add(veil);
  }
- function angleAt(x,z){
-  const raw=Math.atan2(z,x),mid=(flight+.5)*run;
-  return raw+2*Math.PI*Math.round((mid-raw)/(2*Math.PI));
+ group.add(new T.HemisphereLight(0xffe3af,0x77636b,1.6));
+ let active=false,drop=null,last=null,press=null,path=null,angle=0,offset=0;
+ const mod=a=>(a%tau+tau)%tau;
+ function stairAngle(x,z){
+  const raw=Math.atan2(z,x)-path*tau/starts;
+  return raw+tau*Math.round((angle-raw)/tau);
  }
- function onEntry(x,z){return flight<2&&x>=0&&x<=5.8&&Math.abs(z)<.81;}
+ function entry(x,z){
+  if(Math.hypot(x,z)<9.02)return null;
+  for(let j=0;j<starts;j++){const a=mod(Math.atan2(z,x)-j*tau/starts);if(a<tau/steps*2)return j;}
+  return null;
+ }
+ function place(alt){
+  const level=Math.max(0,Math.floor(alt/turnRise)),first=Math.max(0,level-1);
+  for(const slots of runs)slots.forEach((mesh,i)=>{mesh.position.y=(first+i)*turnRise-offset;});
+  ground.visible=alt<turnRise*1.8;ground.position.y=-offset;
+  wall.position.y=alt-offset+15;
+  for(const v of haze.children){
+   const below=v.userData.side<0;v.visible=!below||alt-turnRise*.45-v.userData.layer*.8>0;
+   v.position.y=(below?alt-turnRise*.45-v.userData.layer*.8:alt+turnRise*2.8+v.userData.layer*.95)-offset;
+  }
+ }
  function height(x,z){
   if(drop)return drop.y-2;
-  if(flight<2&&Math.hypot(x,z)<=3)return base;
-  if(onEntry(x,z)&&z<=.28)return base-.12*Math.max(0,Math.min(8,Math.floor((x-2.625)/.35)+1));
-  const a=Math.max(0,angleAt(x,z));return low+(Math.floor(a/(run/count))+1)*rise/count-offset;
+  if(path===null)return groundHeight(Math.hypot(x,z));
+  return Math.max(0,Math.floor(stairAngle(x,z)*steps/tau)+1)*turnRise/steps-offset;
  }
  function allowed(x,z,r){
-  if(flight<2&&(Math.hypot(x,z)<3-r||onEntry(x,z)))return true;
-  const dist=Math.hypot(x,z);return dist>=4.52+r&&dist<=6.29-r&&angleAt(x,z)>=0;
+  const dist=Math.hypot(x,z);
+  if(path===null)return dist<=11.42-r;
+  if(angle<.18&&dist<radius&&dist>=8.5)return true;
+  return dist>=9.04+r&&dist<=10.93-r;
  }
  function down(e){if(active&&e.isPrimary&&e.button===0)press=[e.clientX,e.clientY,e.pointerId];}
  function move(e){if(press&&(Math.hypot(e.clientX-press[0],e.clientY-press[1])>8||Math.hypot(e.movementX||0,e.movementY||0)>8)){press=null;last=null;}}
@@ -64,32 +94,34 @@ export function createLibrary({THREE:T,camera,interactionElement:canvas,document
   const p=press;press=null;if(!p||p[2]!==e.pointerId||Math.hypot(e.clientX-p[0],e.clientY-p[1])>8||drop)return;
   group.worldToLocal(camera.getWorldPosition(local));camera.getWorldDirection(dir);
   const distance=Math.hypot(local.x,local.z),horizontal=Math.hypot(dir.x,dir.z);
-  if(distance<4.45||horizontal<.15||-(local.x*dir.x+local.z*dir.z)<.7*distance*horizontal){last=null;return;}
+  if(path===null||distance<4.45||horizontal<.15||-(local.x*dir.x+local.z*dir.z)<.7*distance*horizontal){last=null;return;}
   if(last&&e.timeStamp-last.t<400&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<24){
-   drop={x:local.x,z:local.z,y:local.y,t:0,startY:local.y,altitude:Math.max(0,local.y+offset-base-2)};last=null;
+   drop={x:local.x,z:local.z,y:local.y,t:0,startY:local.y,altitude:local.y+offset-base-2};last=null;
   }else last={t:e.timeStamp,x:e.clientX,y:e.clientY};
  }
  function cancel(){press=null;last=null;}
  const handlers=[['pointerdown',down],['pointermove',move],['pointerup',up],['pointercancel',cancel]];
  for(const [e,f] of handlers)canvas?.addEventListener(e,f);
  function position(x,y,z){local.set(x,y,z);group.localToWorld(local);camera.parent?.worldToLocal(local);camera.position.copy(local);}
- place();
- return {group,controls,activate(){active=true;flight=offset=0;drop=null;place();position(1.6,base+2,0);camera.lookAt(group.localToWorld(new T.Vector3(5.5,base+1,0)));},
+ place(0);
+ return {group,controls,activate(){active=true;path=null;angle=offset=0;drop=null;place(0);position(1.6,base+2,0);camera.lookAt(group.localToWorld(new T.Vector3(5.5,base+1,0)));},
  deactivate(){active=false;cancel();drop=null;},
  surface(pos,parent){return parent.position.y+height(pos.x-parent.position.x,pos.z-parent.position.z);},
  checkCollision(next,current,r,parent){return !drop&&!allowed(next.x-parent.position.x,next.z-parent.position.z,r);},
  update(dt){
   if(!active)return;
   if(drop){
-   drop.t+=Math.min(.1,dt);const duration=Math.max(.8,Math.sqrt(2*drop.altitude/9.81));
+   drop.t+=Math.min(.1,dt);const duration=Math.max(.8,Math.sqrt(2*Math.abs(drop.altitude)/9.81));
    const f=Math.min(1,drop.t/duration),absolute=base+2+drop.altitude*(1-f*f)+.55*Math.sin(Math.PI*f);
-   flight=Math.max(0,Math.floor((absolute-2-low)/rise));offset=Math.floor(flight/8)*8*rise;place();
+   offset=Math.max(0,Math.floor((absolute-2)/turnRise))*turnRise;place(absolute-2);
    const inward=Math.min(1,drop.t/.75);drop.y=absolute-offset;position(drop.x*(1-inward),drop.y,drop.z*(1-inward));
-   if(f===1){flight=offset=0;drop=null;place();position(0,base+2,0);}return;
+   if(f===1){path=null;angle=offset=0;drop=null;place(0);position(0,base+2,0);}return;
   }
-  group.worldToLocal(camera.getWorldPosition(local));if(Math.hypot(local.x,local.z)<4.45)return;
-  const next=Math.max(0,Math.floor(angleAt(local.x,local.z)/run));if(next===flight)return;
-  flight=next;const old=offset;offset=Math.floor(flight/8)*8*rise;
-  if(old!==offset)position(local.x,local.y+old-offset,local.z);place();
- },dispose(){active=false;for(const [e,f] of handlers)canvas?.removeEventListener(e,f);controls.remove();gold.dispose();}};
+  group.worldToLocal(camera.getWorldPosition(local));
+  if(path===null){path=entry(local.x,local.z);angle=0;if(path===null)return;}
+  angle=stairAngle(local.x,local.z);
+  if(angle<0||(angle<.18&&Math.hypot(local.x,local.z)<9.02)){path=null;angle=0;return;}
+  const alt=angle/tau*turnRise,old=offset;offset=Math.floor(alt/turnRise)*turnRise;
+  if(old!==offset)position(local.x,local.y+old-offset,local.z);place(alt);
+ },dispose(){active=false;for(const [e,f] of handlers)canvas?.removeEventListener(e,f);controls.remove();turn.dispose();}};
 }
