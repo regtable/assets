@@ -21,6 +21,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  const aim=new THREE.Matrix4(),eyeWorld=new THREE.Vector3(),aimWorld=new THREE.Vector3();
  const hudStyle=new WeakMap();
  function steer(show,delta){
+  if(show?.modalOpen?.())return;
   const request=show?.group.userData.tourTarget;
   if(!camera||!request){guideRequest=null;guideWritten=false;return;}
   if(request!==guideRequest){guideRequest=request;guideWritten=false;}
@@ -67,7 +68,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   if(showLoads.has(def.id))return showLoads.get(def.id);if(shows.has(def.id))return shows.get(def.id);
   const ready=(async()=>{
    const factory=def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
-   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement});
+   const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true)});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;
@@ -148,7 +149,8 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
     hud.style.cssText='display:flex;gap:4px;align-items:center;pointer-events:auto;'+(day?'':'position:absolute;right:10px;top:60px;');
     leave.textContent='Exit';leave.style.cssText='cursor:pointer';summary.textContent=definition(selected)?.type==='planetarium'?'Sky info':'Options';settings.style.position='relative';if(!hudStyle.has(currentShow))hudStyle.set(currentShow,currentShow.controls.style.cssText);currentShow.controls.style.cssText=hudStyle.get(currentShow)+';position:absolute;right:0;top:100%;width:min(270px,86vw);max-height:45vh;overflow:auto;background:#15130f;padding:8px;';
     if(currentShow.settingsTrigger)currentShow.controls.style.cssText='display:grid;gap:6px;color:#d6edff;font:13px system-ui';
-    hud.replaceChildren(leave,currentShow.settingsTrigger||settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
+    if(currentShow.settingsTrigger)hud.replaceChildren(currentShow.settingsTrigger);
+    else hud.replaceChildren(leave,settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
     if(currentShow.group.userData.seated&&camera)camera.position.set(group.position.x,group.position.y+2.055,group.position.z);}
    for(const [id,show] of shows){if(inside&&(selected===id||pending?.id===id))holograms.show(show.group);else holograms.hide(show.group);}
    if(currentShow?.group.visible)currentShow.update(delta);
