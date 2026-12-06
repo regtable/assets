@@ -15,7 +15,27 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  const woodland=createWoodland({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected:()=>selected==='woodland',getDefinition:()=>definition('woodland'),shouldPreload:()=>selected==='woodland'||pending?.id==='woodland'});
  rooms.set('woodland',woodland);
  const consoleRoot=new THREE.Group();consoleRoot.name='Dome inner rail selection plates';consoleRoot.visible=false;group.add(consoleRoot);
- let returnPose=null,restoreOnArrival=false,requestedMode=null;
+ let returnPose=null,guideRequest=null,guideWritten=false;
+ const lastGuidePose=new THREE.Quaternion(),destination=new THREE.Quaternion(),parentRotation=new THREE.Quaternion();
+ const aim=new THREE.Matrix4(),eyeWorld=new THREE.Vector3(),aimWorld=new THREE.Vector3();
+ const hudStyle=new WeakMap();
+ function steer(show,delta){
+  const request=show?.group.userData.tourTarget;
+  if(!camera||!request){guideRequest=null;guideWritten=false;return;}
+  if(request!==guideRequest){guideRequest=request;guideWritten=false;}
+  // A host mouse/touch look between two updates takes over this cue. The next
+  // distinct cue may guide again, but an old target must not fight the viewer.
+  if(guideWritten&&camera.quaternion.angleTo(lastGuidePose)>.004){
+   delete show.group.userData.tourTarget;guideWritten=false;return;
+  }
+  aimWorld.copy(request);show.group.localToWorld(aimWorld);camera.getWorldPosition(eyeWorld);
+  if(eyeWorld.distanceToSquared(aimWorld)<1e-10){delete show.group.userData.tourTarget;return;}
+  aim.lookAt(eyeWorld,aimWorld,camera.up);destination.setFromRotationMatrix(aim);
+  if(camera.parent)destination.premultiply(camera.parent.getWorldQuaternion(parentRotation).invert());
+  camera.quaternion.slerp(destination,1-Math.exp(-Math.max(0,delta)*2.5));
+  lastGuidePose.copy(camera.quaternion);guideWritten=true;
+  if(camera.quaternion.angleTo(destination)<.002)delete show.group.userData.tourTarget;
+ }
  function makePlates(){
   for(const child of [...consoleRoot.children]){child.removeFromParent();release(child);}
   manifest.interiors.filter(d=>d.enabled).forEach((d,i,all)=>{
@@ -60,14 +80,14 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  }
 
  function groundCamera(){if(!camera)return;const feet=group.position.y+.06;if(camera.position.y>feet+2.65||camera.position.y<feet+1.5)camera.position.y=feet+2;if(Math.hypot(camera.position.x-group.position.x,camera.position.z-group.position.z)<1.4)camera.position.z=group.position.z-3;}
- async function select(id,restore=false){
+ async function select(id,restore=false,mode=null){
   const def=definition(id);if(disposed||!inside||!def?.enabled||id===selected)return;
-  if(!restore&&!returnPose&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};restoreOnArrival=restore;
+  if(!restore&&!returnPose&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};
   const ticket=++selectionTicket;message.textContent='Preparing '+def.title+'…';
   try{
    if(def.type==='gltf')await ensureRoom(def);else await ensureShow(def);
    if(disposed||ticket!==selectionTicket||!inside)return;
-   for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=null;pending={id,time:1.08};groundCamera();message.textContent='Changing interior…';panel.style.display='none';
+   for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=null;pending={id,time:1.08,restore,mode};message.textContent='Changing interior…';panel.style.display='none';
   }catch(error){if(!disposed)message.textContent='Show unavailable: '+error.message;}
  }
  leave.onclick=()=>select(manifest.defaultInterior,true);
@@ -76,9 +96,9 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   panel.style.display='block';message.textContent='';title.textContent=d.title;choices.replaceChildren();
   const add=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:14px;background:#102634;color:#e4f4ff;border:1px solid #ccad69;border-radius:8px';b.onclick=fn;choices.append(b);};
   if(d.type==='planetarium'){
-   add('Live now · '+manifest.observer.name,()=>{requestedMode={id:'live'};return select(d.id);});
-   for(const show of d.curatedShows||[])add('Curated · '+show.title,()=>{requestedMode=show;return select(d.id);});
-  }else add('Enter '+d.title,()=>{requestedMode=null;return select(d.id);});
+   add('Live now · '+manifest.observer.name,()=>select(d.id,false,{id:'live'}));
+   for(const show of d.curatedShows||[])add('Curated · '+show.title,()=>select(d.id,false,show));
+  }else add('Enter '+d.title,()=>select(d.id));
  }
  drawChoices();makePlates();
  const ready=fetch(new URL('interiors.manifest.json',base),{signal:abort.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(async data=>{if(disposed)return;manifest=validateManifest(data);selected=manifest.defaultInterior;const def=definition(selected);if(selected!=='woodland'){if(def.type==='gltf')await ensureRoom(def);else await ensureShow(def);}drawChoices();makePlates();}).catch(error=>{if(!disposed){manifest=fallback;selected='woodland';drawChoices();message.textContent='Using woodland fallback; manifest unavailable.';}}).finally(()=>{manifestReady=true;});
@@ -86,17 +106,29 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   handleClick(object){if(!inside||disposed)return false;for(let o=object;o&&o!==group;o=o.parent)if(o.userData?.isDomeSelector){if(doc.pointerLockElement)doc.exitPointerLock?.();if(selected===manifest.defaultInterior&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};const d=definition(o.userData.domeInterior);if(d)openChoice(d);else{drawChoices();panel.style.display='block';}return true;}return false;},
   update(delta,player){
    if(disposed||!manifestReady)return;for(const room of rooms.values())room.update(player);inside=woodland.inside;consoleRoot.visible=inside&&selected===manifest.defaultInterior&&!pending;
-   if(wasInside&&!inside){selectionTicket++;pending=null;returnPose=null;restoreOnArrival=false;panel.style.display='none';for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=manifest.defaultInterior;}
+   if(wasInside&&!inside){selectionTicket++;pending=null;returnPose=null;guideRequest=null;guideWritten=false;panel.style.display='none';for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=manifest.defaultInterior;}
    wasInside=inside;
-   if(inside&&pending){pending.time-=delta;if(pending.time<=0){selected=pending.id;pending=null;if(restoreOnArrival&&returnPose&&camera){camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);returnPose=null;restoreOnArrival=false;}}}
-   const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();settings.replaceChildren(summary,currentShow.controls);currentShow.activate();currentShow.setMode?.(requestedMode||{id:'live'});settings.open=false;
+   let mode=null;
+   if(inside&&pending){pending.time-=delta;if(pending.time<=0){
+    const arrival=pending;pending=null;selected=arrival.id;mode=arrival.mode;
+    if(arrival.restore&&returnPose&&camera){camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);returnPose=null;}
+   }}
+   const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();settings.replaceChildren(summary,currentShow.controls);currentShow.activate();currentShow.setMode?.(mode||{id:'live'});settings.open=false;
     const day=doc.querySelector?.('button[title^="Sky Mode" i],button[aria-label^="Sky Mode" i]');
     (day?.parentElement||host).append(hud);
     hud.style.cssText='display:flex;gap:4px;align-items:center;pointer-events:auto;'+(day?'':'position:absolute;right:10px;top:60px;');
-    leave.textContent='Exit';leave.style.cssText='cursor:pointer';summary.textContent='Options';settings.style.position='relative';currentShow.controls.style.cssText+=';position:absolute;right:0;top:100%;width:min(270px,86vw);max-height:45vh;overflow:auto;background:#15130f;padding:8px;';
-    if(currentShow.toolbar)hud.append(currentShow.toolbar);
+    leave.textContent='Exit';leave.style.cssText='cursor:pointer';summary.textContent='Options';settings.style.position='relative';if(!hudStyle.has(currentShow))hudStyle.set(currentShow,currentShow.controls.style.cssText);currentShow.controls.style.cssText=hudStyle.get(currentShow)+';position:absolute;right:0;top:100%;width:min(270px,86vw);max-height:45vh;overflow:auto;background:#15130f;padding:8px;';
+    hud.replaceChildren(leave,settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
     if(currentShow.group.userData.seated&&camera)camera.position.set(group.position.x,group.position.y+2.055,group.position.z);}
-   for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);if(show.group.visible){show.update(delta);if(show.group.userData.landscapeEntry&&camera){camera.position.set(group.position.x,group.position.y+2.15,group.position.z+8);camera.lookAt(group.position.x,group.position.y+2,group.position.z-3);delete show.group.userData.landscapeEntry;}if(inside&&selected===id&&show.group.userData.tourTarget&&camera){const target=show.group.userData.tourTarget.clone();show.group.localToWorld(target);const previous=camera.quaternion.clone();camera.lookAt(target);const destination=camera.quaternion.clone();camera.quaternion.copy(previous).slerp(destination,1-Math.exp(-delta*2.5));if(camera.quaternion.angleTo(destination)<.002)delete show.group.userData.tourTarget;}}}
+   for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);}
+   if(currentShow?.group.visible){
+    currentShow.update(delta);
+    if(currentShow.group.userData.landscapeEntry&&camera){
+     camera.position.set(group.position.x,group.position.y+2.15,group.position.z+8);
+     camera.lookAt(group.position.x,group.position.y+2,group.position.z-3);delete currentShow.group.userData.landscapeEntry;
+    }
+   }
+   steer(currentShow,delta);
    hud.style.display=inside&&(shows.has(selected)||shows.has(pending?.id))?'flex':'none';
    onShellVisible?.(!(inside&&[...shows.values()].some(show=>show.group.visible)));
   },

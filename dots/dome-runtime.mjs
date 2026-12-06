@@ -47,7 +47,7 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
   const abort=new AbortController();
   function release(root){
     const geometries=new Set(),materials=new Set(),textures=new Set();
-    root.traverse(o=>{if(!o.isMesh)return;geometries.add(o.geometry);for(const material of Array.isArray(o.material)?o.material:[o.material]){materials.add(material);for(const value of Object.values(material))if(value?.isTexture)textures.add(value);}});
+    root.traverse(o=>{if(!o.isMesh&&!o.isLine&&!o.isSprite&&!o.isPoints)return;if(!o.isSprite)geometries.add(o.geometry);for(const material of Array.isArray(o.material)?o.material:[o.material]){materials.add(material);for(const value of Object.values(material))if(value?.isTexture)textures.add(value);}});
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
   }
   const holograms=createInteriorHolograms({THREE,scene:group});
@@ -244,7 +244,7 @@ export async function warmDomeInterior({THREE,renderer,camera,scene,root,cancell
  const textures=new Set(),meshes=[];
  root.updateWorldMatrix(true,true);
  root.traverse(mesh=>{
-  if(!mesh.isMesh||!mesh.visible)return;meshes.push(mesh);
+  if((!mesh.isMesh&&!mesh.isLine&&!mesh.isSprite&&!mesh.isPoints)||!mesh.visible)return;meshes.push(mesh);
   for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])for(const value of Object.values(m))if(value?.isTexture)textures.add(value);
  });
  for(const texture of textures){await nextFrame();if(cancelled())return;renderer.initTexture(texture);}
