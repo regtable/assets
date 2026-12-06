@@ -247,8 +247,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    entry.hint=fade(entry.hint,inView?1:0);
    const hint=entry.hint>.025;
    entry.root.visible=showName||showLines||hint||entry.strength>.012;
-   if(!entry.root.visible)continue;
-   cueRoot.visible=true;
+   if(entry.root.visible)cueRoot.visible=true;
    entry.nodes.visible=entry.strength>.012;entry.nodes.material.opacity=brightness*entry.strength;entry.nodes.renderOrder=inView?5:0;
    entry.nodes.material.color.set(inView?0xffffff:0xc6ddff);
    entry.lines.visible=showLines||hint;
