@@ -128,7 +128,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
     const day=doc.querySelector?.('button[title^="Sky Mode" i],button[aria-label^="Sky Mode" i]');
     (day?.parentElement||host).append(hud);
     hud.style.cssText='display:flex;gap:4px;align-items:center;pointer-events:auto;'+(day?'':'position:absolute;right:10px;top:60px;');
-    leave.textContent='Exit';leave.style.cssText='cursor:pointer';summary.textContent='Options';settings.style.position='relative';if(!hudStyle.has(currentShow))hudStyle.set(currentShow,currentShow.controls.style.cssText);currentShow.controls.style.cssText=hudStyle.get(currentShow)+';position:absolute;right:0;top:100%;width:min(270px,86vw);max-height:45vh;overflow:auto;background:#15130f;padding:8px;';
+    leave.textContent='Exit';leave.style.cssText='cursor:pointer';summary.textContent=definition(selected)?.type==='planetarium'?'Sky info':'Options';settings.style.position='relative';if(!hudStyle.has(currentShow))hudStyle.set(currentShow,currentShow.controls.style.cssText);currentShow.controls.style.cssText=hudStyle.get(currentShow)+';position:absolute;right:0;top:100%;width:min(270px,86vw);max-height:45vh;overflow:auto;background:#15130f;padding:8px;';
     hud.replaceChildren(leave,settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
     if(currentShow.group.userData.seated&&camera)camera.position.set(group.position.x,group.position.y+2.055,group.position.z);}
    for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);}
