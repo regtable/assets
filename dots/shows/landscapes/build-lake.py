@@ -66,9 +66,75 @@ for z in [-3.35,-1.65]:
 box('Lookout bench seat',-7.6,ly+.45,-2.5,.4,.1,1.1,wood)
 box('Lookout bench back',-7.8,ly+.7,-2.5,.08,.5,1.1,wood)
 for z in [-2.9,-2.1]:box('Bench leg',-7.6,ly+.2,z,.3,.4,.08,wood)
+
+# Replace all placeholder vegetation and shore rocks with real Botaniq models.
+for o in list(bpy.context.scene.objects):
+ if o.name.startswith(('Pine trunk','Pine needle','Shore slate')):bpy.data.objects.remove(o,do_unlink=True)
+library=Path('C:/Users/achme/polygoniq_asset_packs/botaniq_full')
+def game_material(old):
+ name='Dome Botaniq | '+old.name
+ if name in bpy.data.materials:return bpy.data.materials[name]
+ m=mat(name,(.24,.39,.08) if 'Grass' in old.name else (.35,.3,.2),0,.78)
+ nodes=[]
+ def gather(tree,depth=0):
+  if depth>4:return
+  for node in tree.nodes:
+   if node.type=='TEX_IMAGE' and node.image:nodes.append(node.image)
+   elif node.type=='GROUP' and node.node_tree:gather(node.node_tree,depth+1)
+ if old.use_nodes:gather(old.node_tree)
+ image=next((im for im in nodes if 'diffuse' in im.name.lower()),None)
+ if image:
+  path=library/'textures'/Path(image.filepath.replace('\\','/')).name
+  im=bpy.data.images.load(str(path),check_existing=True) if path.exists() else image
+  if max(im.size)>1024:im=im.copy();im.scale(1024,1024)
+  im.pack();node=m.node_tree.nodes.new('ShaderNodeTexImage');node.image=im
+  bs=m.node_tree.nodes.get('Principled BSDF');m.node_tree.links.new(node.outputs['Color'],bs.inputs['Base Color'])
+  if any(t in old.name for t in ['Leaf','Grass','Flower']):m.node_tree.links.new(node.outputs['Alpha'],bs.inputs['Alpha']);m.use_backface_culling=False
+  normal=next((im for im in nodes if 'normal' in im.name.lower()),None)
+  if normal and 'Bark' in old.name:
+   normal_path=library/'textures'/Path(normal.filepath.replace('\\','/')).name
+   if normal_path.exists():
+    ni=bpy.data.images.load(str(normal_path),check_existing=True)
+    if max(ni.size)>1024:ni=ni.copy();ni.scale(1024,1024)
+    ni.colorspace_settings.name='Non-Color';ni.pack();nn=m.node_tree.nodes.new('ShaderNodeTexImage');nn.image=ni
+    nm=m.node_tree.nodes.new('ShaderNodeNormalMap');nm.inputs['Strength'].default_value=.55;m.node_tree.links.new(nn.outputs['Color'],nm.inputs['Color']);m.node_tree.links.new(nm.outputs['Normal'],bs.inputs['Normal'])
+ return m
+def asset(rel,name):
+ with bpy.data.libraries.load(str(library/'blends/models'/rel),link=False) as (a,b):b.objects=a.objects
+ source=next(o for o in b.objects if o and o.type=='MESH')
+ bpy.context.collection.objects.link(source);source.name=name
+ for mod in list(source.modifiers):source.modifiers.remove(mod)
+ source.data=source.data.copy()
+ for i,m in enumerate(source.data.materials):source.data.materials[i]=game_material(m)
+ return source
+def grounded(source,height):
+ lo=min(v.co.z for v in source.data.vertices);hi=max(v.co.z for v in source.data.vertices);scale=height/(hi-lo)
+ for v in source.data.vertices:v.co.x*=scale;v.co.y*=scale;v.co.z=(v.co.z-lo)*scale
+
+protos=[]
+for rel in ['coniferous/bq_Tree_Picea-abies_A_spring-summer-autumn.blend','coniferous/bq_Tree_Abies-concolor_B_spring-summer-autumn.blend']:
+ o=asset(rel,'Botaniq alpine conifer');grounded(o,3.4);protos.append(o)
+for i,t in enumerate(coll):
+ source=protos[i%len(protos)];o=source.copy();bpy.context.collection.objects.link(o);o.location=point(t['x'],height(t['x'],t['z']),t['z']);k=t['height']/3.4;o.scale=(k,k,k);o.rotation_euler.z=random.random()*math.tau
+for o in protos:bpy.data.objects.remove(o,do_unlink=True)
+for rel,count,size,name in [('rocks/bq_Rock_Granite_A_spring-summer-autumn.blend',26,.45,'Botaniq lakeside granite'),('grass/bq_Grass_Bromus-erectus_A_summer.blend',380,.28,'Botaniq bank grass')]:
+ source=asset(rel,name);grounded(source,size)
+ for i in range(count):
+  for attempt in range(100):
+   x=random.uniform(-10.5,10.5);z=random.uniform(-10.5,10.5)
+   if x*x+z*z<117 and (x/5.9)**2+((z+2.7)/4.1)**2>1 and all(math.hypot(x-a,z-b)>.85 for a,b in trail):break
+  else:continue
+  o=source.copy();bpy.context.collection.objects.link(o);o.location=point(x,height(x,z)+.02,z);o.rotation_euler.z=random.random()*math.tau;k=random.uniform(.65,1.3);o.scale=(k,k,k)
+ bpy.data.objects.remove(source,do_unlink=True)
+# Textured meadow ground with physical UV scale.
+im=bpy.data.images.load(str(library/'textures/bq_Grass_Macro_Diffuse_mqt_1024.jpg'));im.pack();node=moss.node_tree.nodes.new('ShaderNodeTexImage');node.image=im;moss.node_tree.links.new(node.outputs['Color'],moss.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])
+uv=terrain.data.uv_layers.new()
+for loop in terrain.data.loops:
+ co=terrain.data.vertices[loop.vertex_index].co;uv.data[loop.index].uv=(co.x/2,co.y/2)
+
 # Merge by material to keep draw calls modest.
 for m in list(bpy.data.materials):
- obs=[o for o in bpy.context.scene.objects if o.type=='MESH' and o.data.materials and o.data.materials[0]==m]
+ obs=[o for o in bpy.context.scene.objects if o.type=='MESH' and not o.name.startswith('Botaniq') and o.data.materials and o.data.materials[0]==m]
  if not obs:continue
  bpy.ops.object.select_all(action='DESELECT')
  for o in obs:o.select_set(True)
@@ -79,6 +145,11 @@ bpy.ops.object.light_add(type='AREA',location=(0,0,12));bpy.context.object.data.
 bpy.ops.object.camera_add(location=(15,-20,16));cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,0))-cam.location).to_track_quat('-Z','Y').to_euler();bpy.context.scene.camera=cam
 sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=24;sc.render.resolution_x=1000;sc.render.resolution_y=800;sc.render.resolution_percentage=100
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'mountain-lake.blend'))
-bpy.ops.export_scene.gltf(filepath=str(out/'mountain-lake.glb'),export_format='GLB',export_cameras=False,export_lights=False)
+bpy.ops.export_scene.gltf(filepath=str(out/'mountain-lake.glb'),export_format='GLB',export_cameras=False,export_lights=False,export_gpu_instances=True)
+import struct
+f=out/'mountain-lake.glb';raw=f.read_bytes();jlen=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+jlen]);tail=raw[20+jlen:]
+for m in g.get('materials',[]):
+ if m.get('alphaMode')=='BLEND' and m.get('name','').startswith('Dome Botaniq'):m['alphaMode']='MASK';m['alphaCutoff']=.4;m['doubleSided']=True
+encoded=json.dumps(g,separators=(',',':')).encode();encoded+=b' '*((-len(encoded))%4);f.write_bytes(struct.pack('<4sII',b'glTF',2,20+len(encoded)+len(tail))+struct.pack('<I4s',len(encoded),b'JSON')+encoded+tail)
 (out/'mountain-lake-collisions.json').write_text(json.dumps({'schemaVersion':1,'trunks':coll,'lake':{'x':0,'z':-2.7,'rx':5.3,'rz':3.6},'lookout':{'x':-7,'z':-2.5,'y':ly+.06,'sx':1.8,'sz':2.0}}))
 sc.render.filepath=str(out/'mountain-lake-preview.png');bpy.ops.render.render(write_still=True)
