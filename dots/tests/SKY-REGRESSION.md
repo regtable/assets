@@ -89,3 +89,11 @@ at full strength. Click again to unpin. Curated mode never reveals another
 constellation than the current cue. **Sky: Full** restores the normal display
 for the current show. The full catalogue is restored when leaving the tour
 for Live or fixed UTC.
+
+## Uniform sky labels
+
+Names for constellations, named stars, the Sun, Moon, planets and comets are
+screen-facing and use the same type, contrast, height and label offset. They
+scale with the view rather than object distance. The Names switch still
+applies, including in Focus. The regression projects the rendered lettering
+at two distances with camera roll and checks that its screen dimensions agree.

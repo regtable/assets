@@ -87,6 +87,15 @@ window.run=async()=>{
   const cue=active[0];
   assert(label().includes('Featured: '+cue.name),'visible constellation matches the guide');
   assert(cue.getObjectByName('Featured stars').count>0,'featured stars have geometry');
+  const caption=cue.getObjectByName('Featured name'),planetCaption=find('Jupiter body and label').getObjectByName('Body name');
+  if(planetCaption){
+   const cometCaption=find('Comet name'),entry=find('Catalogue name');
+   for(const l of [planetCaption,cometCaption,entry]){
+    assert(l.isSprite&&!l.material.sizeAttenuation&&l.material.rotation===0,'labels are screen-aligned');
+    assert(l.scale.y===caption.scale.y&&l.center.equals(caption.center),'labels use a uniform size and offset');
+    assert(l.material.map.source===caption.material.map.source,'labels share a consistent atlas');
+   }
+  }
   assert(!stars.visible&&!line.visible&&sky().material.color.r===0,'full catalogue is hidden on tour');
   cuesSeen.add(cue.name);return cue;
  }
@@ -118,6 +127,24 @@ window.run=async()=>{
   assert(jupiter.children[0].material.opacity<.75,'unpin returns planet to gentle reveal');
   button('Sky: Focus').click();
   checkFeatured();
+  const nameplate=find('Jupiter body and label').getObjectByName('Body name');
+  if(nameplate){
+   const probe=new T.Scene(),label=nameplate.clone();label.material=nameplate.material.clone();label.material.opacity=1;
+   const spin=new T.Group();spin.rotation.set(.6,1,-.5);spin.add(label);probe.add(spin);
+   const cam=new T.PerspectiveCamera(camera.fov,640/innerHeight,.04,150),gl=renderer.getContext();
+   renderer.setSize(640,innerHeight,false);
+   function inkBox(z,roll){
+    cam.position.z=z;cam.rotation.z=roll;renderer.render(probe,cam);
+    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,rgba=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+    let x0=w,y0=h,x1=0,y1=0;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4]>165){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}
+    return [x1-x0+1,y1-y0+1];
+   }
+   const near=inkBox(4,0),far=inkBox(16,.65);
+   assert(near[0]>30&&near[1]>10&&near[1]<23,'readable rendered label');
+   assert(dist(near,far)<2,'rendered lettering stays level and the same size through depth and roll');
+   renderer.setSize(320,180);label.material.dispose();
+  }
  
  }
  function tourMotion(fps,seconds){let max=0,prev=anchor().position.clone(),v=sky().material.map.version,aligned=0;for(let i=0;i<fps*seconds;i++){step(1/fps);max=Math.max(max,prev.distanceTo(anchor().position));prev.copy(anchor().position);aligned=Math.max(aligned,dist(sky().quaternion.toArray(),anchor().parent.quaternion.toArray()));}return {maxMoonJumpMetres:max,skyUploads:sky().material.map.version-v,maxFrameMismatch:aligned};}

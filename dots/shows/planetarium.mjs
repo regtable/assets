@@ -39,17 +39,64 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(.9,.45),new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.1,side:THREE.DoubleSide,toneMapped:false}));m.position.set(x,eye,z);m.rotation.y=angle;grid.add(m);
  }
  function xy(ra,dec){return [((ra%360)+360)%360/360*canvas.width,(90-dec)/180*canvas.height];}
- function text(context,label,x,y,color,font=18){context.font=`${font}px sans-serif`;context.strokeStyle='#000';context.lineWidth=4;context.fillStyle=color;context.save();context.translate(x,y);context.scale(-1,1);context.strokeText(label,0,0);context.fillText(label,0,0);context.restore();}
+
  function baseMap(){
   const bg=ctx;bg.fillStyle='#000';bg.fillRect(0,0,canvas.width,canvas.height);
-  for(const [ra,dec,mag,name] of stars.stars){const [x,y]=xy(ra,dec);if(!vertices.has(keyOf(ra,dec))){const r=Math.max(.55,2.6-mag*.31);bg.globalAlpha=Math.max(.22,1-mag/8);bg.fillStyle=mag<1?'#e8f3ff':'#bdcfe4';bg.beginPath();bg.arc(x,y,r,0,TAU);bg.fill();bg.globalAlpha=1;}if(showNames&&name&&mag<=2.5)text(bg,name,x+6,y-5,'#d4e7ff',15);}
-  if(showNames)for(const c of constellations.constellations){const [x,y]=xy(...c.position);text(bg,c.name,x,y,'#749ec2',17);}
+  for(const [ra,dec,mag] of stars.stars){const [x,y]=xy(ra,dec);if(!vertices.has(keyOf(ra,dec))){const r=Math.max(.55,2.6-mag*.31);bg.globalAlpha=Math.max(.22,1-mag/8);bg.fillStyle=mag<1?'#e8f3ff':'#bdcfe4';bg.beginPath();bg.arc(x,y,r,0,TAU);bg.fill();bg.globalAlpha=1;}}
   texture.needsUpdate=true;
  }
  let active=[],sunAltitude=0,currentDate=new Date();
  function horizonPoint(v,r=radius-.08){return new THREE.Vector3(...v).multiplyScalar(r).applyQuaternion(celestialFrame.quaternion).addScaledVector(up,eye);}
  const up=new THREE.Vector3(0,1,0);
  const celestialFrame=new THREE.Group();celestialFrame.name='Shared equatorial sky frame';celestialFrame.position.y=eye;group.add(celestialFrame);
+ // Names are camera-facing sprites, not lettering wrapped around the dome.
+ // All names share one atlas and the same screen height, font, and offset.
+ const bodyColors={Sun:'#ffd46c',Moon:'#cbd3d8',Mercury:'#a99c8c',Venus:'#e3c18b',Mars:'#c66b42',Jupiter:'#c5a582',Saturn:'#d8c08a',Uranus:'#96dedc',Neptune:'#587dd6'};
+ const namedStars=stars.stars.filter(([, ,mag,name])=>name&&mag<=2.5);
+ const names=[...new Set([...Object.keys(bodyColors),...constellations.constellations.map(c=>c.name),...namedStars.map(s=>s[3]),...(events.comets||[]).map(c=>c.name)])];
+ const labelPixels=29,tileW=512,tileH=80,columns=4;
+ const atlasCanvas=doc.createElement('canvas');atlasCanvas.width=tileW*columns;atlasCanvas.height=tileH*Math.max(1,Math.ceil(names.length/columns));
+ const ac=atlasCanvas.getContext('2d');
+ ac.font='600 44px system-ui, sans-serif';ac.textAlign='center';ac.textBaseline='middle';
+ const atlas=new THREE.CanvasTexture(atlasCanvas);atlas.colorSpace=THREE.SRGBColorSpace;atlas.minFilter=THREE.LinearFilter;atlas.generateMipmaps=false;
+ const tiles=new Map();
+ names.forEach((name,i)=>{
+  const width=Math.min(tileW,Math.ceil(ac.measureText(name).width+44)),x=(i%columns)*tileW,y=Math.floor(i/columns)*tileH;
+  ac.fillStyle='rgba(5,11,24,.94)';
+  ac.beginPath();ac.roundRect(x+2,y+4,width-4,tileH-8,15);ac.fill();ac.strokeStyle='rgba(175,205,238,.52)';ac.lineWidth=2;ac.stroke();
+  ac.fillStyle='#f1f6ff';ac.fillText(name,x+width/2,y+tileH/2+1,width-28);
+  const map=atlas.clone();map.offset.set(x/atlasCanvas.width,1-(y+tileH)/atlasCanvas.height);map.repeat.set(width/atlasCanvas.width,tileH/atlasCanvas.height);
+  tiles.set(name,{map,aspect:width/tileH});
+ });
+ atlas.needsUpdate=true;
+ const skyLabels=[];
+ let labelScale=0;
+ function sizeLabel(label,scale){
+  label.scale.set(scale*label.userData.labelAspect,scale,1);
+ }
+ function nameLabel(name,role){
+  const {map,aspect}=tiles.get(name);
+  const label=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false,sizeAttenuation:false}));
+  label.name=role;label.userData.skyLabel=name;label.userData.labelAspect=aspect;
+  label.center.set(.5,-.38);label.visible=false;skyLabels.push(label);
+  sizeLabel(label,labelScale||.045);return label;
+ }
+ function syncLabelSize(){
+  const viewport=interactionElement?.clientHeight||doc.defaultView?.innerHeight||720;
+  const projection=camera?.projectionMatrix.elements[5]||1.6;
+  const amount=2*labelPixels/(viewport*projection);
+  if(amount!==labelScale){labelScale=amount;for(const label of skyLabels)sizeLabel(label,labelScale);}
+ }
+ const catalogueLabels=new THREE.Group();catalogueLabels.name='Sky catalogue labels';catalogueLabels.visible=false;celestialFrame.add(catalogueLabels);
+ function addCatalogueName(name,ra,dec){
+  const label=nameLabel(name,'Catalogue name');
+  label.position.set(...equatorialVector(ra,dec)).multiplyScalar(radius-.31);catalogueLabels.add(label);
+ }
+ for(const c of constellations.constellations)addCatalogueName(c.name,...c.position);
+ for(const [ra,dec,,name] of namedStars)addCatalogueName(name,ra,dec);
+ // The hidden catalogue has one representative for GPU prewarming.
+ if(catalogueLabels.children[0])catalogueLabels.children[0].visible=true;
+
  // The line nodes already mark these catalogue stars. Don't draw a second
  // copy behind them: the two radii separate on a walking camera.
  const keyOf=(ra,dec)=>(((ra%360)+360)%360).toFixed(4)+','+dec.toFixed(4);
@@ -100,11 +147,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   nodes.name='Featured stars';root.add(nodes);
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(cue.segments,3));
   const lines=new THREE.LineSegments(geometry,linework.material.clone());lines.name='Featured lines';root.add(lines);
-  const c=doc.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');
-  x.font='bold 47px sans-serif';x.textAlign='center';x.strokeStyle='#070a15';x.lineWidth=8;x.strokeText(name,256,62);x.fillStyle='#ffe5a7';x.fillText(name,256,62);
-  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
-  const label=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));
-  label.name='Featured name';label.scale.set(2.0,.375,1);label.center.set(.5,-.38);label.position.copy(cue.anchor);root.add(label);
+  const label=nameLabel(name,'Featured name');label.position.copy(cue.anchor);root.add(label);
   const entry={root,nodes,lines,label,strength:0};cues.set(name,entry);return entry;
  }
  let focusMode=false,aimed=null,pinned=null,pendingAim=null,pendingAge=0,activeViewer=false;
@@ -144,6 +187,9 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  }
  function syncStarLayers(dt=0){
   const curated=!!tour,masked=curated||focusMode;
+  syncLabelSize();
+  catalogueLabels.visible=!masked&&showNames;
+  if(catalogueLabels.visible)for(const label of catalogueLabels.children){label.visible=true;label.material.opacity=brightness;}
   sky.material.color.setScalar(masked?0:brightness);
   starNodes.visible=!masked;linework.visible=!masked&&showLines;
   starNodes.material.color.set(0xd9e9ff).multiplyScalar(brightness);
@@ -175,6 +221,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    if(!focusMode)o.reveal=1;
    else if(dt>0)o.reveal+=(strength-o.reveal)*(1-Math.exp(-dt*(strength>o.reveal?7:5)));
    o.sprite.material.opacity=brightness*(focusMode?Math.max(.09,o.reveal):1);
+   o.label.visible=showNames;
    o.label.material.opacity=brightness*o.reveal;
   }
   syncLookControls();
@@ -200,12 +247,11 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   celestialFrame.quaternion.copy(sky.quaternion);
  }
  const bodySprites=new Map();
- const bodyColors={Sun:'#ffd46c',Moon:'#cbd3d8',Mercury:'#a99c8c',Venus:'#e3c18b',Mars:'#c66b42',Jupiter:'#c5a582',Saturn:'#d8c08a',Uranus:'#96dedc',Neptune:'#587dd6'};
+
  for(const body of Object.keys(bodyColors)){
   const c=doc.createElement('canvas');c.width=c.height=256;const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
   const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));sprite.name=body+' celestial proxy';sprite.scale.setScalar(body==='Sun'||body==='Moon'?.38:body==='Saturn'?.32:.15);const anchor=new THREE.Group();anchor.name=body+' body and label';celestialFrame.add(anchor);anchor.add(sprite);
-  const labelCanvas=doc.createElement('canvas');labelCanvas.width=256;labelCanvas.height=64;const lc=labelCanvas.getContext('2d');lc.font='bold 32px sans-serif';lc.textAlign='center';lc.fillStyle='#ffe0a1';lc.strokeStyle='#000';lc.lineWidth=5;lc.strokeText(body,128,43);lc.fillText(body,128,43);const lm=new THREE.CanvasTexture(labelCanvas);lm.colorSpace=THREE.SRGBColorSpace;
-  const label=new THREE.Sprite(new THREE.SpriteMaterial({map:lm,transparent:true,depthWrite:false,toneMapped:false}));label.scale.set(.68,.17,1);label.position.y=.23;anchor.add(label);bodySprites.set(body,{sprite,label,anchor,canvas:c,map,reveal:0});
+  const label=nameLabel(body,'Body name');anchor.add(label);bodySprites.set(body,{sprite,label,anchor,canvas:c,map,reveal:0});
  }
  function paintBody(body,date){
   const o=bodySprites.get(body),c=o.canvas.getContext('2d',body==='Moon'?{willReadFrequently:true}:undefined);c.clearRect(0,0,256,256);
@@ -265,11 +311,9 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   const c=doc.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
   x.fillStyle='#9fffe1';x.beginPath();x.arc(34,42,8,0,TAU);x.fill();
   x.fillStyle='rgba(115,234,202,.46)';x.beginPath();x.moveTo(34,42);x.lineTo(8,8);x.lineTo(3,27);x.closePath();x.fill();
-  const labelCanvas=doc.createElement('canvas');labelCanvas.width=512;labelCanvas.height=64;const l=labelCanvas.getContext('2d');
-  l.font='bold 28px sans-serif';l.fillStyle='#91d9c6';l.fillText(comet.name+' · calculated path',8,40);
   const makeSprite=canvas=>{const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));};
   const sprite=makeSprite(c);sprite.center.set(34/512,1-42/128);sprite.scale.set(1.6,.4,1);sprite.name=comet.name+' comet proxy';celestialFrame.add(sprite);
-  const caption=makeSprite(labelCanvas);caption.center.set(0,.5);caption.position.set(.07,-.12,0);caption.scale.set(1.7,.21,1);sprite.add(caption);
+  const caption=nameLabel(comet.name,'Comet name');celestialFrame.add(caption);
   return {comet,line,sprite,caption,pathDay:NaN,lastTime:NaN,a:new THREE.Vector3(),b:new THREE.Vector3()};
  });
  const DAY=86400000,HOUR=3600000;
@@ -293,11 +337,12 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    }
    if(start!==v.lastTime||step!==v.step){eqAt(start,v.a);eqAt(start+step,v.b);v.lastTime=start;v.step=step;}
    v.sprite.position.lerpVectors(v.a,v.b,(ms-start)/step).normalize().multiplyScalar(radius-.2);
+   v.caption.position.copy(v.sprite.position);
   }
  }
  function showNamesChanged(){
-  baseMap();for(const o of bodySprites.values())o.label.visible=showNames;
   for(const v of cometVisuals)v.caption.visible=showNames;
+  syncStarLayers();
  }
  function updateSky(date){
   orient(date);
@@ -315,7 +360,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   const start=radiant.clone().multiplyScalar(.8).addScaledVector(side,.45).normalize();const end=start.clone().addScaledVector(side,.16).normalize();if(start.y<0||end.y<0)return;
   const meteor=meteors.find(m=>m.age>=m.life);if(!meteor)return;meteor.start=start;meteor.end=end;meteor.age=0;meteor.life=.65+Math.random()*.4;meteor.line.visible=true;
  }
- showNamesChanged();updateSky(now());
+ baseMap();updateSky(now());
  function now(){return live?new Date():new Date(fixedDate);}
  function refresh(){updateSky(now());syncStarLayers();uiTick=0;}
  const controls=doc.createElement('div');controls.style.cssText='display:grid;gap:8px;color:#d6edff;font:13px system-ui';
@@ -369,7 +414,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  row.style.display='none';dateInput.remove();
  toolbar.addEventListener('keydown',e=>{if(e.key==='Escape')popup.style.display='none';});
  function toggle(label,value,fn){const wrap=doc.createElement('label'),input=doc.createElement('input');input.type='checkbox';input.checked=value;input.onchange=()=>fn(input.checked);wrap.append(input,doc.createTextNode(' '+label));controls.append(wrap);}
- toggle('Constellation lines',true,v=>{showLines=v;syncStarLayers();});toggle('Names',true,v=>{showNames=v;showNamesChanged();syncStarLayers();});toggle('Accelerated meteor illustration',false,v=>{demo=v;nextMeteor=.5;});
+ toggle('Constellation lines',true,v=>{showLines=v;syncStarLayers();});toggle('Names',true,v=>{showNames=v;showNamesChanged();});toggle('Accelerated meteor illustration',false,v=>{demo=v;nextMeteor=.5;});
  const note=doc.createElement('small');note.textContent='Calculated sky, not a telescope stream. Comet paths are two-body approximations; meteor streaks are illustrative. Calendar: IMO '+events.reviewedYear+'.';controls.append(note);
  let landscape=null,landscapeEnabled=false,landscapeData=null;
  const lakeToggle=doc.createElement('button');lakeToggle.type='button';lakeToggle.textContent='Landscape · loading';lakeToggle.disabled=true;controls.append(lakeToggle);
@@ -395,7 +440,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    if(tour){landscapeEnabled=false;if(landscape)landscape.visible=false;floor.visible=true;lakeToggle.textContent='Landscape · off';delete group.userData.landscapeEntry;group.userData.tourTarget=new THREE.Vector3(0,7,-9);}
    refresh();tourCaption.textContent=tour?'Starting · A day beneath the stars':'Live sky at '+location.name;},
   activate(){activeViewer=true;intro=0;brightness=0;if(landscapeEnabled)group.userData.landscapeEntry=true;refresh();},
-  update(delta){if(disposed||!group.visible)return;intro+=delta;brightness=Math.min(1,Math.max(0,(intro-.55)/.6));for(const v of cometVisuals){v.sprite.material.opacity=brightness;v.caption.material.opacity=brightness;v.line.material.opacity=brightness*.68;}
+  update(delta){if(disposed||!group.visible)return;intro+=delta;brightness=Math.min(1,Math.max(0,(intro-.55)/.6));for(const v of cometVisuals){v.sprite.material.opacity=brightness;v.caption.visible=showNames;v.caption.material.opacity=brightness;v.line.material.opacity=brightness*.68;}
    if(tour?.kind==='day-tour'){
     guideElapsed+=delta;live=false;const daySeconds=120,showerSeconds=18,cometSeconds=26,showerCount=3;
     const stage=guideElapsed<daySeconds?0:guideElapsed<daySeconds+showerSeconds*showerCount?1+Math.floor((guideElapsed-daySeconds)/showerSeconds):4;
