@@ -100,3 +100,5 @@ The planetarium optionally loads `landscape` and `landscapeCollisions` URLs from
 
 ## Day beneath the stars curated show
 The single `kind: day-tour` manifest choice runs 120 seconds for a 24-hour sweep, then 18 seconds each for Quadrantids, Perseids and Geminids from the reviewed calendar, then a 26-second approximate Encke perihelion replay. It disables landscape and seats the visitor centrally, while allowing looking around. Completion and Live now cancel simulated time and restore system UTC. Exit still restores the saved rail-side position. Meteor streak frequency and comet tail are educational illustrations. Sun/Moon/planet sprites are recognisable enlarged proxies, not a promise of exact apparent diameter. Moon lighting uses calculated phase; Saturn rings and Jupiter bands are illustrations.
+
+Celestial alignment: sky mesh and Shared equatorial sky frame must use the same horizontal rotation each animation frame. Body and label are children of one equatorial anchor; do not bake duplicate body dots/names into the canvas sky. Do not deform the sphere vertices to animate time. Guided camera turns use delta-based quaternion easing.
