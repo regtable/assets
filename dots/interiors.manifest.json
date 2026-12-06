@@ -19,7 +19,7 @@
     },
     {
       "id": "planetarium",
-      "title": "Jodrell Bank · Live sky",
+      "title": "Jodrell Bank \u00b7 Live sky",
       "type": "planetarium",
       "enabled": true,
       "stars": "shows/data/bright-stars.json",
@@ -30,18 +30,25 @@
         {
           "id": "day-beneath-stars",
           "kind": "day-tour",
-          "title": "A day beneath the stars · 3½ minutes"
+          "title": "A day beneath the stars \u00b7 3\u00bd minutes"
         }
       ]
     },
     {
       "id": "cinema360",
-      "title": "360° film dome",
+      "title": "360\u00b0 film dome",
       "type": "video360",
       "enabled": false,
       "videoUrl": "",
-      "description": "Ready for a licensed equirectangular 360° video URL."
+      "description": "Ready for a licensed equirectangular 360\u00b0 video URL."
+    },
+    {
+      "id": "infinite-bookshelves",
+      "type": "library",
+      "title": "Infinite Bookshelves",
+      "description": "Climb the spiral stacks or jump back to the reading plinth.",
+      "enabled": true
     }
   ],
-  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@9805ba953c426a078ca9480bb6ab3fad1e07ce00/dots/dome-runtime.mjs"
+  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@d8eccf016b653792f10d6770c6937cdff5ad7a87/dots/dome-runtime.mjs"
 }
