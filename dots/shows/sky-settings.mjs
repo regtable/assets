@@ -1,12 +1,13 @@
 const settingsKey='copper-corner:planetarium:preferences:v1';
 const siteKey='copper-corner:planetarium:observer:v1';
-export const defaults={names:false,density:'minimal',meteors:1,trail:1,variation:.45,keyStars:false,zodiacNames:true,zodiacLines:false,zodiacHighlight:true,zodiacBoost:false,otherNames:true,otherLines:false,otherHighlight:true,otherBoost:false};
+export const defaults={names:false,density:'minimal',weather:'clear',meteors:1,trail:1,variation:.45,keyStars:false,zodiacNames:true,zodiacLines:false,zodiacHighlight:true,zodiacBoost:false,otherNames:true,otherLines:false,otherHighlight:true,otherBoost:false};
 const range={meteors:[0,5],trail:[.5,2.5],variation:[0,1]};
 const bounded=(v,min,max)=>Math.max(min,Math.min(max,v));
 function read(doc,key){try{return JSON.parse(doc.defaultView.localStorage.getItem(key));}catch{return null;}}
 function write(doc,key,data){try{doc.defaultView.localStorage.setItem(key,JSON.stringify(data));}catch{}}
 function setting(k,value){
  if(k==='density')return value==='all'?'all':'minimal';
+ if(k==='weather')return ['cloudy','random'].includes(value)?value:'clear';
  if(range[k])return Number.isFinite(value)?bounded(value,...range[k]):defaults[k];
  return typeof value==='boolean'?value:defaults[k];
 }
@@ -89,6 +90,7 @@ export function createSkySettings({doc,preferences,getObserver,setObserver,getSi
   const r=row(display,'copper-range'),label=el('label',name),i=el('input'),o=el('output');i.type='range';i.setAttribute('aria-label',name);i.min=range[k][0];i.max=range[k][1];i.step=step;i.value=preferences[k];
   const update=()=>{o.value=k==='variation'?Math.round(i.value*100)+'%':Number(i.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'×';};update();i.oninput=()=>{change(k,Number(i.value));update();};r.append(label,i,o);
  }
+ display.append(el('h3','Weather'));const weatherLabel=el('label','Simulated cloud cover '),weather=el('select');for(const [title,v] of [['Clear','clear'],['Drifting clouds','cloudy'],['Random weather','random']]){const o=el('option',title);o.value=v;weather.append(o);}weather.value=preferences.weather;weather.onchange=()=>change('weather',weather.value);weatherLabel.append(weather);display.append(weatherLabel,el('small','Changes cloud cover only. This is not a local weather forecast.'));
  if(skyInfo){const details=el('details');details.append(el('summary','Sky information'),skyInfo);display.append(details);}
  const current=el('p'),notice=el('small');notice.setAttribute('role','status');place.append(el('h3','Observing from'),current);
  const presets=el('select');presets.setAttribute('aria-label','Observatory presets');const byId=getSites();for(const [i,s] of byId.entries()){const o=el('option',s.name);o.value=i;presets.append(o);}row(place).append(presets,button('Use observatory',()=>apply(byId[Number(presets.value)])));

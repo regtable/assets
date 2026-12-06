@@ -1,3 +1,4 @@
+import {createSkyClouds} from './sky-clouds.mjs';
 import {createSkySettings,loadSettings,loadObserver} from './sky-settings.mjs';
 import * as Astronomy from './astronomy-engine.mjs';
 const RAD=Math.PI/180,TAU=2*Math.PI;
@@ -37,6 +38,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const sky=new THREE.Mesh(geometry,skyMaterial);sky.name='Full-sphere astronomical projection';sky.frustumCulled=false;sky.userData.holoDelay=.22;group.add(sky);
  const floor=new THREE.Mesh(new THREE.CircleGeometry(11.7,128),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.DoubleSide,fog:false}));
  floor.rotation.x=-Math.PI/2;floor.position.y=.055;floor.name='Planetarium full black circular floor';floor.userData.holoDelay=0;group.add(floor);
+ const clouds=createSkyClouds(THREE,doc,eye,radius);group.add(clouds.mesh);
  const grid=new THREE.Group();grid.name='Horizon compass';group.add(grid);
  for(const [name,x,z,angle] of [['N',0,-10,0],['E',10,0,-Math.PI/2],['S',0,10,Math.PI],['W',-10,0,Math.PI/2]]){
   const c=doc.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');g.font='bold 44px sans-serif';g.textAlign='center';g.fillStyle='#91d5e8';g.fillText(name,64,49);
@@ -93,7 +95,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  // The line nodes already mark these catalogue stars. Don't draw a second
  // copy behind them: the two radii separate on a walking camera.
  const keyOf=(ra,dec)=>(((ra%360)+360)%360).toFixed(4)+','+dec.toFixed(4);
- const vertices=new Map(),segments=[];
+ const vertices=new Map();
  const preferredGuide=['Ursa Major','Cassiopeia','Orion','Cygnus','Leo','Scorpius','Taurus','Gemini'];
  const zodiac=new Set(['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpius','Sagittarius','Capricornus','Aquarius','Pisces']);
  const guideSet=new Set(preferredGuide);
@@ -102,7 +104,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  const guideCandidates=constellations.constellations.filter(c=>preferredGuide.includes(c.name));
  const cueData=new Map();
  for(const constellation of constellations.constellations){
-  const cue={vertices:new Map(),start:segments.length,position:constellation.position};
+  const cue=cueData.get(constellation.name)||{vertices:new Map(),segments:[]};
   for(const line of constellation.lines){
    let previous=null;
    for(const [ra,dec] of line){
@@ -114,13 +116,21 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
      let start=previous.clone().multiplyScalar(radius-.08);
      for(let j=1;j<=steps;j++){
       const end=previous.clone().lerp(direction,j/steps).normalize().multiplyScalar(radius-.08);
-      segments.push(...start.toArray(),...end.toArray());start=end;
+      cue.segments.push(...start.toArray(),...end.toArray());start=end;
      }
     }
     previous=direction;
    }
   }
-  if(cue.vertices.size)cueData.set(constellation.name,{...cue,anchor:new THREE.Vector3(...equatorialVector(...cue.position)).multiplyScalar(radius-.31),segments:segments.slice(cue.start)});
+  if(cue.vertices.size)cueData.set(constellation.name,cue);
+ }
+ // Merge separately drawn panels with the same name (Serpens).
+ // Place the name on an actual node, not in the space between panels.
+ for(const cue of cueData.values()){
+  const mean=new THREE.Vector3();for(const v of cue.vertices.values())mean.add(v);mean.normalize();
+  let best=-Infinity,nearest;
+  for(const v of cue.vertices.values()){const d=v.dot(mean);if(d>best){best=d;nearest=v;}}
+  cue.anchor=nearest.clone().multiplyScalar(radius-.31);
  }
  const starNodes=new THREE.InstancedMesh(new THREE.SphereGeometry(.022,10,8),new THREE.MeshBasicMaterial({color:0xd9e9ff,toneMapped:false,fog:false}),vertices.size);
  let index=0;
@@ -150,7 +160,7 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
  let aimed=null,pendingAim=null,pendingAge=0,activeViewer=false;
  const viewer=new THREE.Vector3(),look=new THREE.Vector3(),ray=new THREE.Vector3();
  const targetWorld=new THREE.Vector3(),frameRotation=new THREE.Quaternion();
- const starReach=Math.cos(16*RAD),bodyReach=Math.cos(10*RAD),retainReach=Math.cos(19*RAD);
+ const starReach=Math.cos(5*RAD),starRetain=Math.cos(6.7*RAD),bodyReach=Math.cos(6*RAD),bodyRetain=Math.cos(8*RAD);
  const key=(kind,name)=>kind+':'+name;
  function split(id){return [id?.split(':',1)[0],id?.slice((id?.indexOf(':')??-1)+1)];}
  function allowed(id){
@@ -181,17 +191,30 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
   const frameOrigin=celestialFrame.getWorldPosition(targetWorld);
   viewer.sub(frameOrigin).applyQuaternion(celestialFrame.getWorldQuaternion(frameRotation).invert());
   look.applyQuaternion(frameRotation);
-  let next=null,best=0;
-  function score(kind,name,point,reach){
-   const id=key(kind,name);ray.copy(point).sub(viewer).normalize();
-   const dot=ray.dot(look),threshold=aimed===id?retainReach:reach;
-   if(dot<threshold)return;
-   const rank=(dot-threshold)/(1-threshold)+(kind==='body'?.07:0);
-   if(rank>best){best=rank;next=id;}
+  let next=null,best=-Infinity;
+  function offer(kind,name,dot){
+   const id=key(kind,name),stars=kind==='stars';
+   const threshold=stars?(aimed===id?starRetain:starReach):(aimed===id?bodyRetain:bodyReach);
+   const rank=dot+(kind==='body'?.0004:0);
+   if(dot>=threshold&&rank>best){best=rank;next=id;}
   }
-  for(const [name,cue] of cueData)score('stars',name,cue.anchor,starReach);
-  for(const [name,body] of bodySprites)score('body',name,body.anchor.position,bodyReach);
-  for(const v of cometVisuals)score('comet',v.comet.name,v.sprite.position,bodyReach);
+  // Score the actual drawn polyline segments, including from off-centre
+  // positions. Never add an aim zone at a separate catalogue midpoint.
+  for(const [name,cue] of cueData){
+   const s=cue.segments;let dot=-1;
+   for(let i=0;i<s.length;i+=6){
+    const x=s[i]-viewer.x,y=s[i+1]-viewer.y,z=s[i+2]-viewer.z,dx=s[i+3]-s[i],dy=s[i+4]-s[i+1],dz=s[i+5]-s[i+2];
+    const along=x*look.x+y*look.y+z*look.z,slope=dx*look.x+dy*look.y+dz*look.z;
+    const d=dx*dx+dy*dy+dz*dz-slope*slope;
+    const t=d>1e-10?Math.max(0,Math.min(1,(along*slope-x*dx-y*dy-z*dz)/d)):0;
+    const hit=(along+t*slope)/Math.hypot(x+t*dx,y+t*dy,z+t*dz);
+    if(hit>dot)dot=hit;
+   }
+   if(!s.length)dot=ray.copy(cue.anchor).sub(viewer).normalize().dot(look);
+   offer('stars',name,dot);
+  }
+  for(const [name,body] of bodySprites)offer('body',name,ray.copy(body.anchor.position).sub(viewer).normalize().dot(look));
+  for(const v of cometVisuals)offer('comet',v.comet.name,ray.copy(v.sprite.position).sub(viewer).normalize().dot(look));
   if(next!==pendingAim){pendingAim=next;pendingAge=0;}
   else pendingAge+=dt;
   if(pendingAge>=.11)aimed=pendingAim;
@@ -220,24 +243,25 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    const boost=prefs[cat+'Boost']||(prefs.keyStars&&guideSet.has(name));
    const showName=annotations.has(id)?state>0:(prefs.names&&prefs[cat+'Names']&&automatic(name));
    const showLines=annotations.has(id)?state===2:(prefs[cat+'Lines']&&automatic(name));
-   entry.strength=fade(entry.strength,inView?.76:boost?.44:0);
+   entry.strength=fade(entry.strength,inView?1:boost?.44:0);
    entry.root.visible=showName||showLines||entry.strength>.012;
    if(!entry.root.visible)continue;
    cueRoot.visible=true;
-   entry.nodes.visible=entry.strength>.012;entry.nodes.material.opacity=brightness*entry.strength;
+   entry.nodes.visible=entry.strength>.012;entry.nodes.material.opacity=brightness*entry.strength;entry.nodes.renderOrder=inView?5:0;
+   entry.nodes.material.color.set(inView?0xffffff:0xc6ddff);
    entry.lines.visible=showLines;
-   entry.lines.material.opacity=brightness*(inView?.66:.48);
+   entry.lines.material.opacity=brightness*(inView?.86:.48);entry.lines.renderOrder=inView?5:0;entry.label.renderOrder=6;
    entry.label.visible=showName;entry.label.material.opacity=brightness;
   }
   for(const [name,o] of bodySprites){
    const id=key('body',name);
-   o.reveal=fade(o.reveal,aimed===id?1:0);
+   o.reveal=fade(o.reveal,aimed===id?1:0);o.sprite.renderOrder=aimed===id?5:0;o.label.renderOrder=6;
    o.sprite.material.opacity=brightness*(ambient+(1-ambient)*o.reveal);
    o.label.visible=annotations.has(id)?annotations.get(id)===1:prefs.names;o.label.material.opacity=brightness;
   }
   for(const v of cometVisuals){
    const id=key('comet',v.comet.name);
-   v.reveal=fade(v.reveal,aimed===id?1:0);
+   v.reveal=fade(v.reveal,aimed===id?1:0);v.sprite.renderOrder=aimed===id?5:0;v.caption.renderOrder=6;
    v.sprite.material.opacity=brightness*(ambient+(1-ambient)*v.reveal);
    v.line.material.opacity=brightness*(.5+.2*v.reveal);
    v.caption.visible=annotations.has(id)?annotations.get(id)===1:prefs.names;v.caption.material.opacity=brightness;
@@ -438,13 +462,13 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
      group.userData.seated=true;
      if(stage!==0)featuredName=null;
      if(stage===0){fixedDate=new Date(tourMidnight+Math.min(1,guideElapsed/daySeconds)*DAY);
-      const focus=Math.floor(guideElapsed/15);if(focus!==guideFocus||focusSite!==location){guideFocus=focus;focusSite=location;const rot=skyRotation(fixedDate,location);const list=guideCandidates.filter(c=>toHorizon(equatorialVector(...c.position),rot).up>.15);const c=list[focus%Math.max(1,list.length)];featuredName=c?.name??null;if(c){orient(fixedDate);group.userData.tourTarget=horizonPoint(equatorialVector(...c.position));}else delete group.userData.tourTarget;tourCaption.textContent='A day above '+location.name+' · 24 hours in two minutes'+(c?' · Featured: '+c.name:'')+' · stars remain visible in daylight for study.';}
+      const focus=Math.floor(guideElapsed/15);if(focus!==guideFocus||focusSite!==location){guideFocus=focus;focusSite=location;const rot=skyRotation(fixedDate,location);const list=guideCandidates.filter(c=>toHorizon(equatorialVector(...c.position),rot).up>.15);const c=list[focus%Math.max(1,list.length)];featuredName=c?.name??null;if(c){orient(fixedDate);group.userData.tourTarget=cueData.get(c.name).anchor.clone().applyQuaternion(celestialFrame.quaternion).addScaledVector(up,eye);}else delete group.userData.tourTarget;tourCaption.textContent='A day above '+location.name+' · 24 hours in two minutes'+(c?' · Featured: '+c.name:'')+' · stars remain visible in daylight for study.';}
      }else if(stage<4){const names=['Quadrantids','Perseids','Geminids'],shower=events.meteorShowers.find(x=>x.name===names[stage-1]);if(shower&&(stage!==guideStage||showerSite!==location)){showerSite=location;const date=new Date(events.reviewedYear+'-'+shower.peak+'T02:00:00Z');for(let h=0;h<24;h++){date.setUTCHours(h);if(toHorizon(equatorialVector(shower.ra,shower.dec),skyRotation(date,location)).up>.4)break;}fixedDate=date;demo=true;tourCaption.textContent=shower.name+' · calendar peak demonstration · accelerated illustrative meteors, not a prediction of individual streaks.';if(stage!==guideStage){orient(date);group.userData.tourTarget=horizonPoint(equatorialVector(shower.ra,shower.dec));nextMeteor=0;}}}
      else{demo=false;const comet=events.comets?.[0];if(comet)fixedDate=new Date((comet.elements.tp-2440587.5)*86400000+(guideElapsed-daySeconds-showerSeconds*3-cometSeconds/2)*86400000*2);const pos=comet&&stage!==guideStage?cometEquatorial(comet,fixedDate):null;tourCaption.textContent=(comet?.name||'Comet')+' · replay near perihelion · approximate orbit; tail and marker enlarged for explanation.';if(pos&&stage!==guideStage){orient(fixedDate);group.userData.tourTarget=horizonPoint(equatorialVector(pos.ra,pos.dec));}}
      guideStage=stage;
     }
    }
-   currentDate=now();uiTick-=delta;updateSky(currentDate);
+   currentDate=now();uiTick-=delta;updateSky(currentDate);clouds.update(delta,prefs.weather,Math.max(0,sunAltitude*2));
    if(!skyModal.isOpen())updateLook(delta);syncStarLayers(delta);
    for(const body of ['Sun','Moon']){
     const lamp=lamps[body];
@@ -457,6 +481,6 @@ export async function createPlanetarium({THREE,GLTFLoader,base,definition,observ
    if(prefs.meteors>0){nextMeteor-=delta;if(nextMeteor<=0){spawnMeteor();const rate=active.reduce((n,s)=>n+s.zhr,0)/3600;nextMeteor=(demo?.7+Math.random()*1.3:Math.max(4,1/Math.max(.001,rate)))/prefs.meteors;}}
    for(const m of meteors){if(m.age>=m.life)continue;m.age+=delta;const t=Math.min(1,m.age/m.life),head=m.start.clone().lerp(m.end,t).normalize(),tail=m.start.clone().lerp(m.end,Math.max(0,t-m.tail)).normalize(),a=m.line.geometry.attributes.position;a.setXYZ(0,head.x*(radius-.1),eye+head.y*(radius-.1),head.z*(radius-.1));a.setXYZ(1,tail.x*(radius-.1),eye+tail.y*(radius-.1),tail.z*(radius-.1));a.needsUpdate=true;m.line.material.opacity=Math.sin(t*Math.PI);if(t>=1)m.line.visible=false;}
   },
-  dispose(){if(disposed)return;disposed=true;skyModal.dispose();activeViewer=false;for(const {nodes} of cues.values())nodes.dispose();for(const [event,fn] of inputHandlers)interactionElement?.removeEventListener(event,fn);lineMaterial.dispose();controls.remove();}
+  dispose(){if(disposed)return;disposed=true;skyModal.dispose();clouds.dispose();activeViewer=false;for(const {nodes} of cues.values())nodes.dispose();for(const [event,fn] of inputHandlers)interactionElement?.removeEventListener(event,fn);lineMaterial.dispose();controls.remove();}
  };
 }
