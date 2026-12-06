@@ -86,7 +86,7 @@ export function createDotsDome({THREE,GLTFLoader,renderer,camera,scene}) {
 
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
-export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected=()=>true,getDefinition=()=>null,shouldPreload=()=>true}) {
+export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected=()=>true,isVisible=isSelected,getDefinition=()=>null,shouldPreload=()=>true}) {
  const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
  let inside=false,previous=null,model=null,data=null,loading=false,prepared=false,generation=0,disposed=false,retryAt=0;
  const local=new THREE.Vector3();
@@ -102,7 +102,7 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
   try {await warmDomeInterior({THREE,renderer,camera,scene,root:model,cancelled:()=>disposed});}
   catch(error){if(!disposed)console.warn('Dome GPU preparation unavailable',error);}
   if(disposed)return;loading=false;prepared=true;
-  if(inside&&isSelected()){if(holograms)holograms.show(model);else model.visible=true;}
+  if(inside&&isVisible()){if(holograms)holograms.show(model);else model.visible=true;}
  }
  function inPolygon(x,z,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;}
  function pointDistance(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);}
@@ -124,7 +124,7 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
    previous=local.clone();
    // Prepare on the roof approach, hidden, before crossing either entrance.
    if(shouldPreload()&&(inside||(Math.hypot(local.x,local.z)<18&&local.y>0&&local.y<19)))load();
-   if(inside&&isSelected()&&model&&prepared){if(holograms)holograms.show(model);else model.visible=true;}
+   if(inside&&isVisible()&&model&&prepared){if(holograms)holograms.show(model);else model.visible=true;}
    else unload();
   },
   surface(pos,feet){

@@ -47,9 +47,18 @@ window.run=async()=>{
   button(label).click();
   return !!picker;
  };
+ const woodland=()=>find('Dome_Interior_woodland');
+ const upper=pos(4.2,4.871543+2,0);
+ state.player.copy(upper);camera.position.copy(upper);step();
+ const armFloor=()=>dome.surface(upper,upper.y-2);
+ await wait(()=>armFloor()!=null);
+ const railFloor=armFloor();assert(railFloor>16,'test begins on the raised woodland deck');
  const start=performance.now();
  assert(startSky('Live now · Jodrell Bank','Greenwich'),'observatory in modal');
- await wait(()=>show()?.visible);const cold=performance.now()-start;tick(90);
+ await wait(()=>show()?.visible);const cold=performance.now()-start;
+ assert(woodland().visible&&armFloor()===railFloor,'incoming sky is revealed while old woodland deck still supports the player');
+ for(let i=0;i<90;i++){step();assert(dome.surface(camera.position,camera.position.y-2)!=null,'no unsupported frame when entering sky');}
+ assert(Math.abs(dome.surface(camera.position,camera.position.y-2)-12.075)<.005,'sky floor owns collisions at handoff');
  const stars=find('Constellation stars'),cueRoot=find('Curated constellation cues');
  const body=find('Jupiter body and label'),bodyName=body.getObjectByName('Body name');
  const orbit=show().children.flatMap(c=>c.children).find(o=>o.name.endsWith('equatorial orbit'));
@@ -58,6 +67,7 @@ window.run=async()=>{
  if(cacheOnly){
   const active=[...states()].find(([id,state])=>id.startsWith('stars:')&&state===2);
   assert(active,'saved constellation annotation survives reload');
+  assert(JSON.parse(localStorage.getItem('copper-corner:planetarium:preferences:v1')).trail===1.8,'settings persist across reload');
   const cue=readCue(active[0].slice(6));
   assert(cue?.getObjectByName('Featured name').visible&&cue.getObjectByName('Featured lines').visible,'saved name and lines are visible before a new tap');
   assert(states().get('body:Jupiter')===0&&!bodyName.visible,'cleared planet remains cleared');
@@ -65,22 +75,58 @@ window.run=async()=>{
  }
  assert(stars.visible&&sky().material.color.r>.5,'the unhighlighted sky remains visible');
  assert(!find('Constellation paths')&&!bodyName.visible&&orbit?.visible&&!find('Comet name').visible,'names/lines off; comet remains visible');
- assert(!document.querySelector('input[type=datetime-local],input[type=checkbox]'),'no time or global on/off switches available');
+ assert(!document.querySelector('input[type=datetime-local]'),'no date/time field');
  assert(![...document.querySelectorAll('button')].some(b=>/^Sky:|^Time ·/.test(b.textContent)),'no sky or time mode switch');
  const flatFloor=find('Planetarium full black circular floor');assert(flatFloor.visible,'live black floor');
  assert(!scene.getObjectByName('Pedal boat')&&!scene.getObjectByName('Planetarium sea')&&!scene.getObjectByName('Planetarium mountain lake'),'no boat, water or lake meshes');
  assert(!dome.checkCollision(pos(0,2,-2.7),pos(0,2,-2.6),.24),'walking is not locked');
  const outer=pos(0,2,-11.4),inner=pos(0,2,-10.9);dome.checkCollision(outer,inner,.24);assert(outer.z===inner.z,'walking cannot leave the sky projection');
+ const globe=document.querySelector('button[aria-label="Sky settings and location"]');assert(globe,'globe is in the sky toolbar');
+ globe.click();const dialog=document.querySelector('dialog[open].copper-sky-dialog');assert(dialog,'globe opens dialog');
+ const input=name=>[...dialog.querySelectorAll('label')].find(e=>e.textContent.trim()===name)?.querySelector('input');
+ const ctl=t=>[...dialog.querySelectorAll('button')].find(b=>b.textContent===t);
+ const settingsCache=()=>JSON.parse(localStorage.getItem('copper-corner:planetarium:preferences:v1'));
+ input('Automatic names').click();step();assert(bodyName.visible,'automatic planet names on');
+ const coverage=[...dialog.querySelectorAll('label')].find(l=>l.textContent.startsWith('Label coverage')).querySelector('select');
+ assert(!readCue('Antlia')?.getObjectByName('Featured name').visible,'minimal excludes obscure constellations');
+ coverage.value='all';coverage.dispatchEvent(new Event('change'));step();
+ assert(readCue('Antlia')?.getObjectByName('Featured name').visible,'all includes obscure constellations');
+ input('Automatic names').click();step();assert(!bodyName.visible,'automatic names off');
+ coverage.value='minimal';coverage.dispatchEvent(new Event('change'));
+ const zodiac=dialog.querySelectorAll('section')[0].querySelectorAll('.copper-row')[2];
+ const lineSetting=[...zodiac.querySelectorAll('label')].find(l=>l.textContent.trim()==='Lines')?.querySelector('input');
+ assert(lineSetting,'zodiac has own lines switch');lineSetting.click();tick(2);assert(readCue('Taurus').getObjectByName('Featured lines').visible,'zodiac lines toggle');lineSetting.click();
+ input('Brighten key guide stars').click();tick(20);assert(readCue('Taurus').children.some(o=>o.isInstancedMesh&&o.visible),'key stars boosted');input('Brighten key guide stars').click();
+ const weather=[...dialog.querySelectorAll('label')].find(l=>l.textContent.startsWith('Simulated cloud cover')).querySelector('select');
+ const clouds=find('Procedural sky clouds');
+ assert(!clouds.visible,'clear by default');weather.value='random';weather.dispatchEvent(new Event('change'));tick(90);step(1/60,true);
+ assert(clouds.visible&&clouds.material.uniforms.cover.value>0&&settingsCache().weather==='random','random cloud rendering and cache');
+ const u=clouds.material.uniforms;const version=u.cloudMap.value.version;tick(90);assert(u.cloudMap.value.version===version&&u.shift.value>0,'clouds drift without bitmap uploads');
+ weather.value='clear';weather.dispatchEvent(new Event('change'));tick(120);assert(!clouds.visible,'clear weather fades clouds out');
+ const trail=dialog.querySelector('[aria-label="Tracer size"]');trail.value='1.8';trail.dispatchEvent(new Event('input'));assert(settingsCache().trail===1.8,'tracer preference saved');
+ ctl('Location').click();
+ const town=dialog.querySelector('[aria-label="Town or postcode"]');town.value='Manchester';town.form.requestSubmit();
+ await wait(()=>!!ctl('Manchester, England, United Kingdom'));ctl('Manchester, England, United Kingdom').click();
+ assert(localStorage.getItem('copper-corner:planetarium:observer:v1').includes('Manchester'),'selected town is saved');
+ const coord=dialog.querySelector('[aria-label="Coordinates or map link"]');
+ coord.value='///filled.count.soap';ctl('Use coordinates').click();assert(dialog.querySelector('a[href="https://what3words.com/filled.count.soap"]'),'what3words opens its official map');
+ coord.value='https://maps.google.com/?q=51.4779,0';ctl('Use coordinates').click();
+ assert(localStorage.getItem('copper-corner:planetarium:observer:v1').includes('51.4779'),'map coordinate parser');
+ dialog.querySelector('[aria-label="Observatory presets"]').value='1';ctl('Use observatory').click();
+ ctl('Close').click();assert(!dialog.open,'globe dialog closes');
  const opening=snap();tick(1860);const live=snap();
  freezeClock=true;const before=snap();tick(1860);const after=snap();freezeClock=false;
  assert(dist(before.sky,after.sky)<1e-9&&dist(before.camera,after.camera)<1e-9,'stationary sky and camera at fixed wall UTC');
  const originalX=camera.position.x;camera.position.x+=.5;state.player.x+=.5;step();
  assert(camera.position.x===originalX+.5,'walking camera retained');camera.position.x=originalX;state.player.x-=.5;
- button('Exit').click();await wait(()=>find('Dome inner rail selection plates').visible);
+ button('Exit').click();await wait(()=>woodland().visible);
+ assert(show().visible&&Math.abs(dome.surface(camera.position,camera.position.y-2)-12.075)<.005,'woodland returns before the sky releases its floor');
+ await wait(()=>{assert(dome.surface(camera.position,camera.position.y-2)!=null,'no unsupported frame when leaving sky');return find('Dome inner rail selection plates').visible;});
+ assert(camera.position.distanceTo(upper)<1e-6&&Math.abs(dome.surface(upper,upper.y-2)-railFloor)<1e-5,'exit restores raised rail pose');
  state.player=pos(0,2,10.5);step();state.player=pos(0,2,-10.5);step();await enter(-1);
  const savedPosition=camera.position.clone(),savedQuaternion=camera.quaternion.clone(),warm=performance.now();
  startSky('Curated · A day beneath the stars · 3½ minutes','Greenwich');
- await wait(()=>show().visible);const warmTime=performance.now()-warm;tick(76);
+ await wait(()=>label().includes('Featured:'));const warmTime=performance.now()-warm;tick(32);
  assert(flatFloor.visible,'curated floor visible');
  const cameraInterrupted=camera.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.16));
  camera.quaternion.copy(cameraInterrupted);step();const manualOverride=camera.quaternion.angleTo(cameraInterrupted);
@@ -89,12 +135,22 @@ window.run=async()=>{
  const featured=catalogue.constellations.find(c=>c.name===tourName);
  assert(featured,'curated cue has an actual constellation');
  const frame=find('Shared equatorial sky frame');
- const point=()=>frame.localToWorld(new T.Vector3(...equatorialVector(...featured.position)).multiplyScalar(11.55-.31));
+ const pickLine=c=>{
+  const pairs=c.lines.flatMap(l=>l.slice(1).map((b,i)=>[l[i],b])).map(([a,b])=>[new T.Vector3(...equatorialVector(...a)),new T.Vector3(...equatorialVector(...b))]);
+  return pairs.sort((a,b)=>b[0].angleTo(b[1])-a[0].angleTo(a[1]))[0];
+ };
+ const onLine=([a,b])=>frame.localToWorld(a.clone().lerp(b,.5).normalize().multiplyScalar(11.55-.08));
+ const point=()=>onLine(pickLine(featured));
  function aimAt(vector){for(let i=0;i<50;i++){camera.lookAt(vector());step();}}
  const act=(label,target)=>{const b=button(label);assert(b.dataset.skyTarget===target,'expected gaze target '+target);b.click();};
+ const serpent=catalogue.constellations.find(c=>c.name==='Serpens Caput');
+ const aimName=()=>document.querySelector('[data-sky-target]')?.dataset.skyTarget;
+ aimAt(()=>frame.localToWorld(new T.Vector3(...equatorialVector(...serpent.position)).multiplyScalar(11.55-.31)));
+ assert(aimName()!=='Serpens Caput','displaced Serpens catalogue centre cannot trigger the constellation');
+ for(const [a,b] of [pickLine(serpent)]){aimAt(()=>onLine([a,b]));assert(aimName()==='Serpens Caput','Serpens triggers on the drawn polyline');}
  aimAt(point);
  const cue=readCue(tourName),name=cue.getObjectByName('Featured name'),lines=cue.getObjectByName('Featured lines'),nodes=cue.getObjectByName('Featured stars');
- assert(nodes.visible&&nodes.material.opacity>.4&&stars.visible&&!name.visible&&!lines.visible,'gaze brightens but does not automatically show lines or names');
+ assert(nodes.visible&&nodes.renderOrder>clouds.renderOrder&&nodes.material.opacity>.4&&stars.visible&&!name.visible&&!lines.visible,'gaze brightens but does not automatically show lines or names');
  act('Show name',tourName);assert(name.visible&&!lines.visible,'first click shows just the name');
  act('Keep lines',tourName);assert(name.visible&&lines.visible&&states().get('stars:'+tourName)===2,'second click keeps the lines');
  aimAt(()=>body.getWorldPosition(new T.Vector3()));
@@ -139,7 +195,7 @@ window.run=async()=>{
  state.player=pos(0,2,-10.5);step();tick(120);
  assert(!find('Dome inner rail selection plates').visible,'outside after interrupted transition');
  await enter(-1);assert(!show().visible,'re-entry defaults to woodland');
- const result={annotated:tourName,meteorSeen,flatFloor:true,coldMs:cold,warmMs:warmTime,live:{skyUploads:live.texture-opening.texture,cameraDrift:dist(opening.camera,live.camera),moonMotion:dist(opening.moon,live.moon)},fixed:{skyUploads:after.texture-before.texture,moonMotion:dist(before.moon,after.moon)},fps30,fps60,manualOverride,seen:[...seen]};
+ const result={globeSettings:true,annotated:tourName,meteorSeen,flatFloor:true,coldMs:cold,warmMs:warmTime,live:{skyUploads:live.texture-opening.texture,cameraDrift:dist(opening.camera,live.camera),moonMotion:dist(opening.moon,live.moon)},fixed:{skyUploads:after.texture-before.texture,moonMotion:dist(before.moon,after.moon)},fps30,fps60,manualOverride,seen:[...seen]};
  {
   assert(result.fixed.skyUploads===0&&result.live.skyUploads===0,'no periodic sky canvas uploads');
   for(const mode of [fps30,fps60]){

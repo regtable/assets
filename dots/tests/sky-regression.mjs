@@ -26,6 +26,10 @@ try{
  const page=await browser.newPage();
  // Keep fixtures offline: the runtime still requests its original published URLs.
  await page.route('https://raw.githubusercontent.com/regtable/assets/main/dots/**',async route=>{const suffix=route.request().url().split('/main/dots/')[1];await route.fulfill({response:await page.request.get(origin+'/repo/dots/'+suffix)});});
+ await page.route('https://geocoding-api.open-meteo.com/v1/search?**',async route=>{
+  if(new URL(route.request().url()).searchParams.get('name')!=='Manchester')return route.abort();
+  return route.fulfill({json:{results:[{name:'Manchester',admin1:'England',country:'United Kingdom',latitude:53.48,longitude:-2.24}]},headers:{'access-control-allow-origin':'*'}});
+ });
  page.on('pageerror',e=>console.error(e.stack));page.on('console',e=>{console.error(e.text());});
  const baseline=process.argv.includes('--baseline');if(baseline&&!old)throw Error('Set DOME_BASELINE_DOTS to the dots directory of the baseline checkout.');
  const url=origin+'/repo/dots/tests/'+(baseline?'sky-regression.html?baseline&':'sky-click-regression.html?')+(process.argv.includes('--gpu-warm')?'gpuWarm':'');

@@ -96,3 +96,26 @@ Names for constellations, named stars, the Sun, Moon, planets and comets are
 screen-facing and use the same type, contrast, height and label offset. They
 scale with the view rather than object distance. Labels appear only when requested by the per-object click cycle. The regression projects the rendered lettering
 at two distances with camera roll and checks that its screen dimensions agree.
+
+The globe opens a keyboard-accessible Settings / Location dialog during either
+sky show. The regression covers Minimal vs All labels, independent zodiac
+lines, key guide stars, saved tracer size, mocked town results, coordinate and
+map-link entry, a what3words map handoff, and dialog teardown. No saved
+Flow scene edit is required: the runtime adds the globe in its existing HUD.
+Town searches are sent only when submitted to Open-Meteo (GeoNames data).
+Browser geolocation is permission-gated. Settings and chosen coordinates are
+saved only in the browser. Three-word squares are opened on the official map;
+there is no public what3words API key in the runtime.
+
+Weather in Settings is cosmetic and defaults to Clear. Drifting and random
+cloud cover use a small reusable texture and leave the aimed target above the
+cloud layer. The test renders the cloud shader, checks that texture version
+does not change as clouds move, and checks clear mode. It also tests a
+constellation with an incorrectly placed catalogue midpoint (Serpens Caput):
+gaze must follow the drawn line, not the separate catalogue coordinates.
+
+During a dome transition, both scenes are visible for the incoming reveal.
+Only the outgoing scene answers collision queries until the incoming floor is
+ready. The regression enters from the raised woodland deck, checks for
+continuous floor support at every frame in both directions, and checks that
+leaving restores the saved upper deck position and heading.
