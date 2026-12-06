@@ -1,3 +1,4 @@
+import {loadObserver} from './sky-settings.mjs';
 import {observingSites} from './observing-sites.mjs';
 import {createVideoDome} from './video360.mjs';
 export function validateManifest(m){
@@ -98,12 +99,13 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
   if(d.type==='planetarium'){
    void ensureShow(d).catch(()=>{});
    const sites=observingSites(manifest.observer);
+   const saved=loadObserver(doc);if(saved&&!sites.some(x=>x.name===saved.name&&x.latitude===saved.latitude&&x.longitude===saved.longitude))sites.unshift(saved);
    const row=doc.createElement('label');row.textContent='Observatory';row.style.cssText='display:grid;gap:6px;color:#e4f4ff';
    const picker=doc.createElement('select');picker.style.cssText='width:100%;font:inherit;padding:9px;background:#102634;color:#e4f4ff;border:1px solid #447f96;border-radius:7px';
    for(const [i,site] of sites.entries()){
     const option=doc.createElement('option');option.value=String(i);option.textContent=site.name;picker.append(option);
    }
-   const previous=shows.get(d.id)?.getObserver?.();
+   const previous=shows.get(d.id)?.getObserver?.()||saved;
    picker.selectedIndex=Math.max(0,sites.findIndex(site=>site.name===previous?.name));
    row.append(picker);choices.append(row);
    const picked=()=>sites[picker.selectedIndex]||manifest.observer;
@@ -125,12 +127,13 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
     const arrival=pending;pending=null;selected=arrival.id;mode=arrival.mode;
     if(arrival.restore&&returnPose&&camera){camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);returnPose=null;}
    }}
-   const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();settings.replaceChildren(summary,currentShow.controls);currentShow.activate();currentShow.setMode?.(mode||{id:'live'});settings.open=false;
+   const currentShow=inside?shows.get(selected):null;if(!currentShow)activeShowId=null;else if(activeShowId!==selected){activeShowId=selected;groundCamera();if(!currentShow.settingsTrigger)settings.replaceChildren(summary,currentShow.controls);currentShow.activate();currentShow.setMode?.(mode||{id:'live'});settings.open=false;
     const day=doc.querySelector?.('button[title^="Sky Mode" i],button[aria-label^="Sky Mode" i]');
     (day?.parentElement||host).append(hud);
     hud.style.cssText='display:flex;gap:4px;align-items:center;pointer-events:auto;'+(day?'':'position:absolute;right:10px;top:60px;');
     leave.textContent='Exit';leave.style.cssText='cursor:pointer';summary.textContent=definition(selected)?.type==='planetarium'?'Sky info':'Options';settings.style.position='relative';if(!hudStyle.has(currentShow))hudStyle.set(currentShow,currentShow.controls.style.cssText);currentShow.controls.style.cssText=hudStyle.get(currentShow)+';position:absolute;right:0;top:100%;width:min(270px,86vw);max-height:45vh;overflow:auto;background:#15130f;padding:8px;';
-    hud.replaceChildren(leave,settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
+    if(currentShow.settingsTrigger)currentShow.controls.style.cssText='display:grid;gap:6px;color:#d6edff;font:13px system-ui';
+    hud.replaceChildren(leave,currentShow.settingsTrigger||settings,...(currentShow.toolbar?[currentShow.toolbar]:[]));
     if(currentShow.group.userData.seated&&camera)camera.position.set(group.position.x,group.position.y+2.055,group.position.z);}
    for(const [id,show] of shows){if(inside&&selected===id)holograms.show(show.group);else holograms.hide(show.group);}
    if(currentShow?.group.visible)currentShow.update(delta);
