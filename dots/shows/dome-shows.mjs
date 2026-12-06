@@ -49,6 +49,11 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
    else {x.fillStyle='#163e2e';x.fillRect(0,0,768,330);for(let j=0;j<12;j++){x.fillStyle='#634529';x.fillRect(j*70,95,17,240);x.fillStyle=j%2?'#4c8950':'#2b673d';x.beginPath();x.arc(j*70+10,80+j%3*25,65,0,Math.PI*2);x.fill();}}
    x.fillStyle='#07111d';x.fillRect(0,335,768,105);x.fillStyle='#f5dda0';x.font='bold 38px sans-serif';x.textAlign='center';x.fillText(d.title,384,401);
    const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+   if(d.boardImage){
+    const artwork=doc.createElement('img');artwork.crossOrigin='anonymous';
+    artwork.onload=()=>{if(disposed||plate.parent!==consoleRoot)return;x.drawImage(artwork,0,0,768,335);map.needsUpdate=true;};
+    artwork.src=new URL(d.boardImage,base).href;
+   }
    const frame=new THREE.Mesh(new THREE.BoxGeometry(1.42,.84,.075),new THREE.MeshStandardMaterial({color:0xb58a38,metalness:.9,roughness:.2}));plate.add(frame);
    const image=new THREE.Mesh(new THREE.PlaneGeometry(1.34,.77),new THREE.MeshBasicMaterial({map,toneMapped:false}));image.position.z=.041;plate.add(image);
    plate.traverse(o=>{o.userData.isDomeSelector=true;o.userData.domeInterior=d.id;});consoleRoot.add(plate);
