@@ -1,4 +1,4 @@
-import {createPlanetarium} from './planetarium.mjs';
+import {createPlanetarium,observingSites} from './planetarium.mjs';
 import {createVideoDome} from './video360.mjs';
 export function validateManifest(m){
  if(m?.schemaVersion!==1||!Array.isArray(m.interiors))throw Error('Unsupported dome manifest');
@@ -94,10 +94,21 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  function drawChoices(){choices.replaceChildren();for(const d of manifest.interiors){const b=doc.createElement('button');b.type='button';b.textContent=d.title+(d.enabled?'':' · add a source to enable');b.disabled=!d.enabled;b.style.cssText='text-align:left;border:1px solid #447f96;border-radius:8px;background:#102634;color:#e4f4ff;padding:12px;cursor:pointer';b.onclick=()=>openChoice(d);choices.append(b);}}
  function openChoice(d){
   panel.style.display='block';message.textContent='';title.textContent=d.title;choices.replaceChildren();
-  const add=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:14px;background:#102634;color:#e4f4ff;border:1px solid #ccad69;border-radius:8px';b.onclick=fn;choices.append(b);};
+  const add=(label,fn)=>{const b=doc.createElement('button');b.type='button';b.textContent=label;b.style.cssText='padding:14px;background:#102634;color:#e4f4ff;border:1px solid #ccad69;border-radius:8px';b.onclick=fn;choices.append(b);return b;};
   if(d.type==='planetarium'){
-   add('Live now · '+manifest.observer.name,()=>select(d.id,false,{id:'live'}));
-   for(const show of d.curatedShows||[])add('Curated · '+show.title,()=>select(d.id,false,show));
+   const sites=observingSites(manifest.observer);
+   const row=doc.createElement('label');row.textContent='Observatory';row.style.cssText='display:grid;gap:6px;color:#e4f4ff';
+   const picker=doc.createElement('select');picker.style.cssText='width:100%;font:inherit;padding:9px;background:#102634;color:#e4f4ff;border:1px solid #447f96;border-radius:7px';
+   for(const [i,site] of sites.entries()){
+    const option=doc.createElement('option');option.value=String(i);option.textContent=site.name;picker.append(option);
+   }
+   const previous=shows.get(d.id)?.getObserver?.();
+   picker.selectedIndex=Math.max(0,sites.findIndex(site=>site.name===previous?.name));
+   row.append(picker);choices.append(row);
+   const picked=()=>sites[picker.selectedIndex]||manifest.observer;
+   const liveButton=add('Live now · '+picked().name,()=>select(d.id,false,{id:'live',observer:picked()}));
+   picker.onchange=()=>{liveButton.textContent='Live now · '+picked().name;};
+   for(const show of d.curatedShows||[])add('Curated · '+show.title,()=>select(d.id,false,{...show,observer:picked()}));
   }else add('Enter '+d.title,()=>select(d.id));
  }
  drawChoices();makePlates();

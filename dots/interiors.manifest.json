@@ -45,5 +45,5 @@
       "description": "Ready for a licensed equirectangular 360\u00b0 video URL."
     }
   ],
-  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@faa7ad568072062d47a9775f31d7a258e7e4e824/dots/dome-runtime.mjs"
+  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@4f19fabe6390ba28ef869ce1096841637f652265/dots/dome-runtime.mjs"
 }
