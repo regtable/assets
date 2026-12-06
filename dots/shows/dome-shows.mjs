@@ -3,7 +3,7 @@ import {observingSites} from './observing-sites.mjs';
 import {createVideoDome} from './video360.mjs';
 export function validateManifest(m){
  if(m?.schemaVersion!==1||!Array.isArray(m.interiors))throw Error('Unsupported dome manifest');
- const ids=new Set();for(const d of m.interiors){if(!d.id||ids.has(d.id))throw Error('Duplicate/missing dome interior id');ids.add(d.id);if(!['gltf','planetarium','video360'].includes(d.type))throw Error('Unknown dome interior type');if(d.enabled&&d.type==='gltf'&&(!d.glb||!d.collisions))throw Error('GLB interior needs geometry and collisions');}
+ const ids=new Set();for(const d of m.interiors){if(!d.id||ids.has(d.id))throw Error('Duplicate/missing dome interior id');ids.add(d.id);if(!['gltf','planetarium','video360','library'].includes(d.type))throw Error('Unknown dome interior type');if(d.enabled&&d.type==='gltf'&&(!d.glb||!d.collisions))throw Error('GLB interior needs geometry and collisions');}
  if(!m.interiors.some(d=>d.id===m.defaultInterior&&d.enabled))throw Error('Default interior must be enabled');
  if(!Number.isFinite(m.observer?.latitude)||Math.abs(m.observer.latitude)>90||!Number.isFinite(m.observer?.longitude)||Math.abs(m.observer.longitude)>180)throw Error('Invalid observing location');return m;
 }
@@ -45,6 +45,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
    const plate=new THREE.Group();plate.position.set(Math.cos(angle)*r,6.12,Math.sin(angle)*r);plate.rotation.y=Math.atan2(Math.cos(angle),Math.sin(angle));
    const c=doc.createElement('canvas');c.width=768;c.height=440;const x=c.getContext('2d');x.fillStyle='#071723';x.fillRect(0,0,768,440);
    if(d.type==='planetarium'){for(let j=0;j<90;j++){x.fillStyle='#c6eaff';x.beginPath();x.arc((j*137)%768,(j*79)%320,1+j%3,0,Math.PI*2);x.fill();}x.fillStyle='#f5ce68';x.beginPath();x.arc(290,160,68,0,Math.PI*2);x.fill();x.fillStyle='#c8deea';x.beginPath();x.arc(490,200,42,0,Math.PI*2);x.fill();}
+   else if(d.type==='library'){for(let row=0;row<3;row++){for(let j=0;j<30;j++){x.fillStyle=['#7c3840','#36564a','#ad8650','#475475'][(j+row)%4];x.fillRect(12+j*25,30+row*100,20,74);}x.fillStyle='#a17946';x.fillRect(0,105+row*100,768,9);}}
    else {x.fillStyle='#163e2e';x.fillRect(0,0,768,330);for(let j=0;j<12;j++){x.fillStyle='#634529';x.fillRect(j*70,95,17,240);x.fillStyle=j%2?'#4c8950':'#2b673d';x.beginPath();x.arc(j*70+10,80+j%3*25,65,0,Math.PI*2);x.fill();}}
    x.fillStyle='#07111d';x.fillRect(0,335,768,105);x.fillStyle='#f5dda0';x.font='bold 38px sans-serif';x.textAlign='center';x.fillText(d.title,384,401);
    const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
@@ -67,7 +68,7 @@ export function createDomeShows({THREE,GLTFLoader,group,release,holograms,render
  async function ensureShow(def){
   if(showLoads.has(def.id))return showLoads.get(def.id);if(shows.has(def.id))return shows.get(def.id);
   const ready=(async()=>{
-   const factory=def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
+   const factory=def.type==='library'?(await import('./infinite-bookshelves.mjs')).createLibrary:def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
    const p=await factory({THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true)});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
