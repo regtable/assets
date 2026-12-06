@@ -4,7 +4,7 @@ export const defaults={names:false,density:'minimal',weather:'clear',planets:tru
 // Presets own only presentation flags. Observer, clouds and tracer styling
 // are independent and survive both preset application and pin clearing.
 const bare={names:false,density:'minimal',planets:true,planetNames:false,comets:false,cometNames:false,objectHints:false,meteors:0,keyStars:false,zodiacNames:false,zodiacLines:false,zodiacHighlight:false,zodiacBoost:false,otherNames:false,otherLines:false,otherHighlight:false,otherBoost:false};
-const presets={
+const skyPresets={
  standard:['Standard sky',Object.fromEntries(Object.keys(bare).map(k=>[k,defaults[k]])),'Default view with gaze hints, comets and calendar meteors.'],
  clear:['Clear',bare,'An uncluttered sky with no labels, hints, comet paths or meteors.'],
  minimal:['Minimal · Zodiac & planets',{names:true,planetNames:true,objectHints:true,zodiacNames:true,zodiacHighlight:true,meteors:1},'Zodiac labels and planets, with faint zodiac hints.'],
@@ -104,16 +104,16 @@ export function createSkySettings({doc,preferences,getObserver,setObserver,getSi
  const presetNote=el('small');presetNote.setAttribute('role','status');
  const preset=el('select');preset.setAttribute('aria-label','Sky preset');
  const choose=el('option','Choose a preset');choose.value='';preset.append(choose);
- for(const [key,[caption]] of Object.entries(presets)){const opt=el('option',caption);opt.value=key;preset.append(opt);}
+ for(const [key,[caption]] of Object.entries(skyPresets)){const opt=el('option',caption);opt.value=key;preset.append(opt);}
  const applyPreset=button('Apply preset',()=>{
-  const selected=presets[preset.value];if(!selected)return;
+  const selected=skyPresets[preset.value];if(!selected)return;
   Object.assign(preferences,bare,selected[1]);write(doc,settingsKey,preferences);
   clearPins?.();for(const sync of syncers)sync();onSettings?.('preset');
   if(infoDetails)infoDetails.open=preset.value==='meteor';
   presetNote.textContent=selected[0]+' applied. Saved pins cleared.';
  });
  applyPreset.disabled=true;
- preset.onchange=()=>{const chosen=presets[preset.value];applyPreset.disabled=!chosen;presetNote.textContent=chosen?.[2]||'';};
+ preset.onchange=()=>{const chosen=skyPresets[preset.value];applyPreset.disabled=!chosen;presetNote.textContent=chosen?.[2]||'';};
  display.append(el('h3','Sky presets'));row(display).append(preset,applyPreset);
  row(display).append(button('Clear saved pins',()=>{clearPins?.();presetNote.textContent='Saved names and lines cleared. Display settings kept.';}));
  display.append(el('small','Applying a preset clears saved name and line pins. It keeps your location, cloud cover, and tracer size and variation.'),presetNote);
