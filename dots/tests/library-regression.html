@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infinite Bookshelves browser regression</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#20151a;}
+canvas{display:block;width:100%;height:100%;touch-action:none;}
+#progress{position:fixed;left:14px;bottom:14px;background:#251b18df;border:1px solid #9a7846;color:#fae7bd;padding:8px 12px;font:14px system-ui;pointer-events:none;}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+</head>
+<body><div id="progress">Infinite Bookshelves QA</div>
+<script type="module">
+import * as T from 'three';
+const {createLibrary}=await import('/room');
+const TAU=2*Math.PI,BASE=4.871543,DECK=2,RISE=14.4,STEP=TAU/96;
+const near=(a,b,error=2e-4)=>Math.abs(a-b)<=error;
+const assert=(okay,text)=>{if(!okay)throw Error(text);};
+const parent=new T.Group(),scene=new T.Scene();
+parent.position.set(-20,12.02,-65);
+scene.background=new T.Color(0x20171b);scene.add(parent);
+const camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.045,190);
+scene.add(camera);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth,innerHeight);
+document.body.append(renderer.domElement);
+const canvas=renderer.domElement,overlay=document.getElementById('progress');
+const calls=[],gates=new Map(),pointerTrace=[];let pending=false,nextId=0;
+for(const type of ['pointerdown','pointerup','lostpointercapture','pointercancel'])canvas.addEventListener(type,e=>pointerTrace.push({type,pointer:e.pointerType,at:e.timeStamp}));
+const later=(kind,opts)=>{
+ calls.push({kind,...opts});const id='fixture-clip-'+ ++nextId;
+ if(!pending)return Promise.resolve({id});
+ pending=false;return new Promise(resolve=>gates.set(id,()=>resolve({id})));
+};
+const audiobook={
+ generateSong:opts=>later('generate',opts),
+ extendSong:opts=>later('extend',opts),
+ play:id=>{calls.push({kind:'play',id});return Promise.resolve();},
+ stop:()=>calls.push({kind:'stop'})
+};
+let room;
+function makeRoom(){
+ room=createLibrary({audiobook,THREE:T,camera,interactionElement:canvas,document});
+ parent.add(room.group); room.activate();
+ scene.updateMatrixWorld(true);
+ return room;
+}
+function removeRoom(){
+ room.deactivate();room.dispose();parent.remove(room.group);
+ // Mirror createDotsDome's shared scene release helper; the module owns input/instance lifecycle.
+ const geometry=new Set(),materials=new Set(),textures=new Set();
+ room.group.traverse(o=>{
+  if(!o.isMesh&&!o.isLine&&!o.isSprite&&!o.isPoints)return;
+  if(!o.isSprite)geometry.add(o.geometry);
+  for(const material of Array.isArray(o.material)?o.material:[o.material]){
+   materials.add(material);for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+  }
+ });
+ for(const thing of [...geometry,...materials,...textures])thing.dispose();
+}
+function draw(message){
+ if(message)overlay.textContent=message;
+ scene.updateMatrixWorld(true);
+ renderer.render(scene,camera);
+}
+const vec=(r,a,y)=>new T.Vector3(parent.position.x+r*Math.cos(a),y,parent.position.z+r*Math.sin(a));
+function walk(r,a,opts={}){
+ const next=vec(r,a,camera.position.y);
+ const blocked=room.checkCollision(next,camera.position,.35,parent);
+ if(blocked){assert(opts.mayBlock,'blocked at r='+r+' angle='+a+' y='+camera.position.y);return false;}
+ camera.position.copy(next);scene.updateMatrixWorld(true);
+ room.update(1/60);
+ camera.position.y=room.surface(camera.position,parent)+DECK;
+ camera.updateMatrixWorld(true);
+ return true;
+}
+function face(point){camera.lookAt(point);camera.updateMatrixWorld(true);}
+function feet(){return room.surface(camera.position,parent)-parent.position.y;}
+function reset(){room.deactivate();room.activate();scene.updateMatrixWorld(true);}
+function effectivelyVisible(o){
+ for(let node=o;node&&node!==room.group;node=node.parent)if(!node.visible)return false;
+ return true;
+}
+function stairSurface(r,a){
+ scene.updateMatrixWorld(true);
+ const f=feet()+parent.position.y,origin=vec(r,a,f+0.15);
+ const ray=new T.Raycaster(origin,new T.Vector3(0,-1,0),0,0.77);
+ const floors=[];
+ room.group.traverse(o=>{
+   if(!o.isMesh||!effectivelyVisible(o)||o.material?.side===T.BackSide)return;
+   if(o.geometry?.type==='ExtrudeGeometry'||o.geometry?.type==='CylinderGeometry')floors.push(o);
+ });
+ const hit=ray.intersectObjects(floors,false)[0];
+ assert(hit,'no visible floor geometry at '+[r,a,f]);
+ return Math.abs(hit.point.y-f);
+}
+function enterStair(stair){
+reset();
+ const direction=stair*TAU/3+.5*STEP;
+ for(let i=17;i<=92;i++)walk(i/10,direction);
+ for(let i=93;i<=101;i++)walk(i/10,direction);
+ return stair*TAU/3;
+}
+const capture=Array.from({length:location.search.includes('quick')?2:12},()=>0);
+async function profile(){
+ const durations=[],drawMs=[];
+ for(let i=0;i<capture.length;i++){
+  const t=await Promise.race([new Promise(requestAnimationFrame),new Promise(r=>setTimeout(()=>r(performance.now()),500))]);
+  const before=performance.now();draw();drawMs.push(performance.now()-before);
+  durations.push(t);
+ }
+ const sort=a=>a.slice().sort((x,y)=>x-y),p95=a=>sort(a)[Math.floor((a.length-1)*.95)];
+ const info=renderer.info;
+ return {frameP95:p95(durations.slice(1).map((v,i)=>v-durations[i])),
+   submitP95:p95(drawMs),calls:info.render.calls,triangles:info.render.triangles,
+   geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length};
+}
+function firstBookTarget(){
+ const matrix=new T.Matrix4(),center=new T.Vector3(),size=new T.Vector3(),rotation=new T.Quaternion();
+ const candidates=[],meshes=[];
+ scene.updateMatrixWorld(true);
+ room.group.traverse(o=>{if(o.isMesh&&o.isInstancedMesh&&effectivelyVisible(o))meshes.push(o);});
+ room.group.traverse(o=>{
+  if(!o.isInstancedMesh||o.userData.stair===undefined||!effectivelyVisible(o))return;
+  for(let i=0;i<o.count;i++){
+   o.getMatrixAt(i,matrix);
+   matrix.decompose(center,rotation,size);
+   if(Math.abs(size.x-.25)>.045||Math.abs(size.z-.14)>.045||size.y<.38||size.y>.72)continue;
+   const world=o.localToWorld(center.clone());
+   const d=world.distanceTo(camera.position);
+   if(d<.2||d>3.8)continue;
+   candidates.push({world,d,o,i});
+  }
+ });
+ candidates.sort((a,b)=>a.d-b.d);
+ for(const {world,o,i} of candidates){
+  const check=new T.Raycaster(camera.position,world.clone().sub(camera.position).normalize(),0,4),hit=check.intersectObjects(meshes,false)[0];
+  if(hit?.object===o&&hit.instanceId===i)return world;
+ }
+ throw Error('could not aim at a reachable book instance');
+}
+function inward(){
+ face(new T.Vector3(parent.position.x,camera.position.y,parent.position.z));
+ draw('Facing the central well');
+}
+function positionForShelf(){
+ const start=enterStair(0);
+ for(let i=1;i<=47;i++)walk(10.1,start+i*STEP+.5*STEP);
+ face(firstBookTarget());
+ draw('Look and tap a reachable book');
+}
+const createdAt=performance.now();
+makeRoom();draw();
+const factoryAndFirstDrawMs=performance.now()-createdAt;
+const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+window.libraryQA={
+ report:{factoryAndFirstDrawMs,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),renderer:T.REVISION,viewport:[innerWidth,innerHeight]},
+ calls,pointerTrace,
+ async movement(){
+  const stats=[],floorErrors=[], wrapSteps=[], headroom=[];
+  reset();
+  assert(near(feet(),BASE),'plinth starts exactly at bridge height');
+  const wall=room.group.getObjectByName('Continuous carved stone rotunda');
+  const wallPos=wall?.position.y;
+  assert(wall?.geometry.parameters.height>=100,'missing continuous tall enclosure');
+  assert(near(wall.geometry.parameters.height/wall.material.map.repeat.y,RISE),'wall pattern must repeat on the streaming interval');
+  assert(near(camera.position.y-parent.position.y,BASE+2),'entry eye height');
+  face(vec(9,TAU/3,parent.position.y+.2));draw('Bridge-height arrival and shared reading floor');
+  for(let i=17;i<=92;i++)walk(i/10,.52);
+  assert(near(feet(),.001),'shared ground has the specified 1 mm lift');
+  floorErrors.push(stairSurface(9.2,.52));
+  console.log('geometry: shared floor verified');const cold=await profile();console.log('geometry: first profile captured');
+  for(let j=0;j<3;j++){
+   console.log('geometry: testing staircase '+j);const start=enterStair(j);
+   let wraps=0,backWraps=0,maximum=-Infinity;
+   const steps=96*3+9;
+   function travel(k,descending){
+    const a=start+(k+.5)*STEP,before=camera.position.y;
+    walk(10.1,a);
+    const shift=camera.position.y-before;
+    if(!descending&&shift < -RISE*.8){wraps++;wrapSteps.push(shift);}
+    if(descending&&shift > RISE*.8){backWraps++;wrapSteps.push(shift);}
+    if(k%24===0||k%96<=1||k%96>=94)floorErrors.push(stairSurface(10.1,a));
+    maximum=Math.max(maximum,feet());
+    if(k%96===50&&!descending){
+     const ray=new T.Raycaster(camera.position,new T.Vector3(0,1,0),0,1);
+     const meshes=[];room.group.traverse(o=>{if(o.isInstancedMesh&&effectivelyVisible(o))meshes.push(o);});
+     const obstacle=ray.intersectObjects(meshes,false)[0];
+     if(obstacle)headroom.push(obstacle.distance);
+    }
+   }
+   for(let k=1;k<=steps;k++)travel(k,false);
+   face(vec(8,start+1.1,camera.position.y+8));draw('Stair '+String.fromCharCode(65+j)+' · high turn');
+   const high=j===2?await profile():null;if(high)console.log('geometry: high profile '+JSON.stringify(high));
+   for(let k=steps-1;k>=0;k--)travel(k,true);
+   assert(wraps>=3&&wraps===backWraps,'stair '+j+' did not wrap equally in both directions: '+wraps+'/'+backWraps);
+   for(let i=100;i>=87;i--)walk(i/10,start+.5*STEP);
+   assert(near(feet(),.001),'stair '+j+' descends onto the shared floor');
+   stats.push({stair:j,wraps,backWraps,maximumNormalizedFloor:maximum,profile:high});
+  }
+  assert(wall.position.y===wallPos,'walking must not slide the full-height wall behind the shelves');
+  const maximumFloorError=Math.max(...floorErrors);
+  assert(maximumFloorError<.007,'tread geometry and collision floor diverged by '+maximumFloorError+' m');
+  assert(!headroom.length,'obstruction directly above head at '+headroom.join(','));
+  window.libraryQA.report.movement={stairs:stats,maximumFloorError,floorSamples:floorErrors.length,wrapSteps,walkedStairs:3,cold};
+  reset();face(vec(10,TAU/3,parent.position.y+.38));draw('View down from the bridge-height plinth');
+  return window.libraryQA.report.movement;
+ },
+ viewHigh(){
+  const a=enterStair(1);
+  for(let i=1;i<=96*3+17;i++)walk(10.1,a+(i+.5)*STEP);
+  face(vec(8,a+.25,camera.position.y+8));draw('High turn · walnut shelves, brass and fog');
+ },
+ shelf:positionForShelf,
+ revisitShelf(){
+  positionForShelf();
+  for(let i=48;i<=96*3+47;i++)walk(10.1,(i+.5)*STEP);
+  for(let i=96*3+46;i>=47;i--)walk(10.1,(i+.5)*STEP);
+  face(firstBookTarget());draw('Revisited case after three recycled turns');
+ },
+ inward,
+ async finishJump(){
+  for(let i=0;i<190;i++)room.update(.04);
+  const expected=vec(0,0,parent.position.y+BASE+2);
+  assert(camera.position.distanceTo(expected)<.01,'return jump did not land on the plinth: '+camera.position.toArray());
+  draw('Returned to the reading plinth');
+ },
+ defer(){pending=true;},
+ resolve(){for(const finish of gates.values())finish();gates.clear();},
+ leave(){room.deactivate();},
+ reopen(){removeRoom();makeRoom();},
+ status(){return document.querySelector('dialog [aria-live]')?.textContent||'';},
+ teardown(){
+  const memoryBefore={...renderer.info.memory};
+  for(let i=0;i<3;i++){
+   removeRoom();
+   assert(!document.querySelector('dialog'),'teardown left a dialog');
+   assert(parent.children.length===0,'teardown left a scene root');
+   makeRoom();draw();
+  }
+  const memoryAfter={...renderer.info.memory};
+  removeRoom();draw();renderer.dispose();
+  return {memoryBefore,memoryAfter,pendingSDK:gates.size};
+ }
+};
+</script>
+</body></html>

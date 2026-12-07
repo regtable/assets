@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="335" viewBox="0 0 768 335" role="img" aria-labelledby="title desc">
+ <title id="title">Infinite Bookshelves</title>
+ <desc id="desc">Copper Corner reading rotunda. A stone reading plinth sits below walnut shelves, with three brass-marked spiral routes: A Ember, B Laurel and C Nocturne. Descend to choose a stair, then tap a book spine to hear its story.</desc>
+ <defs>
+  <linearGradient id="walnut" x2="100%" y2="100%"><stop stop-color="#36201b"/><stop offset=".52" stop-color="#1b1415"/><stop offset="1" stop-color="#291919"/></linearGradient>
+  <linearGradient id="brass" x2="0%" y2="100%"><stop stop-color="#ffe1a4"/><stop offset=".52" stop-color="#c68f55"/><stop offset="1" stop-color="#885333"/></linearGradient>
+  <linearGradient id="rotunda" x2="0%" y2="100%"><stop stop-color="#180f16"/><stop offset=".39" stop-color="#5a3326"/><stop offset="1" stop-color="#9d6950"/></linearGradient>
+  <linearGradient id="stone" x2="0%" y2="100%"><stop stop-color="#e1bd88"/><stop offset="1" stop-color="#8b6250"/></linearGradient>
+  <radialGradient id="lamp"><stop stop-color="#e5ae6f" stop-opacity=".35"/><stop offset="1" stop-color="#e5ae6f" stop-opacity="0"/></radialGradient>
+  <path id="arch" d="M30 305V122C30 57 101 24 198 24S365 57 365 122v183z"/>
+  <clipPath id="arch-clip"><path d="M30 305V122C30 57 101 24 198 24S365 57 365 122v183z"/></clipPath>
+  <g id="shelf-0"><rect width="43" height="30" fill="#251719"/><path fill="#815047" d="M2 6h4v21H2zM32 8h4v19h-4z"/><path fill="#a67b4d" d="M7 3h5v24H7zM23 6h4v21h-4z"/><path fill="#5d6a54" d="M13 8h3v19h-3zM28 2h3v25h-3z"/><path fill="#4d5d66" d="M17 4h5v23h-5zM37 4h4v23h-4z"/><path d="M1 27h41" stroke="#a67a52" stroke-width="2.2"/><path d="M7 11h2m5 3h2m4-4h2m7 1h2m4 2h3" stroke="#d4ae7c" stroke-opacity=".45" stroke-width=".6"/></g>
+  <g id="shelf-1"><rect width="43" height="30" fill="#251719"/><path fill="#845144" d="M2 7h3v20H2zM23 5h6v22h-6z"/><path fill="#af8856" d="M6 2h4v25H6zM38 7h3v20h-3z"/><path fill="#657066" d="M11 6h5v21h-5zM30 2h3v25h-3z"/><path fill="#665161" d="M17 4h5v23h-5zM34 4h3v23h-3z"/><path d="M1 27h41" stroke="#a67a52" stroke-width="2.2"/><path d="M7 11h2m5 3h2m4-4h2m7 1h2m4 2h3" stroke="#d4ae7c" stroke-opacity=".45" stroke-width=".6"/></g>
+  <g id="shelf-2"><rect width="43" height="30" fill="#251719"/><path fill="#754c43" d="M7 5h4v22H7zM31 8h3v19h-3z"/><path fill="#ad8258" d="M2 7h4v20H2zM21 6h4v21h-4z"/><path fill="#5f6d56" d="M12 8h3v19h-3zM35 3h6v24h-6z"/><path fill="#5e697d" d="M16 3h4v24h-4zM26 5h4v22h-4z"/><path d="M1 27h41" stroke="#a67a52" stroke-width="2.2"/><path d="M7 11h2m5 3h2m4-4h2m7 1h2m4 2h3" stroke="#d4ae7c" stroke-opacity=".45" stroke-width=".6"/></g>
+  <g id="case"><use href="#shelf-0"/><use href="#shelf-1" y="30"/><use href="#shelf-2" y="60"/><use href="#shelf-1" y="90"/><use href="#shelf-0" y="120"/><path d="M0 0v150m43-150v150" stroke="#774b30" stroke-width="2"/></g>
+ </defs>
+ <rect width="768" height="335" fill="url(#walnut)"/>
+ <rect x="9.5" y="9.5" width="749" height="316" rx="5" fill="none" stroke="#bf8a55" stroke-width="1.1"/>
+ <rect x="14.5" y="14.5" width="739" height="306" rx="3" fill="none" stroke="#6f4835" stroke-width=".8"/>
+ <g fill="#d4a971"><circle cx="17" cy="17" r="2.1"/><circle cx="751" cy="17" r="2.1"/><circle cx="17" cy="318" r="2.1"/><circle cx="751" cy="318" r="2.1"/></g>
+ <g id="reading-rotunda" clip-path="url(#arch-clip)">
+  <rect x="29" y="23" width="337" height="283" fill="url(#rotunda)"/>
+  <ellipse cx="198" cy="143" rx="185" ry="108" fill="url(#lamp)"/>
+  <path d="M20 100 Q198 26 375 100M19 91Q198 17 376 91M66 66Q198 26 329 65" fill="none" stroke="#b07c51" stroke-opacity=".58" stroke-width="2"/>
+  <g id="walnut-shelves" opacity=".93">
+   <use href="#case" transform="translate(30 81) skewY(11) scale(1.023 1.033)"/>
+   <use href="#case" transform="translate(75 89) skewY(7) scale(0.953 1.027)"/>
+   <use href="#case" transform="translate(117 94) skewY(3) scale(0.884 0.993)"/>
+   <use href="#case" transform="translate(156 98) skewY(1) scale(0.907 0.940)"/>
+   <use href="#case" transform="translate(196 99) skewY(-1) scale(0.953 0.920)"/>
+   <use href="#case" transform="translate(238 95) skewY(-4) scale(0.884 0.993)"/>
+   <use href="#case" transform="translate(277 90) skewY(-7) scale(0.907 1.007)"/>
+   <use href="#case" transform="translate(317 83) skewY(-9) scale(1.116 1.027)"/>
+  </g>
+  <path d="M29 213q169 46 338 0v95H29z" fill="#805847"/>
+  <path d="M29 220q165 45 338 0M29 241q165 52 338 0M29 268q165 58 338 0" fill="none" stroke="#bb9067" stroke-width="1.1" opacity=".75"/>
+  <g id="helix-rails" fill="none">
+   <path d="M-16 127C70 164 145 159 228 141S349 94 413 104M-22 153C45 188 122 191 205 168S352 127 397 135M-8 174C56 210 105 203 192 188S334 150 389 158" stroke="#392222" stroke-width="8"/>
+   <path d="M-16 124C70 161 145 156 228 138S349 91 413 101M-22 150C45 185 122 188 205 165S352 124 397 132M-8 171C56 207 105 200 192 185S334 147 389 155" stroke="url(#brass)" stroke-width="2"/>
+   <path d="M51 144v10m29 0v12m36-6v11m34-11v11m30-14v11m35-20v10m36-21v11m38-24v11m28-22v11M49 173v10m32 0v11m34-8v11m32-13v10m35-20v11m34-20v11m37-21v11m31-20v11m31-21v11m27-18v11" stroke="#be8958" stroke-width="1.5" opacity=".8"/>
+  </g>
+  <path d="M79 230q24 25 82 40M197 206q0 10 0 23m119 1q-24 25-82 40" fill="none" stroke="#efd0a0" stroke-width="1" stroke-dasharray="3 3" opacity=".67"/>
+
+   <g id="ember-entry" transform="translate(79 207)">
+    <ellipse cy="30" rx="29" ry="8" fill="#f2aa77" opacity=".15"/>
+    <path d="M-21 29V-11a21 21 0 0 1 42 0v40z" fill="#180f13" stroke="#9e7149" stroke-width="3"/>
+    <path d="M-16 27V-11a16 16 0 0 1 32 0v38z" fill="#713831" stroke="#f2aa77" stroke-width="1.2"/>
+    <path d="M-14 25h28m-25-4h25m-20-4h20m-15-4h15m-8-4h8" fill="none" stroke="#f2aa77" stroke-opacity=".65" stroke-width="1.2"/>
+    <circle cy="-34" r="11" fill="#713831" stroke="#f2aa77" stroke-width="1.4"/>
+    <text y="-29.5" fill="#f2aa77" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700">A</text>
+   </g>
+   <g id="laurel-entry" transform="translate(198 180)">
+    <ellipse cy="30" rx="29" ry="8" fill="#ccdc9f" opacity=".15"/>
+    <path d="M-21 29V-11a21 21 0 0 1 42 0v40z" fill="#180f13" stroke="#9e7149" stroke-width="3"/>
+    <path d="M-16 27V-11a16 16 0 0 1 32 0v38z" fill="#334a38" stroke="#ccdc9f" stroke-width="1.2"/>
+    <path d="M-14 25h28m-25-4h25m-20-4h20m-15-4h15m-8-4h8" fill="none" stroke="#ccdc9f" stroke-opacity=".65" stroke-width="1.2"/>
+    <circle cy="-34" r="11" fill="#334a38" stroke="#ccdc9f" stroke-width="1.4"/>
+    <text y="-29.5" fill="#ccdc9f" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700">B</text>
+   </g>
+   <g id="nocturne-entry" transform="translate(316 207)">
+    <ellipse cy="30" rx="29" ry="8" fill="#b6d6ea" opacity=".15"/>
+    <path d="M-21 29V-11a21 21 0 0 1 42 0v40z" fill="#180f13" stroke="#9e7149" stroke-width="3"/>
+    <path d="M-16 27V-11a16 16 0 0 1 32 0v38z" fill="#273e55" stroke="#b6d6ea" stroke-width="1.2"/>
+    <path d="M-14 25h28m-25-4h25m-20-4h20m-15-4h15m-8-4h8" fill="none" stroke="#b6d6ea" stroke-opacity=".65" stroke-width="1.2"/>
+    <circle cy="-34" r="11" fill="#273e55" stroke="#b6d6ea" stroke-width="1.4"/>
+    <text y="-29.5" fill="#b6d6ea" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700">C</text>
+   </g>
+  <g id="raised-reading-plinth">
+   <ellipse cx="198" cy="281" rx="65" ry="15" fill="#382326" opacity=".78"/>
+   <path d="M133 265c0-8 29-15 65-15s65 7 65 15v8c0 9-29 15-65 15s-65-6-65-15z" fill="#6f4d41" stroke="#bd9165" stroke-width="1"/>
+   <ellipse cx="198" cy="265" rx="65" ry="15" fill="url(#stone)" stroke="#dfb782" stroke-width="1"/>
+   <path d="M145 256c0-7 24-12 53-12s53 5 53 12v8c0 8-24 12-53 12s-53-4-53-12z" fill="#a37a5f" stroke="#d5a97b" stroke-width="1"/>
+   <ellipse cx="198" cy="256" rx="53" ry="12" fill="url(#stone)"/>
+   <path d="M155 247c0-6 19-10 43-10s43 4 43 10v9c0 6-19 10-43 10s-43-4-43-10z" fill="#946851" stroke="#d4aa7f" stroke-width="1"/>
+   <ellipse cx="198" cy="247" rx="43" ry="10" fill="url(#stone)"/>
+   <path d="M166 238c0-5 14-8 32-8s32 3 32 8v9c0 5-14 8-32 8s-32-3-32-8z" fill="#a37a5f" stroke="#d5a97b" stroke-width="1"/>
+   <ellipse cx="198" cy="238" rx="32" ry="8.5" fill="#d9b384" stroke="#f3cf9a" stroke-width="1.1"/>
+   <path d="M191 233l3-15h8l3 15z" fill="#52312a" stroke="#aa7d50" stroke-width="1"/>
+   <path d="M185 218l10-7 3 1 3-1 10 7-13 4z" fill="#f3d39f" stroke="#754734" stroke-width="1.1"/><path d="M198 213v8" stroke="#a77454" stroke-width="1"/>
+  </g>
+  <path d="M45 298h111m85 0h110" stroke="#ddaf80" stroke-width="1" opacity=".65"/>
+ </g>
+ <use href="#arch" fill="none" stroke="#6d452e" stroke-width="7"/>
+ <use href="#arch" fill="none" stroke="url(#brass)" stroke-width="2.2"/>
+ <g id="plate-type">
+  <text x="393" y="57" fill="#d1a674" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2.1">COPPER CORNER · READING ROTUNDA</text>
+  <text x="391" y="108" fill="#ffe1aa" font-family="Georgia,serif" font-size="55">Infinite</text>
+  <text x="391" y="157" fill="#ffe1aa" font-family="Georgia,serif" font-size="51" letter-spacing="-1.2">Bookshelves</text>
+  <path d="M394 173h329" stroke="#a7764d" stroke-width="1"/>
+  <text x="393" y="199" fill="#e5c9aa" font-family="system-ui,sans-serif" font-size="18">Descend to the floor. Choose a stair.</text>
+  <text x="393" y="222" fill="#e5c9aa" font-family="system-ui,sans-serif" font-size="18">Tap a book spine to hear its story.</text>
+  <g id="stair-key" font-family="system-ui,sans-serif" font-size="16" font-weight="650">
+   <g transform="translate(393 244)"><rect width="107" height="37" rx="3" fill="#713831" stroke="#f2aa77" stroke-opacity=".65"/>
+    <circle cx="15" cy="18.5" r="9" fill="none" stroke="#f2aa77" stroke-opacity=".78"/><text x="15" y="23.5" font-size="12" text-anchor="middle" fill="#f2aa77">A</text>
+    <text x="28" y="24" fill="#f2aa77">Ember</text></g>
+   <g transform="translate(506 244)"><rect width="107" height="37" rx="3" fill="#334a38" stroke="#ccdc9f" stroke-opacity=".65"/>
+    <circle cx="15" cy="18.5" r="9" fill="none" stroke="#ccdc9f" stroke-opacity=".78"/><text x="15" y="23.5" font-size="12" text-anchor="middle" fill="#ccdc9f">B</text>
+    <text x="28" y="24" fill="#ccdc9f">Laurel</text></g>
+   <g transform="translate(619 244)"><rect width="107" height="37" rx="3" fill="#273e55" stroke="#b6d6ea" stroke-opacity=".65"/>
+    <circle cx="15" cy="18.5" r="9" fill="none" stroke="#b6d6ea" stroke-opacity=".78"/><text x="15" y="23.5" font-size="12" text-anchor="middle" fill="#b6d6ea">C</text>
+    <text x="28" y="24" fill="#b6d6ea">Nocturne</text></g>
+  </g>
+  <text x="395" y="302" fill="#bc956e" font-family="system-ui,sans-serif" font-size="12.5" letter-spacing="1.1">THREE SPIRAL STAIRS · AUDIOBOOK COLLECTION</text>
+ </g>
+</svg>
+

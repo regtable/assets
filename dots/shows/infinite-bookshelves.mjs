@@ -14,14 +14,31 @@ export function createLibrary({audiobook,THREE:T,camera,interactionElement:canva
   for(let i=0;i<84;i++){g.beginPath();g.strokeStyle=i%3?'#472d2b38':'#e2b99444';
    for(let x=0;x<=w;x+=4){const y=i*3.13+Math.sin(x*.02+i*.81)*3+Math.sin(x*.037+i*.15)*2;if(x)g.lineTo(x,y);else g.moveTo(x,y);}g.stroke();}
  });
+ // Timber, stone and leather are original procedural materials (no asset downloads).
+ const ashlar=painted(512,512,(g,w,h)=>{
+  g.fillStyle='#a49480';g.fillRect(0,0,w,h);
+  for(let i=0;i<4900;i++){const x=i*151%w,y=(i*i*43+i*91)%h;g.fillStyle=i%4===0?'#fff1cf30':'#51453a16';g.fillRect(x,y,1+i%6,1+i%3);}
+  for(let j=0;j<10;j++){const y=j*51;g.fillStyle='#73695b50';g.fillRect(0,y,w,1);g.fillStyle='#e2cead40';g.fillRect(0,y+1,w,1);}
+ });ashlar.wrapS=ashlar.wrapT=T.RepeatWrapping;ashlar.repeat.set(3,3);
+ const parquet=painted(512,512,(g,w,h)=>{
+  for(let row=0;row<8;row++)for(let col=0;col<8;col++){
+   const x=col*64,y=row*64,vertical=(col+row)%2===0;
+   g.fillStyle=['#4d3022','#614032','#583729','#6a4630'][(row*3+col)%4];g.fillRect(x,y,64,64);
+   g.strokeStyle='#261a15';g.strokeRect(x+.5,y+.5,63,63);
+   for(let a=4;a<64;a+=4){g.strokeStyle=a%3?'#e0a46d20':'#241b1835';g.beginPath();
+    if(vertical){g.moveTo(x+a,y);g.bezierCurveTo(x+a-3,y+20,x+a+3,y+42,x+a,y+64);}
+    else{g.moveTo(x,y+a);g.bezierCurveTo(x+20,y+a-3,x+42,y+a+3,x+64,y+a);}g.stroke();}
+  }
+ });parquet.wrapS=parquet.wrapT=T.RepeatWrapping;parquet.repeat.set(3,3);
  const wood=new T.MeshStandardMaterial({color:0x9d7257,roughness:.72,map:walnut});
  const ground=new T.Group();group.add(ground);
  function disk(r,top,depth,material){
   const mesh=new T.Mesh(new T.CylinderGeometry(r,r,depth,256),material);
   mesh.position.y=top-depth/2;ground.add(mesh);
  }
- const stone=new T.MeshStandardMaterial({color:0x917c68,roughness:.84});
- disk(11.65,.001,.24,wood);
+ const stone=new T.MeshStandardMaterial({color:0xe3cdb7,roughness:.89,map:ashlar});
+ const floorMaterial=new T.MeshStandardMaterial({color:0xdab99d,roughness:.76,map:parquet});
+ disk(11.65,.001,.24,floorMaterial);
  const plinthRadius=1.9,treads=30,treadDepth=.205;
  const stepsBatch=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,160),stone,treads);
  for(let i=0;i<treads;i++){const r=plinthRadius+i*treadDepth;dummy.position.set(0,base*(1-i/treads)-base/(2*treads),0);dummy.rotation.set(0,0,0);dummy.scale.set(r,base/treads,r);dummy.updateMatrix();stepsBatch.setMatrixAt(i,dummy.matrix);stepsBatch.setColorAt(i,new T.Color(i%5===0?0xbeb29e:0x988676));}
@@ -52,38 +69,87 @@ export function createLibrary({audiobook,THREE:T,camera,interactionElement:canva
   return Math.max(.001,base*(1-step/treads));
  }
  // One instanced mesh describes a complete turn. All three stairways reuse its buffers.
- const books=new Map(),spineDetails=new Map();
+ const books=Array.from({length:3},()=>new Map());
  const blocks=[];
  function block(a,r,y,w,h,d,color){
   dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);dummy.rotation.set(0,-a,0);
   dummy.scale.set(w,h,d);dummy.updateMatrix();blocks.push([dummy.matrix.clone(),color]);
  }
- const palette=[0x963b3c,0x355c49,0x465b81,0xa4763d,0x6c395d,0x777a52];
+ const volumes=Array.from({length:3},()=>[]);
+ const palette=[0xa24947,0x4a7259,0x48688c,0xb27a42,0x7d4e70,0x7b8050,0x59423f,0xa35740,0x667477];
+ const spineAtlas=painted(1024,512,(g,w,h)=>{
+  g.fillStyle='#8b806f';g.fillRect(0,0,w,h);
+  function leather(x,y,w,h){
+   const z=g.createLinearGradient(x,y,x+w,y);z.addColorStop(0,'#2d2727');z.addColorStop(.16,'#99908b');z.addColorStop(.38,'#d7c9bc');z.addColorStop(.82,'#a0958c');z.addColorStop(1,'#42342e');g.fillStyle=z;g.fillRect(x,y,w,h);
+   for(let i=0;i<1300;i++){g.fillStyle=i%3?'#e7cdbd25':'#2b201e30';g.fillRect(x+(i*83+13)%w,y+(i*i*131+17)%h,1.7,1.2);}
+  }
+  leather(0,0,240,352);leather(256,0,240,352);
+  g.fillStyle='#dfcaa1';g.strokeStyle='#e9d9b7';g.lineWidth=3;g.strokeRect(20,16,200,319);
+  for(const y of [27,53,282,310,325]){g.fillStyle='#382d26';g.fillRect(13,y+3,214,7);g.fillStyle='#e3c58d';g.fillRect(17,y,207,4);}
+  g.fillStyle='#3c322c';g.fillRect(44,78,152,72);g.strokeStyle='#b9a070';g.strokeRect(48,83,144,62);
+  g.fillStyle='#efd8a9';g.textAlign='center';g.font='bold 19px Georgia';g.fillText('COLLECTED',120,105);g.font='16px Georgia';g.fillText('WORKS',120,128);
+  g.beginPath();g.moveTo(120,179);g.lineTo(162,216);g.lineTo(120,253);g.lineTo(78,216);g.closePath();g.stroke();
+  g.font='33px Georgia';g.fillText('❧',120,228);
+  g.fillStyle='#e8dbb7';g.fillRect(0,368,496,144);
+  for(let y=371;y<511;y+=3){g.fillStyle=y%2?'#af946975':'#f4e9c6';g.fillRect(1,y,493,1);}
+  g.fillStyle='#72574b';g.fillRect(0,368,496,6);g.fillRect(0,504,496,8);
+  for(let i=0;i<2;i++){
+   const start=512+i*256;leather(start,0,240,352);
+   g.strokeStyle='#d5bd8c';g.lineWidth=3;g.strokeRect(start+15,13,210,325);
+   for(const y of [21,30,281,306,323]){
+    g.fillStyle='#3b302c';g.fillRect(start+12,y+1,216,5);
+    g.fillStyle='#bfab80';g.fillRect(start+16,y,208,2);
+   }
+   g.fillStyle='#434041';g.fillRect(start+44,72,152,102);
+   g.strokeStyle='#dfc490';g.strokeRect(start+48,76,144,94);
+   g.fillStyle='#ede1bd';g.textAlign='center';g.font='bold 18px Georgia';
+   g.fillText(i?'FIELD':'MISCELLANY',start+120,108);
+   g.font='17px Georgia';g.fillText(i?'NOTES':'& LETTERS',start+120,135);
+   g.font='34px Georgia';g.fillText(i?'✥':'Ⅲ',start+120,233);
+  }
+ });
+ const bookGeometries=[0,512,768].map(front=>{
+  const geom=new T.BoxGeometry(),uv=geom.attributes.uv;
+  const regions=[[264,8,228,336],[front+8,8,224,336],[8,374,480,125],[8,374,480,125],[264,8,224,336],[264,8,224,336]];
+  for(let face=0;face<6;face++){const [x,y,w,h]=regions[face];for(let v=4*face;v<4*face+4;v++)uv.setXY(v,(x+w*uv.getX(v))/1024,1-(y+h*(1-uv.getY(v)))/512);}
+  uv.needsUpdate=true;return geom;
+ });
+ const bindingMaterial=new T.MeshStandardMaterial({map:spineAtlas,roughness:.74,metalness:.05});
+ function volume(a,r,y,w,h,d,color,address,style){
+  dummy.position.set(Math.cos(a)*r,y,Math.sin(a)*r);dummy.rotation.set(0,-a,0);
+  dummy.scale.set(w,h,d);dummy.updateMatrix();books[style].set(volumes[style].length,address);
+  volumes[style].push([dummy.matrix.clone(),color]);
+ }
  for(let i=0;i<steps;i++){
   const a=(i+.5)*tau/steps,y=(i+1)*turnRise/steps;
 
-  block(a,11.24,y+1.26,.14,2.56,.76,0x4a3228);
+  block(a,11.26,y+1.29,.14,2.60,.753,0xa67b65);
+  block(a,11.08,y+2.55,.37,.09,.75,0xc59b7d);
+  block(a,11.055,y+.08,.40,.15,.752,0xa17b64);
+  block(a-.033,11.075,y+1.32,.31,2.47,.058,0xb98b6f);
   if(i%8===0){
-   block(a-.031,10.94,y+1.27,.34,2.54,.09,0x714b32);
-   block(a-.031,10.74,y+1.97,.055,.27,.075,0xf0c17c);
+   block(a-.033,11.01,y+1.93,.14,.27,.065,0xb78a50);
+   block(a-.033,10.927,y+1.95,.035,.14,.048,0xffd591);
   }
   for(let row=0;row<3;row++){
-   block(a,11.04,y+.14+row*.8,.45,.07,.74,0xb78b56);
+   block(a,11.10,y+.14+row*.8,.35,.085,.72,0xb88c6c);
    for(let j=0;j<4;j++){
-    const h=.45+.055*((i+j+row)%4);
-    const address={bay:i,row:row+1,book:j+1};books.set(blocks.length,address);
-    const bound=a+(j-1.5)*.015;
-    block(bound,11.05,y+.18+row*.8+h/2,.25,h,.14,palette[(i*3+j+row*2)%palette.length]);
-    spineDetails.set(blocks.length,address);block(bound,10.922,y+.245+row*.8,.012,.016,.127,0xd3ad72);
-    if((i+j+row)%3===0){spineDetails.set(blocks.length,address);block(bound,10.921,y+.18+row*.8+h*.73,.012,.053,.105,0xe2c38d);}
+    const h=.43+.042*((i*13+j*7+row)%7),width=.118+.013*((i+j*2+row)%4);
+    const address={bay:i,row:row+1,book:j+1},bound=a+(j-1.5)*.015;
+    volume(bound,11.092+(.008*((i+j)%3)),y+.185+row*.8+h/2,.25,h,width,palette[(i*3+j+row*2)%palette.length],address,(i+j+row*2)%3);
    }
   }
 
   block(a,9.07,y+.43,.055,.86,.055,0xa47f48);
  }
- const turn=new T.InstancedMesh(cube,new T.MeshStandardMaterial({roughness:.65}),blocks.length);
+ const turn=new T.InstancedMesh(cube,new T.MeshStandardMaterial({map:walnut,roughness:.73}),blocks.length);
  blocks.forEach(([matrix,color],i)=>{turn.setMatrixAt(i,matrix);turn.setColorAt(i,new T.Color(color));});
  turn.computeBoundingSphere();
+ const bookMasters=volumes.map((variants,j)=>{
+  const master=new T.InstancedMesh(bookGeometries[j],bindingMaterial,variants.length);
+  variants.forEach(([matrix,color],i)=>{master.setMatrixAt(i,matrix);master.setColorAt(i,new T.Color(color));});
+  master.computeBoundingSphere();return master;
+ });
  // Each wedge follows concentric arcs and meets its neighbours on radial lines.
  const arc=tau/steps,inner=radius-1.075,outer=radius+1.075;
  const wedge=new T.Shape();
@@ -139,17 +205,52 @@ export function createLibrary({audiobook,THREE:T,camera,interactionElement:canva
   const mesh=new T.InstancedMesh(turn.geometry,turn.material,0);
   mesh.instanceMatrix=turn.instanceMatrix;mesh.instanceColor=turn.instanceColor;mesh.count=turn.count;
   mesh.boundingSphere=turn.boundingSphere.clone();mesh.rotation.y=-j*tau/starts;
-  mesh.userData.stair=j;
+  const bindings=new T.Group();bindings.name='Leather-bound volumes';
+  bookMasters.forEach((master,style)=>{
+   const detail=new T.InstancedMesh(master.geometry,bindingMaterial,0);
+   detail.instanceMatrix=master.instanceMatrix;detail.instanceColor=master.instanceColor;detail.count=master.count;
+   detail.boundingSphere=master.boundingSphere.clone();detail.userData.stair=j;detail.userData.bindingStyle=style;bindings.add(detail);
+  });
   const assembly=new T.Group();assembly.rotation.y=mesh.rotation.y;mesh.rotation.y=0;
   const treadBatch=new T.InstancedMesh(treadGeometry,wood,0);
   treadBatch.count=steps;treadBatch.instanceMatrix=treadsMesh.instanceMatrix;treadBatch.boundingSphere=treadsMesh.boundingSphere.clone();
   const farShelves=new T.InstancedMesh(farShelfGeometry,farShelfMaterial,steps);
   farMatrices.forEach((m,k)=>farShelves.setMatrixAt(k,m));
   const far=new T.Group();far.add(farShelves,new T.Mesh(farTreadGeometry,farFloorMaterial),new T.Mesh(farRailGeometry,farRailMaterial));
-  assembly.add(mesh,treadBatch,new T.Mesh(railGeometry,brass),far);group.add(assembly);return assembly;
+  assembly.add(mesh,treadBatch,new T.Mesh(railGeometry,brass),far,bindings);group.add(assembly);return assembly;
  }));
- const wall=new T.Mesh(new T.CylinderGeometry(11.58,11.58,200,96,1,false),new T.MeshBasicMaterial({color:0x261c1a,side:T.BackSide,map:walnut}));
- group.add(wall);
+ // The enclosure is continuous. Its repeat is exactly one streamed turn, so
+ // the wall appears stationary when the spatial origin wraps by 14.4 m.
+ const wallTile=painted(768,1024,(g,w,h)=>{
+  const tone=g.createLinearGradient(0,0,w,0);
+  tone.addColorStop(0,'#342a2a');tone.addColorStop(.16,'#78685e');tone.addColorStop(.51,'#9d846a');tone.addColorStop(.84,'#7a675e');tone.addColorStop(1,'#332828');
+  g.fillStyle=tone;g.fillRect(0,0,w,h);
+  for(let i=0;i<8200;i++){const x=i*137%w,y=(i*i*47+i*31)%h;g.fillStyle=i%3?'#d3b69315':'#39273027';g.fillRect(x,y,1+i%7,1+i%3);}
+  for(let j=0;j<4;j++){
+   const y=256*j;
+   for(let a=1;a<7;a++){g.fillStyle='#36282946';g.fillRect(4,y+a*29,w-8,1);for(let c=0;c<4;c++){g.fillRect((c*216+(a%2)*73)%w,y+a*29,1,29);}}
+   const frame=g.createLinearGradient(108,y,652,y);
+   frame.addColorStop(0,'#442d26');frame.addColorStop(.22,'#4b3230');frame.addColorStop(.51,'#715046');frame.addColorStop(.78,'#483029');frame.addColorStop(1,'#352322');g.fillStyle=frame;
+   g.beginPath();g.moveTo(138,y+199);g.lineTo(138,y+95);g.bezierCurveTo(138,y+21,629,y+21,629,y+95);g.lineTo(629,y+199);g.closePath();g.fill();
+   g.strokeStyle='#c9a678';g.lineWidth=2;g.stroke();g.strokeStyle='#40312b';g.lineWidth=9;g.strokeRect(149,y+174,469,23);
+   const lamp=g.createRadialGradient(383,y+116,6,383,y+116,118);lamp.addColorStop(0,'#e3a36c9a');lamp.addColorStop(1,'#e3a36c00');g.fillStyle=lamp;g.fillRect(262,y+17,245,192);
+   g.fillStyle='#aa8359';g.fillRect(364,y+100,39,31);g.fillStyle='#f4cf8c';g.fillRect(369,y+104,29,18);g.fillStyle='#544035';g.fillRect(356,y+96,55,5);g.fillRect(358,y+128,50,5);
+   for(const [dy,hh,col] of [[0,7,'#372726'],[7,4,'#cba77d'],[11,11,'#7a5540'],[22,4,'#49342c'],[219,6,'#6a4a37'],[225,5,'#d2b185'],[230,27,'#4c342c']]){
+    g.fillStyle=col;g.fillRect(0,y+dy,w,hh);
+   }
+  }
+ });
+ wallTile.wrapS=wallTile.wrapT=T.RepeatWrapping;wallTile.repeat.set(16,10);
+ const wall=new T.Mesh(new T.CylinderGeometry(11.63,11.63,144,128,1,true),new T.MeshBasicMaterial({color:0xeedacb,side:T.BackSide,map:wallTile}));
+ wall.name='Continuous carved stone rotunda';wall.position.y=28.8;group.add(wall);
+ const pilasters=new T.InstancedMesh(cube,new T.MeshStandardMaterial({color:0x4c3428,map:walnut,roughness:.66}),48);
+ pilasters.name='Continuous walnut pilasters';
+ for(let i=0,k=0;i<16;i++)for(let f=0;f<3;f++){
+  const a=i*tau/16,t=(f-1)*.11;dummy.rotation.set(0,-a,0);
+  dummy.position.set(11.54*Math.cos(a)-t*Math.sin(a),28.8,11.54*Math.sin(a)+t*Math.cos(a));
+  dummy.scale.set(f===1?.16:.12,144,f===1?.23:.048);dummy.updateMatrix();pilasters.setMatrixAt(k++,dummy.matrix);
+ }
+ group.add(pilasters);
  // Stacked translucent horizontal veils build optical depth near each streaming boundary.
  const haze=new T.Group();group.add(haze);
  const veilGeometry=new T.CircleGeometry(11.59,48);
@@ -175,12 +276,11 @@ export function createLibrary({audiobook,THREE:T,camera,interactionElement:canva
   for(const slots of runs)slots.forEach((mesh,i)=>{
    const turnNumber=first+i,start=turnNumber*turnRise,end=start+turnRise;
    const near=alt>=start-4.5&&alt<=end+4.5;
-   mesh.position.y=start-offset;mesh.children[0].userData.turn=turnNumber;
-   mesh.children[0].visible=mesh.children[1].visible=mesh.children[2].visible=near;
+   mesh.position.y=start-offset;for(const volumeBatch of mesh.children[4].children)volumeBatch.userData.turn=turnNumber;
+   mesh.children[0].visible=mesh.children[1].visible=mesh.children[2].visible=mesh.children[4].visible=near;
    mesh.children[3].visible=!near;
   });
   ground.visible=alt<turnRise*1.8;ground.position.y=-offset;
-  wall.position.y=alt-offset+15;
   for(const v of haze.children){
    const below=v.userData.side<0;v.visible=!below||alt-turnRise*.6-v.userData.layer*2.25>0;
    v.position.y=(below?alt-turnRise*.6-v.userData.layer*2.25:alt+turnRise*2.88+v.userData.layer*2.25)-offset;
@@ -283,7 +383,7 @@ export function createLibrary({audiobook,THREE:T,camera,interactionElement:canva
   if(doc.pointerLockElement===canvas)pointer.set(0,0);
   else pointer.set(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height);
   picker.setFromCamera(pointer,camera);
-  const hit=picker.intersectObjects(runs.flatMap(slots=>slots.flatMap(slot=>slot.children.filter(o=>o.visible))),true)[0],address=hit&&(books.get(hit.instanceId)||spineDetails.get(hit.instanceId));
+  const hit=picker.intersectObjects(runs.flatMap(slots=>slots.flatMap(slot=>slot.children.filter(o=>o.visible))),true)[0],address=hit?.object.userData.stair!==undefined&&books[hit.object.userData.bindingStyle]?.get(hit.instanceId);
   if(!address||hit.object.userData.stair===undefined)return false;
   const id=(hit.object.userData.turn*starts+hit.object.userData.stair)*steps+address.bay+1;
   if(playback)endAudio();
@@ -334,7 +434,7 @@ export function createLibrary({audiobook,THREE:T,camera,interactionElement:canva
   if(angle<0||(angle<.18&&Math.hypot(local.x,local.z)<9.02)){path=null;angle=0;return;}
   const alt=angle/tau*turnRise,old=offset;offset=Math.floor(alt/turnRise)*turnRise;
   if(old!==offset)position(local.x,local.y+old-offset,local.z);place(alt);
- },dispose(){endAudio();active=false;for(const [e,f] of handlers)canvas?.removeEventListener(e,f);dialog.remove();controls.remove();turn.dispose();treadsMesh.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}};
+ },dispose(){endAudio();active=false;for(const [e,f] of handlers)canvas?.removeEventListener(e,f);dialog.remove();controls.remove();turn.dispose();for(const master of bookMasters)master.dispose();treadsMesh.dispose();group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}};
 }
 
 
