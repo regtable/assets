@@ -1,10 +1,10 @@
+import {geodesicImage} from './annex-geodesic-art.mjs';
 import {createMazeExhibits,chooseExhibitWalls} from './maze-mirror-exhibits.mjs';
 import {N,CELL,OUT,TOP,THICK,makeLayout,center,cellAt,slide} from './yellow-maze-layout.mjs';
 
 const raw='https://raw.githubusercontent.com/regtable/assets/main/';
 const textures={
- walnut:'walnut', gold:'gold-weave', terrazzo:'black-terrazzo', tracery:'gold-tracery',
- clock:'lobby-clock',checkin:'check-in',directory:'room-directory',poster:'sunset-poster',events:'daily-events'
+ walnut:'walnut', gold:'gold-weave', terrazzo:'black-terrazzo'
 };
 export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,definition,onExit,refreshVisuals,interactionElement,audiobook,mirror}){
  const group=new T.Group();group.name='Sunset 76 | Yellow Annex';
@@ -70,7 +70,7 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
   c.fillStyle='#c3a459';c.fillRect(0,0,w,h);
   for(let i=0;i<5000;i++){const x=i*109%w,y=(i*i*31+i*17)%h;c.fillStyle=i%3===0?'#f8de8834':'#67521a1b';c.fillRect(x,y,1+i%4,1+i%3);}
   c.strokeStyle='#94753177';c.lineWidth=2;
-  for(let a=-1;a<9;a++)for(let b=-1;b<9;b++){const x=a*32+(b%2)*16,y=b*32;c.beginPath();c.ellipse(x,y,8,13,0,0,Math.PI*2);c.stroke();c.beginPath();c.ellipse(x+16,y+16,3,6,0,0,Math.PI*2);c.stroke();}
+  for(let a=-1;a<9;a++)for(let b=-1;b<9;b++){const x=a*32+(b%2)*16,y=b*32;c.beginPath();c.moveTo(x-12,y);c.lineTo(x,y-14);c.lineTo(x+12,y);c.lineTo(x,y+14);c.closePath();c.moveTo(x-12,y);c.lineTo(x+12,y);c.moveTo(x,y-14);c.lineTo(x,y+14);c.stroke();}
   c.fillStyle='#533c1e45';c.fillRect(0,0,2,h);c.fillRect(w-1,0,1,h);
  };
  const carpetFallback=mapCanvas(128,128,(c,w,h)=>{
@@ -84,14 +84,18 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
  const tracery=mat({color:0x725735}), welcome=mat({color:0x92864a}), finish=mat({color:0x7b4c20});
  const materialMap={walnut,terrazzo,gold:carpet,tracery};
  const pictures={};
- // Load original project maps in parallel. Each marked finish has a generated/material fallback.
- await Promise.all([...Object.entries(textures).map(async([key,file])=>{
-  const t=await imageTexture(new URL('./maze-textures/'+file+'.jpg',import.meta.url).href);if(!t)return;
-  if(materialMap[key]){materialMap[key].map=t;materialMap[key].color.set(key==='walnut'?0xb9905d:key==='terrazzo'?0xb29c88:key==='tracery'?0xcfb476:0xb6904b);}
-  else pictures[key]=flat({map:t,color:0xe1be8a});
- }), (async()=>{
-  const t=await imageTexture(raw+'retro-road/hotel76/delyria_delights/textures/delyria-delights-sold-out-70s.png');if(t)pictures.soldout=flat({map:t,color:0xe2c092});
- })()]);
+ // Keep physical finish maps; every graphic plate uses the new print series.
+ const labels={clock:'',checkin:'CHECK IN',directory:'',poster:'',events:'',soldout:''};
+ await Promise.all([
+  ...Object.entries(textures).map(async([key,file])=>{
+   const t=await imageTexture(new URL('./maze-textures/'+file+'.jpg',import.meta.url).href);if(!t)return;
+   materialMap[key].map=t;materialMap[key].color.set(key==='walnut'?0xb9905d:key==='terrazzo'?0xb29c88:0xb6904b);
+  }),
+  ...Object.entries(labels).map(async([key,overlay])=>{
+   const t=await imageTexture(geodesicImage('wall:'+key,{width:480,height:320,overlay}));if(t)pictures[key]=flat({map:t,toneMapped:false});
+  }),
+  (async()=>{const t=await imageTexture(geodesicImage('ceiling:tracery',{width:256,height:256}));if(t){tracery.map=t;tracery.color.set(0x9a7847);}})()
+ ]);
  const numberMats={};
  function plaque(text,small='SUNSET 76   /   ANNEX',tone='#eed094'){
   const k=text+'\0'+small;if(numberMats[k])return numberMats[k];
@@ -174,7 +178,7 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
     if(i===layout.start){
      block(walnut,mx+.18*nx,.89,mz+.18*nz,1.1,.22,.18,a);
      block(brass,mx+.26*nx,1.011,mz+.26*nz,1.14,.044,.135,a);
-     placeSign(pictures.checkin??plaque('CHECK IN'),slot,.67,.73,.26,.167);
+     placeSign(pictures.checkin??plaque('CHECK IN'),slot,.63,.66,.44,.167);
     }
     if(i===layout.finish&&coffee){
      coffee.position.set(mx+.30*nx,.88,mz+.30*nz);coffee.rotation.y=a;room.add(coffee);
@@ -190,8 +194,8 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
      placeSign(plaque(String(70+i%5),'GUEST ROOM'),slot,1.63,.40,.19,.109);
     }else{
      const names=['clock','checkin','directory','poster','events','soldout'],name=names[i%names.length],m=pictures[name]??plaque('VACANCY','ANNEX OFFICE'); 
-     block(walnut,mx+.085*nx,1.51,mz+.085*nz,name==='checkin'||name==='soldout'?1.21:.83,name==='checkin'||name==='soldout'?.59:.77,.046,rotation);
-     placeSign(m,slot,1.51,name==='checkin'||name==='soldout'?1.13:.74,name==='checkin'||name==='soldout'?.50:.69,.111);
+     block(walnut,mx+.085*nx,1.51,mz+.085*nz,1.12,.77,.046,rotation);
+     placeSign(m,slot,1.51,1.02,.68,.111);
     }
    }
   }

@@ -35,3 +35,34 @@ test('walls and perimeter block swept large moves without erasing tangential mot
   assert(Math.abs((q[0]-x)*nz-(q[1]-z)*nx)>.1);
  }
 });
+
+import {readFileSync} from 'node:fs';
+import {geodesicDirection,geodesicImage,geodesicPrompt,geodesicSvg} from '../shows/annex-geodesic-art.mjs';
+import {verifyMirrorPack} from '../shows/maze-mirror-exhibits.mjs';
+
+test('each of the 151 Annex exhibits gets a unique, deterministic geodesic print',()=>{
+ const data=JSON.parse(readFileSync(new URL('../shows/maze-mirror-art/catalog.json',import.meta.url),'utf8'));
+ const {records}=verifyMirrorPack(data);
+ assert.equal(records.length,151);
+ const prints=new Set(),forms=new Set(),palettes=new Set();
+ for(const {id} of records){
+  const k='exhibit:'+id,{form,palette}=geodesicDirection(k),image=geodesicImage(k);
+  assert.equal(image,geodesicImage(k));
+  assert(image.startsWith('data:image/svg+xml'));
+  const svg=decodeURIComponent(image.split(',')[1]);
+  assert.match(svg,/viewBox="0 0 552 368"/);
+  assert(!/<image|<script|foreignObject|https?:\/\/(?!www\.w3\.org)/.test(svg));
+  assert(!/NaN|Infinity/.test(svg));
+  assert((svg.match(/<path/g)||[]).length>=20);
+  assert.match(geodesicPrompt(k),/No people, faces, characters, mirrors/);
+  prints.add(image);forms.add(form);palettes.add(palette.join(','));
+ }
+ assert.equal(prints.size,151);
+ assert.equal(forms.size,8);
+ assert.equal(palettes.size,6);
+});
+test('check-in signage is text on a self-contained geometric plate',()=>{
+ const art=geodesicSvg('wall:checkin',{overlay:'CHECK IN'});
+ assert.match(art,/>CHECK IN<\/text>/);
+ assert(!/<image/.test(art));
+});

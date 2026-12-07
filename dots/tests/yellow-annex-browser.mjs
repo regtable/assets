@@ -31,12 +31,13 @@ try{
  if(process.env.MAZE_PROP_ROOT)await page.route('https://raw.githubusercontent.com/regtable/assets/main/retro-road/**',async route=>{
   const name=new URL(route.request().url()).pathname.split('/').at(-1);await route.fulfill({response:await page.request.get(origin+'/props/'+name)});
  });
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[],oldArt=[];page.on('pageerror',e=>errors.push(e.message));
+ page.on('request',r=>{if(/maze-mirror-art\/img\/|maze-textures\/(?:lobby-clock|check-in|room-directory|sunset-poster|daily-events|gold-tracery)\.jpg|delyria-delights-sold-out/.test(r.url()))oldArt.push(r.url());});
  await page.goto(origin+'/dots/tests/yellow-annex.html');await page.waitForFunction(()=>!!window.yellowAnnexQA);
  const start=await page.evaluate(()=>yellowAnnexQA.start());assert.equal(start.dressing,2);assert(start.exhibitCount>=12);
  await page.screenshot({path:resolve(out,'arrival.png')});
  const exhibit=await page.evaluate(()=>yellowAnnexQA.exhibit());assert.equal(exhibit.archive,151);
  await page.screenshot({path:resolve(out,'mirror-exhibit.png')});
- const result=await page.evaluate(()=>yellowAnnexQA.play());assert.deepEqual(errors,[]);
+ const result=await page.evaluate(()=>yellowAnnexQA.play());assert.deepEqual(errors,[]);assert.deepEqual(oldArt,[],'legacy imagery was requested');
  console.log(JSON.stringify({browser:browser.version(),...start,...exhibit,...result},null,2));
 }finally{await browser?.close();server.close();}

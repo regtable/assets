@@ -1,3 +1,4 @@
+import {geodesicImage,geodesicPrompt} from './annex-geodesic-art.mjs';
 const KEYS=['genre','vocal','instrument','style','production_level','wildcard','sound_vibe','lyrical_vibe'];
 const catalogRoot=new URL('./maze-mirror-art/',import.meta.url);
 const safeImage=s=>typeof s==='string'&&s.length<350000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
@@ -32,6 +33,7 @@ export function chooseExhibitWalls(layout,wallSlots,max=16){
  return slots;
 }
 export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
+ const artwork=new Map();
  const frames=[],pane=new T.PlaneGeometry(1,1),box=new T.BoxGeometry(1,1,1),loader=new T.TextureLoader(),saved=new Map(),generatedPictures=new Map();
  let pack=null,active=false,destroyed=false,picked=null,provider=null,song=null,picture=null,played=false,down=null,seedOffset=0;
  const dialog=doc.createElement('dialog');dialog.setAttribute('aria-label','Mirror exhibit');
@@ -47,8 +49,12 @@ export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
   b.style.cssText=primary?'min-height:66px;padding:9px 7px;background:#4b352e;color:#fff1d7;border:2px solid #ae9364;border-radius:3px 9px 9px 3px;box-shadow:inset 4px 0 0 #22171177;font:700 15px Georgia,serif':'padding:.34em .55em;background:#352824;color:#f8e4bd;border:1px solid #ae9364;border-radius:4px;font:14px system-ui';
   b.onclick=fn;(primary?actions:utility).append(b);buttons[key]=b;return b;}
  const frameM=new T.MeshStandardMaterial({color:0x7a521d,metalness:.35,roughness:.51}),matte=new T.MeshBasicMaterial({color:0x160f0a});
- const blank=(()=>{const c=doc.createElement('canvas');c.width=384;c.height=224;const g=c.getContext('2d');g.fillStyle='#1c130b';g.fillRect(0,0,384,224);g.strokeStyle='#9e7635';g.lineWidth=4;g.strokeRect(9,9,366,206);g.fillStyle='#e0b979';g.textAlign='center';g.font='35px Georgia';g.fillText('LATENT MIRROR',192,108);g.font='16px Georgia';g.fillText('SELECT EXHIBIT',192,145);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
- const showPicture=r=>generatedPictures.get(r.id)??r.image;
+ const blank=(()=>{const c=doc.createElement('canvas');c.width=384;c.height=224;const g=c.getContext('2d');g.fillStyle='#1c130b';g.fillRect(0,0,384,224);g.strokeStyle='#9e7635';g.lineWidth=4;g.strokeRect(9,9,366,206);g.fillStyle='#e0b979';g.textAlign='center';g.font='35px Georgia';g.fillText('GEODESIC PRINTS',192,108);g.font='16px Georgia';g.fillText('SELECT EXHIBIT',192,145);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
+ const showPicture=r=>{
+  if(generatedPictures.has(r.id))return generatedPictures.get(r.id);
+  if(!artwork.has(r.id))artwork.set(r.id,geodesicImage('exhibit:'+r.id));
+  return artwork.get(r.id);
+ };
  function setMap(frame,map){
   frame.material.map=map;frame.material.needsUpdate=true;
   if(frame.mesh.material!==frame.material){frame.mesh.material.map=map;frame.mesh.material.needsUpdate=true;}
@@ -68,7 +74,7 @@ export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
   return (seedOffset+j*stride)%size;
  }
  function setPack(raw){
-  const next=verifyMirrorPack(raw);stopSound();picture?.abort();picture=null;saved.clear();generatedPictures.clear();pack=next;
+  const next=verifyMirrorPack(raw);stopSound();picture?.abort();picture=null;saved.clear();generatedPictures.clear();artwork.clear();pack=next;
   frames.forEach((f,j)=>{f.index=frameIndex(j,pack.records.length);void display(f);});render();
  }
  function mount(slots,seed){
@@ -89,13 +95,13 @@ export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
  }
  function render(){
   const f=frames[picked],r=f&&recordFor(f);
-  heading.textContent=r?.title||'Latent Mirror exhibits';
-  if(r){preview.hidden=false;preview.src=showPicture(r);preview.alt=r.title+' in the Mirror gallery';}
+  heading.textContent=r?.title||'Geodesic prints';
+  if(r){preview.hidden=false;preview.src=showPicture(r);preview.alt='Psychedelic geodesic print for '+r.title;}
   else{preview.removeAttribute('src');preview.hidden=true;}
   caption.textContent=r?.caption||(pack?'Choose an exhibit on a wall.':'The Sunset 76 archive is loading.');
-  buttons.picture.hidden=!r||!r.look;
+  buttons.picture.hidden=!r;
   buttons.picture.disabled=!!picture||typeof mirror?.generateImage!=='function';
-  buttons.copyPicture.hidden=!r?.look;
+  buttons.copyPicture.hidden=!r;
   buttons.song.hidden=!r;buttons.song.disabled=!!song||typeof audiobook?.generateSong!=='function'||typeof audiobook?.play!=='function';
   buttons.song.textContent=r&&saved.has(r.id)?'Play song':'Make a song';
   buttons.copy.hidden=!r;
@@ -113,12 +119,12 @@ export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
  function stopSound(){
   song?.abort();song=null;if(played){played=false;try{Promise.resolve(audiobook?.stop?.()).catch(()=>{});}catch{}}
  }
- const makePortraitPrompt=r=>'Portray this same fictional character, preserving the visual identity in this look schema. An independent image; no lettered labels or text. '+JSON.stringify(r.look);
+ const makePrintPrompt=r=>geodesicPrompt('exhibit:'+r.id);
  add('picture','Swap picture',async()=>{
-  const r=recordFor(frames[picked]);if(!r?.look||picture||!mirror?.generateImage)return;
+  const r=recordFor(frames[picked]);if(!r||picture||!mirror?.generateImage)return;
   const request=new AbortController();picture=request;status.textContent='Asking Flow for a new picture of '+r.title+'…';render();
   try{
-   const result=await mirror.generateImage({prompt:makePortraitPrompt(r),aspectRatio:r.look.aspectRatio||'3:2',signal:request.signal});
+   const result=await mirror.generateImage({prompt:makePrintPrompt(r),aspectRatio:'3:2',signal:request.signal});
    if(!active||request.signal.aborted||picture!==request)return;
    const url=typeof result==='string'?result:result?.imageUrl??result?.image;
    if(!safeImage(url)&&!(typeof url==='string'&&/^https:\/\//.test(url)&&url.length<2048))throw Error('No usable image returned.');
@@ -147,7 +153,7 @@ export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
   }catch(e){if(!request.signal.aborted)status.textContent=e?.message||'Song unavailable.';}
   finally{if(song===request){song=null;render();}}
  });
- add('copyPicture','Copy image prompt',async()=>{const r=recordFor(frames[picked]);if(!r?.look)return;try{await doc.defaultView.navigator.clipboard.writeText(makePortraitPrompt(r));status.textContent='Image prompt copied.';}catch{status.textContent='Clipboard unavailable.';}});
+ add('copyPicture','Copy image prompt',async()=>{const r=recordFor(frames[picked]);if(!r)return;try{await doc.defaultView.navigator.clipboard.writeText(makePrintPrompt(r));status.textContent='Image prompt copied.';}catch{status.textContent='Clipboard unavailable.';}});
  add('copy','Copy SSAVB',async()=>{const r=recordFor(frames[picked]);if(!r)return;try{await doc.defaultView.navigator.clipboard.writeText(r.sound);status.textContent='SSAVB copied.';}catch{status.textContent='Clipboard unavailable.';}});
  add('stop','Stop song',()=>{stopSound();status.textContent='Stopped.';render();});
  add('close','Close',()=>dialog.close());
@@ -176,6 +182,6 @@ export function createMazeExhibits({T,doc,camera,canvas,room,audiobook,mirror}){
    }catch{if(active&&!request.signal.aborted){caption.textContent='The public exhibit archive could not load. Leave the maze, then try again.';}}finally{if(provider===request)provider=null;}
   },
   deactivate(){active=false;down=null;provider?.abort();provider=null;picture?.abort();picture=null;stopSound();if(dialog.open)dialog.close();},
-  dispose(){this.deactivate();destroyed=true;for(const [e,f] of events)canvas?.removeEventListener(e,f);for(const f of frames){restoreFrame(f);f.material.dispose();f.root.removeFromParent();}frames.length=0;pane.dispose();box.dispose();frameM.dispose();matte.dispose();blank.dispose();dialog.remove();pack=null;saved.clear();generatedPictures.clear();}
+  dispose(){this.deactivate();destroyed=true;for(const [e,f] of events)canvas?.removeEventListener(e,f);for(const f of frames){restoreFrame(f);f.material.dispose();f.root.removeFromParent();}frames.length=0;pane.dispose();box.dispose();frameM.dispose();matte.dispose();blank.dispose();dialog.remove();pack=null;saved.clear();generatedPictures.clear();artwork.clear();}
  };
 }

@@ -53,7 +53,9 @@ async function exhibit(){
  for(const type of ['pointerdown','pointerup'])renderer.domElement.dispatchEvent(new PointerEvent(type,{pointerId:1,isPrimary:true,button:0,clientX:rect.left+(v.x+1)*rect.width/2,clientY:rect.top+(1-v.y)*rect.height/2}));
  const modal=document.querySelector('dialog[aria-label="Mirror exhibit"]');
  await wait(()=>modal.open&&!modal.querySelector('img').hidden,'catalogue failed to populate the exhibit');
+ await wait(()=>modal.querySelector('img').naturalWidth===552&&frame.children.at(-1).material.map?.image?.width===552,'geodesic art did not decode in both the frame and modal');
  const name=modal.querySelector('h2').textContent;
+ ok(modal.querySelector('img').getAttribute('src').startsWith('data:image/svg+xml'), 'old portrait loaded in the Annex');
  ok(getComputedStyle(modal.querySelector('.annex-mirror-choices')).gridTemplateColumns.split(' ').length===2,'modal choice grid must have two columns');
  const choose=s=>[...modal.querySelectorAll('button')].find(b=>b.textContent===s);
  const next=name;ok(!choose('Change picture'),'archive cycling must not be exposed');
@@ -62,8 +64,8 @@ async function exhibit(){
  ok(rec,'selected picture is not from the real export');
  choose('Swap picture').click();
  await wait(()=>events.some(e=>e[0]==='generateImage'),'image bridge not called');
- const details=events.find(e=>e[0]==='generateImage')[1];ok(details.prompt.endsWith(JSON.stringify(rec.look)),'wrong character look sent to image bridge');
- await wait(()=>modal.querySelector('img').getAttribute('src').startsWith('data:'),'generated picture did not replace original in modal');
+ const details=events.find(e=>e[0]==='generateImage')[1];ok(details.prompt.includes('psychedelic geodesic')&&details.prompt.includes('No people')&&details.aspectRatio==='3:2','wrong geodesic print prompt');
+ await wait(()=>modal.querySelector('img').getAttribute('src').startsWith('data:image/png'),'generated picture did not replace original in modal');
  ok(modal.querySelector('h2').textContent===name,'swap changed the subject');
  await wait(()=>frame.children.at(-1).material.map?.image?.width===32,'new picture not displayed in the frame');
  choose('Make a song').click();
