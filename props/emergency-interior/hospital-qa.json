@@ -1,0 +1,35 @@
+{
+  "roomTypes": {
+    "triage": 3,
+    "healing": 3,
+    "operating": 2
+  },
+  "meshes": 80,
+  "primitiveDraws": 80,
+  "triangles": 170672,
+  "fileBytes": 6727468,
+  "allDoorClips": 8,
+  "walkableTreads": 36,
+  "pathChecks": 19,
+  "notes": "GLTFLoader, AnimationMixer, raycasts and layout sphere-clearance grid. Flow host behavior not tested.",
+  "splitExports": {
+    "hospital-ground.glb": {
+      "root": "Hospital_Ground",
+      "meshes": 35,
+      "triangles": 83648,
+      "doorClips": 3
+    },
+    "hospital-upper.glb": {
+      "root": "Hospital_Upper",
+      "meshes": 42,
+      "triangles": 75820,
+      "doorClips": 5
+    },
+    "hospital-stairs.glb": {
+      "root": "Hospital_Stairs",
+      "meshes": 3,
+      "triangles": 11204,
+      "doorClips": 0
+    }
+  }
+}
