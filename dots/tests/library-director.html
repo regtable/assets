@@ -4,7 +4,7 @@
 <script type="module">
 import * as T from 'three';
 import {GLTFLoader} from '/three/examples/jsm/loaders/GLTFLoader.js';
-import {createDotsDome} from '/dots/dome-runtime.mjs';
+import {createDotsDome,createDomeCollision} from '/dots/dome-runtime.mjs';
 const scene=new T.Scene();
 scene.background=new T.Color(0x151b24);
 scene.add(new T.HemisphereLight(0xddddde,0x3d3924,2));
@@ -71,5 +71,61 @@ async function run(){
  ok(!document.querySelector('[data-dome-shows]')&&!document.querySelector('dialog[aria-label="Choose an audiobook"]'),'director and cached dialog removed');
  renderer.dispose();return {coldMs:Math.round(cold),warmMs:Math.round(warm),exactPose:true,arrivalLocalY:height-12.02,plateCount:3,firstStairCollisionSamples:25};
 }
-window.libraryDirectorQA={prepareRail,run};
+async function stairs(){
+ await nearRail();
+ const shell=dome.group.children.find(child=>child!==get('Dome inner rail selection plates')&&child.visible&&child.scale.x===.8);
+ ok(shell,'physical dome shell found');
+ const data=await (await fetch('/dots/collisions.json')).json();
+ const physical=createDomeCollision(T,data,shell.scale.x,shell.position);
+ const origin=dome.group.position, radius=.35, tau=2*Math.PI;
+ const counts=[],hiddenHits=[];let restored=0,rails=0,wrapTransitions=0;
+ const pose=(a,r,y)=>new T.Vector3(origin.x+Math.cos(a)*r,origin.y+y,origin.z+Math.sin(a)*r);
+ const ring=new T.Vector3(-15.8,18.891543,-65);
+ function advance(next){player.copy(next);camera.position.copy(next);step();}
+ function blocked(next,current){const intended=next.clone(),hit=dome.checkCollision(next,current,radius);return hit||next.distanceTo(intended)>1e-6;}
+ async function enter(){
+  player.copy(ring);camera.position.copy(ring);step();
+  ok(dome.handleClick(plate('infinite-bookshelves').children[1]),'library rail plate click');
+  button('Enter Infinite Bookshelves').click();
+  await waitFor(()=>!shell.visible&&button('Exit'),'library arrival',35000,true);
+ }
+ for(let wing=0;wing<3;wing++){
+  await enter();
+  const start=wing*tau/3;
+  let samples=0,shellHits=0,blockedMoves=0,first=null;
+  const movement=(a,r)=>{
+   const current=camera.position.clone(),target=pose(a,r,current.y-origin.y);
+   target.y=dome.surface(target,current.y-2)+2;
+   const intended=target.clone(),hit=blocked(target,current);
+   if(hit){blockedMoves++;first??={degrees:Math.round((a-start)*180/Math.PI),height:+(intended.y-origin.y-2).toFixed(2)};}
+   if(physical.checkCollision(intended,current,radius,origin)){shellHits++;if(!hiddenHits[wing])hiddenHits[wing]=intended.clone();}
+   // Advance to the intended position after observing a rejection so the old
+   // release yields a complete map rather than stopping at the first pinch.
+   advance(intended);if(camera.position.y<intended.y-10)wrapTransitions++;samples++;
+  };
+  if(wing!==0){const current=pose(start,1.6,4.871543+2);advance(current);}
+  for(let r=1.8;r<=10.101;r+=.1)movement(start,r);
+  for(let k=1;k<=360;k++){
+   const a=start+k*tau/288;
+   movement(a,10.06+.18*Math.sin(k/11));
+   if(k===30){
+    const current=camera.position.clone();
+    const inner=pose(a,8.7,current.y-origin.y),outer=pose(a,11.24,current.y-origin.y);
+    if(blocked(inner,current)&&blocked(outer,current))rails++;
+   }
+  }
+  for(let k=359;k>=0;k--)movement(start+k*tau/288,10.1);
+  for(let r=10;r>=8.4;r-=.1)movement(start,r);
+  counts.push({wing:wing+1,samples,shellHits,blockedMoves,first});
+  button('Exit').click();
+  await waitFor(()=>shell.visible&&get('Dome inner rail selection plates').visible,'woodland and shell restored',18000,true);
+  ok(camera.position.distanceTo(ring)<1e-8,'return pose restored');
+  if(hiddenHits[wing]&&dome.checkCollision(hiddenHits[wing].clone(),hiddenHits[wing],radius))restored++;
+ }
+ const probe=hiddenHits.find(Boolean);
+ physical.dispose();dome.dispose();
+ ok(!probe||!dome.checkCollision(probe.clone(),probe,radius),'dome teardown clears collision');
+ return {counts,restored,rails,wrapTransitions};
+}
+window.libraryDirectorQA={prepareRail,run,stairs};
 </script>

@@ -43,7 +43,7 @@ export function createDomeCollision(THREE,data,scale,offset) {
 export function createDotsDome({audiobook,THREE,GLTFLoader,renderer,camera,scene}) {
   const group=new THREE.Group();group.name='DotsDome_DiscoRoof';
   group.position.set(-20,12.02,-65);
-  let state='loading',model=null,collision=null,mixer=null;
+  let state='loading',model=null,collision=null,mixer=null,shellActive=true;
   const abort=new AbortController();
   function release(root){
     const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -51,7 +51,7 @@ export function createDotsDome({audiobook,THREE,GLTFLoader,renderer,camera,scene
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());
   }
   const holograms=createInteriorHolograms({THREE,scene:group});
-  const interior=createDomeShows({audiobook,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{if(model)model.visible=visible;}});
+  const interior=createDomeShows({audiobook,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{shellActive=visible;if(model)model.visible=visible;}});
   const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
   let retryAt=0;
   function loadShell(){state='loading';return Promise.allSettled([
@@ -64,7 +64,7 @@ export function createDotsDome({audiobook,THREE,GLTFLoader,renderer,camera,scene
     model=gltf.scene;
     const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),scale=.8;
     const offset=new THREE.Vector3(-center.x*scale,-box.min.y*scale,-center.z*scale);
-    model.scale.setScalar(scale);model.position.copy(offset);
+    model.scale.setScalar(scale);model.position.copy(offset);model.visible=shellActive;
     collision=createDomeCollision(THREE,results[1].value,scale,offset);
     if(gltf.animations.length){mixer=new THREE.AnimationMixer(model);gltf.animations.forEach(clip=>mixer.clipAction(clip).play());}
     group.add(model);state='ready';
@@ -74,7 +74,14 @@ export function createDotsDome({audiobook,THREE,GLTFLoader,renderer,camera,scene
     update(delta,player){if(state==='error'&&Date.now()>=retryAt)void loadShell();mixer?.update(delta);if(state==='ready')interior.update(delta,player);holograms.update(delta);},
     surface(pos,feet){return interior.surface(pos,feet);},
     handleClick(object){return state==='ready'&&interior.handleClick(object);},
-    checkCollision(next,current,radius){if(state==='ready')interior.slideMovement(next,current,radius);return state==='ready'&&(interior.checkCollision(next,current,radius)||collision.checkCollision(next,current,radius,group.position));},
+    checkCollision(next,current,radius){
+      if(state!=='ready')return false;
+      interior.slideMovement(next,current,radius);
+      // Switch the shell mesh and its collision together. The active show
+      // owns movement until its exit transition restores the physical dome.
+      return interior.checkCollision(next,current,radius)
+        || (shellActive&&collision.checkCollision(next,current,radius,group.position));
+    },
     dispose(){if(state==='disposed')return;state='disposed';interior.dispose();holograms.dispose();abort.abort();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);release(model);model=null;}collision?.dispose();group.removeFromParent();group.clear();}
   };
 }

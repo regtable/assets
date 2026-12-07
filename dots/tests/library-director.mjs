@@ -27,8 +27,19 @@ try{
  });
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin);await page.waitForFunction(()=>!!window.libraryDirectorQA);
+ if(process.env.DOME_STAIRS_QA){
+  const result=await page.evaluate(()=>libraryDirectorQA.stairs());
+  console.log(JSON.stringify(result,null,2));assert.deepEqual(errors,[]);
+  if(process.env.DOME_STAIRS_QA!=='measure'){
+   assert.equal(result.counts.length,3);
+   assert.ok(result.counts.every(x=>x.samples>=800&&x.blockedMoves===0),JSON.stringify(result));
+   assert.ok(result.counts.some(x=>x.shellHits>0)&&result.restored>0);
+   assert.equal(result.rails,3);assert.equal(result.wrapTransitions,3);
+  }
+ }else{
  const artwork=await page.evaluate(()=>libraryDirectorQA.prepareRail());
  await page.screenshot({path:resolve(out,'rail-in-dome.png')});
  const result=await page.evaluate(()=>libraryDirectorQA.run());assert.deepEqual(errors,[]);
  console.log(JSON.stringify({browser:browser.version(),artwork,...result},null,2));
+ }
 }finally{await browser?.close();server.close();}
