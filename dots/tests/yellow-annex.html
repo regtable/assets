@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yellow Annex QA</title>
+<style>body{margin:0;background:#120e08}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from '/three/examples/jsm/loaders/GLTFLoader.js';
+import {createDotsDome} from '../dome-runtime.mjs';
+import {makeLayout,center,TOP} from '../shows/yellow-maze-layout.mjs';
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(65,innerWidth/innerHeight,.045,90);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(camera);
+camera.position.set(-20,14.02,-54.5);
+const dome=createDotsDome({THREE:T,GLTFLoader,renderer,camera,scene});scene.add(dome.group);
+const button=s=>[...document.querySelectorAll('button')].find(x=>x.textContent===s);
+const get=s=>dome.group.getObjectByName(s);
+const ok=(v,s)=>{if(!v)throw Error(s);};
+function step(draw=false){dome.update(1/60,camera.position);scene.updateMatrixWorld(true);if(draw)renderer.render(scene,camera);}
+async function wait(f,label,limit=31e3){const till=performance.now()+limit;while(performance.now()<till){step();if(f())return;await new Promise(r=>setTimeout(r,8));}throw Error(label);}
+async function start(){
+ await dome.ready;ok(dome.status==='ready','model load failed');
+ await wait(()=>get('Dome inner rail selection plates')?.children.length===4,'expected four rail plates');
+ camera.position.z=-55.6;step();
+ camera.position.set(-15.8,18.891543,-65);camera.lookAt(-20,18,-67);
+ const saved=camera.position.clone(),quat=camera.quaternion.clone();
+ await wait(()=>dome.surface(camera.position,camera.position.y-2)!=null,'woodland floor');
+ const plate=get('Dome inner rail selection plates').children.find(o=>o.userData.domeInterior==='yellow-annex');
+ ok(dome.handleClick(plate.children[1]),'entry plate did not open');
+ button('Enter Sunset 76 · Yellow Annex').click();
+ await wait(()=>get('Yellow Annex moving room')?.visible&&button('Exit')&&Math.abs(camera.position.x+20)<1e-6&&Math.abs(camera.position.y-(12.02+TOP+.025+2))<1e-6,'maze not active');
+ const fixed=camera.position.clone(),room=get('Yellow Annex moving room');
+ const original=room.position.clone();
+ ok(Math.abs(dome.surface(fixed,fixed.y-2)-(fixed.y-2))<1e-8,'upper floor mismatch');
+ const shell=dome.group.children.find(o=>o.scale.x===.8);ok(shell&&!shell.visible,'shell collision owner did not hand over');
+ step(true);
+ window.annex={fixed,room,saved,quat,original};
+ return {fixed:fixed.toArray(),batches:room.children.filter(o=>o.isInstancedMesh).length,dressing:room.children.filter(o=>o.isGroup).length,triangles:renderer.info.render.triangles,draws:renderer.info.render.calls};
+}
+async function play(){
+ const {fixed,room,saved,quat,original}=window.annex;
+ const layout=makeLayout();
+ let i=layout.start,dead=0,moves=0;
+ const motion=(dx,dz,n)=>{
+  for(let j=0;j<n;j++){
+   const next=fixed.clone().add(new T.Vector3(dx/n,0,dz/n));
+   ok(!dome.checkCollision(next,fixed,.36),'host should accept stationary player');
+   ok(next.distanceTo(fixed)<1e-8,'maze moved the actual host camera');
+   camera.position.copy(next);step();
+   ok(camera.position.distanceTo(fixed)<1e-8,'camera wandered away from centre');
+   moves++;
+  }
+ };
+ // Confirm ordinary Flow displacement is converted to exact room motion.
+ while(i!==layout.finish){
+  const next=layout.neighbors(i).find(k=>layout.distance[k]<layout.distance[i]);ok(next!=null,'route reached a dead end');
+  const [x,z]=center(i),[xx,zz]=center(next);motion(xx-x,zz-z,70);
+  ok(Math.hypot(room.position.x+xx,room.position.z+zz)<.00001,'virtual path offset wrong at '+next);
+  i=next;dead++;
+ }
+ ok(dead===layout.distance[layout.start]&&dead>0&&!room.position.equals(original),'maze did not move through solution');
+ ok([...document.querySelectorAll('div')].some(e=>e.textContent==='Room 76 · found'),'goal did not trigger');
+ step(true);
+ const midpoint=room.position.clone(),pivot=room.parent;
+ document.querySelector('[aria-label="Turn room left"]').click();for(let j=0;j<96;j++)step();
+ ok(Math.abs(pivot.rotation.y-Math.PI/2)<.003&&room.position.equals(midpoint)&&camera.position.distanceTo(fixed)<1e-8,'turn did not move the room around the centre');
+ button('Shuffle halls').click();step();
+ ok(room.position.length()<1e-6&&camera.position.distanceTo(fixed)<1e-8,'shuffle did not reset virtual route');
+ button('Exit').click();await wait(()=>get('Dome inner rail selection plates').visible,'return did not restore original dome');
+ ok(camera.position.distanceTo(saved)<1e-8&&1-Math.abs(camera.quaternion.dot(quat))<1e-9,'restored wrong return pose');
+ ok(dome.group.children.some(o=>o.scale.x===.8&&o.visible),'dome shell did not return');
+ dome.dispose();renderer.dispose();ok(!document.querySelector('[aria-label="Move the Yellow Annex"]'),'controls leaked after teardown');
+ return {moves,passages:dead,turn:true,shuffle:true,returned:true};
+}
+window.yellowAnnexQA={start,play};
+</script></html>

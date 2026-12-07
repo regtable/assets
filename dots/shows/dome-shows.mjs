@@ -3,7 +3,7 @@ import {observingSites} from './observing-sites.mjs';
 import {createVideoDome} from './video360.mjs';
 export function validateManifest(m){
  if(m?.schemaVersion!==1||!Array.isArray(m.interiors))throw Error('Unsupported dome manifest');
- const ids=new Set();for(const d of m.interiors){if(!d.id||ids.has(d.id))throw Error('Duplicate/missing dome interior id');ids.add(d.id);if(!['gltf','planetarium','video360','library'].includes(d.type))throw Error('Unknown dome interior type');if(d.enabled&&d.type==='gltf'&&(!d.glb||!d.collisions))throw Error('GLB interior needs geometry and collisions');}
+ const ids=new Set();for(const d of m.interiors){if(!d.id||ids.has(d.id))throw Error('Duplicate/missing dome interior id');ids.add(d.id);if(!['gltf','planetarium','video360','library','maze'].includes(d.type))throw Error('Unknown dome interior type');if(d.enabled&&d.type==='gltf'&&(!d.glb||!d.collisions))throw Error('GLB interior needs geometry and collisions');}
  if(!m.interiors.some(d=>d.id===m.defaultInterior&&d.enabled))throw Error('Default interior must be enabled');
  if(!Number.isFinite(m.observer?.latitude)||Math.abs(m.observer.latitude)>90||!Number.isFinite(m.observer?.longitude)||Math.abs(m.observer.longitude)>180)throw Error('Invalid observing location');return m;
 }
@@ -44,7 +44,8 @@ export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,hologr
    const angle=-Math.PI/2+(i-(all.length-1)/2)*.48,r=3.56;
    const plate=new THREE.Group();plate.position.set(Math.cos(angle)*r,6.12,Math.sin(angle)*r);plate.rotation.y=Math.atan2(Math.cos(angle),Math.sin(angle));
    const c=doc.createElement('canvas');c.width=768;c.height=440;const x=c.getContext('2d');x.fillStyle='#071723';x.fillRect(0,0,768,440);
-   if(d.type==='planetarium'){for(let j=0;j<90;j++){x.fillStyle='#c6eaff';x.beginPath();x.arc((j*137)%768,(j*79)%320,1+j%3,0,Math.PI*2);x.fill();}x.fillStyle='#f5ce68';x.beginPath();x.arc(290,160,68,0,Math.PI*2);x.fill();x.fillStyle='#c8deea';x.beginPath();x.arc(490,200,42,0,Math.PI*2);x.fill();}
+   if(d.type==='maze'){x.fillStyle='#c8aa64';x.fillRect(0,0,768,335);x.fillStyle='#20180f';x.fillRect(94,37,580,246);x.fillStyle='#a78542';for(let row=0;row<6;row++)for(let col=0;col<11;col++){if((row*11+col*7)%8>3)x.fillRect(120+col*48,58+row*34,34,8);}}
+   else if(d.type==='planetarium'){for(let j=0;j<90;j++){x.fillStyle='#c6eaff';x.beginPath();x.arc((j*137)%768,(j*79)%320,1+j%3,0,Math.PI*2);x.fill();}x.fillStyle='#f5ce68';x.beginPath();x.arc(290,160,68,0,Math.PI*2);x.fill();x.fillStyle='#c8deea';x.beginPath();x.arc(490,200,42,0,Math.PI*2);x.fill();}
    else if(d.type==='library'){for(let row=0;row<3;row++){for(let j=0;j<30;j++){x.fillStyle=['#7c3840','#36564a','#ad8650','#475475'][(j+row)%4];x.fillRect(12+j*25,30+row*100,20,74);}x.fillStyle='#a17946';x.fillRect(0,105+row*100,768,9);}}
    else {x.fillStyle='#163e2e';x.fillRect(0,0,768,330);for(let j=0;j<12;j++){x.fillStyle='#634529';x.fillRect(j*70,95,17,240);x.fillStyle=j%2?'#4c8950':'#2b673d';x.beginPath();x.arc(j*70+10,80+j%3*25,65,0,Math.PI*2);x.fill();}}
    x.fillStyle='#07111d';x.fillRect(0,335,768,105);x.fillStyle='#f5dda0';x.font='bold 38px sans-serif';x.textAlign='center';x.fillText(d.title,384,401);
@@ -73,8 +74,8 @@ export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,hologr
  async function ensureShow(def){
   if(showLoads.has(def.id))return showLoads.get(def.id);if(shows.has(def.id))return shows.get(def.id);
   const ready=(async()=>{
-   const factory=def.type==='library'?(await import('./infinite-bookshelves.mjs')).createLibrary:def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
-   const p=await factory({audiobook,THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true)});
+   const factory=def.type==='maze'?(await import('./yellow-maze.mjs')).createYellowMaze:def.type==='library'?(await import('./infinite-bookshelves.mjs')).createLibrary:def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
+   const p=await factory({audiobook,THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true),refreshVisuals:(root,update)=>{holograms.forget(root);update();holograms.snap(root,true);}});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;
@@ -141,7 +142,12 @@ export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,hologr
     if(pending.preview&&nextShow?.group.visible)nextShow.update(delta);
     pending.time-=delta;
     if(pending.time<=0){
-     const arrival=pending,outgoing=shows.get(selected);pending=null;selected=arrival.id;mode=arrival.mode;preview=arrival.preview;
+     const arrival=pending,outgoing=shows.get(selected);
+     // The Annex pins the camera at the centre tree. Do not leave fading
+     // woodland geometry over that eye position, or maze walls at the return rail.
+     if(definition(arrival.id)?.type==='maze')rooms.get(selected)?.hideImmediately?.();
+     if(outgoing&&definition(selected)?.type==='maze')holograms.snap(outgoing.group,false);
+     pending=null;selected=arrival.id;mode=arrival.mode;preview=arrival.preview;
      if(outgoing&&outgoing!==nextShow)outgoing.deactivate?.();
      if(arrival.restore&&returnPose&&camera){
       camera.position.copy(returnPose.position);camera.quaternion.copy(returnPose.quaternion);
@@ -172,7 +178,7 @@ export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,hologr
    return null;
   },
   checkCollision(next,current,radius){return shows.get(selected)?.checkCollision?.(next,current,radius,group)??rooms.get(selected)?.checkCollision(next,current,radius)??false;},
-  slideMovement(next,current,radius){const show=shows.get(selected);if(show?.checkCollision){if(show.checkCollision(next,current,radius,group)){const x=next.x;next.x=current.x;if(show.checkCollision(next,current,radius,group)){next.x=x;next.z=current.z;if(show.checkCollision(next,current,radius,group)){next.x=current.x;next.z=current.z;}}}}else rooms.get(selected)?.slideMovement(next,current,radius);},
+  slideMovement(next,current,radius){const show=inside?shows.get(selected):null;if(show?.slideMovement){show.slideMovement(next,current,radius,group);return;}if(show?.checkCollision){if(show.checkCollision(next,current,radius,group)){const x=next.x;next.x=current.x;if(show.checkCollision(next,current,radius,group)){next.x=x;next.z=current.z;if(show.checkCollision(next,current,radius,group)){next.x=current.x;next.z=current.z;}}}}else rooms.get(selected)?.slideMovement(next,current,radius);},
   dispose(){if(disposed)return;disposed=true;selectionTicket++;abort.abort();for(const room of rooms.values())room.dispose();rooms.clear();for(const show of shows.values()){holograms.forget(show.group);show.dispose();show.group.removeFromParent();release(show.group);}shows.clear();hud.remove();host.remove();consoleRoot.removeFromParent();release(consoleRoot);onShellVisible?.(true);}
  };
 }

@@ -116,6 +116,7 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
  return {
   get inside(){return inside;},get prepared(){return prepared;},prepare:async()=>{if(loading){while(loading&&!disposed)await new Promise(resolve=>setTimeout(resolve,16));}else await load();},
   get active(){return inside&&isSelected()&&prepared&&!!model;},
+   hideImmediately(){if(model){if(holograms)holograms.snap(model,false);else model.visible=false;}},
   update(player){
    if(disposed||!player)return;local.copy(player).sub(group.position);
    // First position supports a saved spawn inside; proximity outside never mounts it.
@@ -234,6 +235,7 @@ export function createInteriorHolograms({THREE,scene,random=Math.random}) {
  }
  return {
   register,show(root){target(root,1);},hide(root){target(root,0);},forget,
+  snap(root,visible){if(disposed)return;const r=register(root),value=visible?1:0;r.target=value;for(const e of r.entries)e.uniform.value=value;root.visible=visible;active.delete(r);},
   isHidden(root){return !root.visible;},
   update(delta){
    if(disposed)return;const dt=Math.min(Math.max(delta,0),.1);
