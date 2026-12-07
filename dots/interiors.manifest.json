@@ -56,10 +56,10 @@
       "id": "yellow-annex",
       "type": "maze",
       "title": "Sunset 76 · Yellow Annex",
-      "description": "A yellow procedural corridor maze that moves around you. Find Room 76 without leaving the centre mark.",
+      "description": "The hotel corridors shift and turn around you. Discover the Mirror exhibits and find Room 76.",
       "enabled": true,
       "boardImage": "boards/yellow-annex.svg"
     }
   ],
-  "runtimeUrl": "https://rawcdn.githack.com/regtable/assets/1239acaad09e429cf997fec740c4e70887ff8a68/dots/dome-runtime.mjs"
+  "runtimeUrl": "https://rawcdn.githack.com/regtable/assets/5f1b435be987009e4952b56a99080dcfcdb463e7/dots/dome-runtime.mjs"
 }
