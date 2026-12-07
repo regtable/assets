@@ -1,10 +1,10 @@
 import {createTrip} from './motion.mjs';
 import {createIncidentTrip} from './incident.mjs';
-const VEHICLE_BASE='https://raw.githubusercontent.com/regtable/assets/c5af355ee70c76fb8d2225f72b0dd4dba95152ac/retro-road/props/fire-appliances/';
+const VEHICLE_BASE='https://cdn.jsdelivr.net/gh/regtable/assets@e30d81c93de652c04df6342e1bdda24f092079a3/retro-road/props/fire-appliances/';
 export async function createFleet(group,loader){
  const models=await Promise.all(['pickup','pump'].map(async n=>(await loader.loadAsync(VEHICLE_BASE+n+'.glb')).scene));
  const xs=[-27.5,-20],queue=[],incidents=[],wheels=[],beacons=[],known=new Set();let active=-1,trip=null,elapsed=0,disposed=false,incident=null,announced=false;
- const siren=new Audio(VEHICLE_BASE+'weewoo.mp3');siren.loop=true;siren.muted=true;siren.volume=0;
+ const siren=new Audio('https://raw.githubusercontent.com/regtable/assets/c5af355ee70c76fb8d2225f72b0dd4dba95152ac/retro-road/props/fire-appliances/weewoo.mp3');siren.loop=true;siren.muted=true;siren.volume=0;
  const silence=()=>{siren.muted=true;siren.pause();siren.volume=0;};
  const emit=(phase,extra={})=>{if(incident)window.dispatchEvent(new CustomEvent('balloon-fire-status',{detail:{id:incident.id,phase,...extra}}));};
  const onVisibility=()=>{if(document.hidden)silence();};document.addEventListener('visibilitychange',onVisibility);
