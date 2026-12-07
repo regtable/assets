@@ -20,7 +20,7 @@
           -70.08000000000001
         ]
       },
-      "module": "https://cdn.jsdelivr.net/gh/regtable/assets@366e89b532b4b506437e03a3835c6877d7470418/retro-road/sunset-76/upper-rooms/rooms/room-06.mjs",
+      "module": "https://rawcdn.githack.com/regtable/assets/a25ad6d4926d193d6f01bae99311b31ced3d3bd7/retro-road/sunset-76/upper-rooms/rooms/room-06.mjs",
       "glb": "rooms/room-06.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6459.jpg",
       "colliders": [
@@ -148,7 +148,7 @@
           -70.08000000000001
         ]
       },
-      "module": "rooms/room-07.mjs",
+      "module": "https://rawcdn.githack.com/regtable/assets/a25ad6d4926d193d6f01bae99311b31ced3d3bd7/retro-road/sunset-76/upper-rooms/rooms/room-07.mjs",
       "glb": "rooms/room-07.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6462.jpg",
       "colliders": [
@@ -276,7 +276,7 @@
           -70.08000000000001
         ]
       },
-      "module": "rooms/room-08.mjs",
+      "module": "https://rawcdn.githack.com/regtable/assets/a25ad6d4926d193d6f01bae99311b31ced3d3bd7/retro-road/sunset-76/upper-rooms/rooms/room-08.mjs",
       "glb": "rooms/room-08.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6464.jpg",
       "colliders": [
@@ -404,7 +404,7 @@
           -38
         ]
       },
-      "module": "rooms/room-14.mjs",
+      "module": "https://rawcdn.githack.com/regtable/assets/a25ad6d4926d193d6f01bae99311b31ced3d3bd7/retro-road/sunset-76/upper-rooms/rooms/room-14.mjs",
       "glb": "rooms/room-14.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6475.jpg",
       "colliders": [
@@ -532,7 +532,7 @@
           -38
         ]
       },
-      "module": "rooms/room-15.mjs",
+      "module": "https://rawcdn.githack.com/regtable/assets/a25ad6d4926d193d6f01bae99311b31ced3d3bd7/retro-road/sunset-76/upper-rooms/rooms/room-15.mjs",
       "glb": "rooms/room-15.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6477.jpg",
       "colliders": [
@@ -660,7 +660,7 @@
           -38
         ]
       },
-      "module": "rooms/room-16.mjs",
+      "module": "https://rawcdn.githack.com/regtable/assets/a25ad6d4926d193d6f01bae99311b31ced3d3bd7/retro-road/sunset-76/upper-rooms/rooms/room-16.mjs",
       "glb": "rooms/room-16.glb",
       "eclipseImageUrl": "https://raw.githubusercontent.com/regtable/assets/79f1f6ddf034120059704560ecf5eeca3f9ba3c5/retro-road/sunset-76/upper-rooms/photos/IMGP6494.jpg",
       "colliders": [
