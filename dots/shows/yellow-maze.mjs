@@ -1,3 +1,4 @@
+import {createMazeExhibits,chooseExhibitWalls} from './maze-mirror-exhibits.mjs';
 import {N,CELL,OUT,TOP,THICK,makeLayout,center,cellAt,slide} from './yellow-maze-layout.mjs';
 
 const raw='https://raw.githubusercontent.com/regtable/assets/main/';
@@ -5,10 +6,12 @@ const textures={
  walnut:'walnut', gold:'gold-weave', terrazzo:'black-terrazzo', tracery:'gold-tracery',
  clock:'lobby-clock',checkin:'check-in',directory:'room-directory',poster:'sunset-poster',events:'daily-events'
 };
-export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,definition,onExit,refreshVisuals}){
+export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,definition,onExit,refreshVisuals,interactionElement,audiobook,mirror}){
  const group=new T.Group();group.name='Sunset 76 | Yellow Annex';
  const pivot=new T.Group();pivot.position.y=TOP;group.add(pivot);
  const room=new T.Group();room.name='Yellow Annex moving room';pivot.add(room);
+ const imageBridge=mirror??(audiobook?.generateImage?{generateImage:args=>audiobook.generateImage(args)}:undefined);
+ const exhibits=createMazeExhibits({T,doc,camera,canvas:interactionElement,room,audiobook,mirror:imageBridge});
  const controls=doc.createElement('div'),toolbar=doc.createElement('div'),info=doc.createElement('div');
  controls.style.cssText='display:grid;gap:7px';toolbar.setAttribute('aria-label','Move the Yellow Annex');
  toolbar.style.cssText='display:flex;flex-wrap:wrap;gap:3px;max-width:min(62vw,23rem);';
@@ -144,9 +147,11 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
     wallSlots.get(s.cell).push(s);
    }
   }
+  const exhibitSlots=chooseExhibitWalls(layout,wallSlots);
+  const marked=new Set(exhibitSlots.map(([,w])=>w));
   const trims=new T.Color();
   for(let i=0;i<N*N;i++){
-   const [cx,cz]=center(i),d=layout.distance[i],choices=wallSlots.get(i)??[],slot=choices[0],paths=layout.neighbors(i);
+   const [cx,cz]=center(i),d=layout.distance[i],choices=wallSlots.get(i)??[],slot=choices.find(w=>!marked.has(w)),paths=layout.neighbors(i);
    const c=i===layout.finish?finish:i===layout.start?welcome:carpet;
    block(terrazzo,cx,-.037,cz,CELL,.081,CELL);
    block(c,cx,.012,cz,1.49,.025,1.49,Math.PI/2*(i%2),trims.setScalar((.73+.26*layout.rng())).clone());
@@ -196,6 +201,7 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
    if(w){const a=[0,-Math.PI/2,Math.PI,Math.PI/2][w.side],nx=Math.sin(a),nz=Math.cos(a);
     phone.position.set((w.x0+w.x1)/2+nx*.18,1.28,(w.z0+w.z1)/2+nz*.18);phone.rotation.y=a;room.add(phone);}
   }
+  exhibits.mount(exhibitSlots,seed);
   for(const {geo,m,items} of parts.values()){
    const mesh=new T.InstancedMesh(geo,m,items.length);items.forEach(([matrix,col],i)=>{mesh.setMatrixAt(i,matrix);if(col)mesh.setColorAt(i,col);});mesh.computeBoundingSphere();room.add(mesh);
   }
@@ -232,7 +238,8 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
    else info.textContent=won?'Room 76 · found':'Brass clue: '+layout.distance[i]+' passages away.';}
  }
  build();
- return {group,controls,toolbar,activate(){active=true;reset(true);},deactivate(){active=false;pending=tap=null;},update,
+ return {group,controls,toolbar,activate(){active=true;reset(true);void exhibits.activate();},deactivate(){active=false;pending=tap=null;exhibits.deactivate();},
+  handleClick(object){return Number.isInteger(object?.userData?.mirrorExhibit)&&exhibits.open(object.userData.mirrorExhibit);},update,
   slideMovement(next,current,r){
    if(!active)return;
    const dx=next.x-current.x,dz=next.z-current.z;if(Math.hypot(dx,dz)>.00005)pending=[dx,dz];
@@ -242,7 +249,7 @@ export async function createYellowMaze({THREE:T,GLTFLoader,document:doc,camera,d
   checkCollision(){return false;},
   surface(){return group.localToWorld(anchor.set(0,floorHeight,0)).y;},
   getState(){return {x,z,yaw,seed,cell:cellAt(x,z),finish:layout.finish,won};},
-  dispose(){if(dead)return;dead=true;active=false;clearRoom();for(const m of props)m.traverse(o=>{if(o.isMesh){shared.add(o.geometry);for(const a of Array.isArray(o.material)?o.material:[o.material]){ownedMaterials.add(a);for(const v of Object.values(a))if(v?.isTexture)ownedMaps.add(v);}}});
+  dispose(){if(dead)return;dead=true;active=false;exhibits.dispose();clearRoom();for(const m of props)m.traverse(o=>{if(o.isMesh){shared.add(o.geometry);for(const a of Array.isArray(o.material)?o.material:[o.material]){ownedMaterials.add(a);for(const v of Object.values(a))if(v?.isTexture)ownedMaps.add(v);}}});
    for(const g of shared)g.dispose();for(const m of ownedMaterials)m.dispose();for(const t of ownedMaps)t.dispose();controls.remove();toolbar.remove();}
  };
 }

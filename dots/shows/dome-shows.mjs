@@ -7,7 +7,7 @@ export function validateManifest(m){
  if(!m.interiors.some(d=>d.id===m.defaultInterior&&d.enabled))throw Error('Default interior must be enabled');
  if(!Number.isFinite(m.observer?.latitude)||Math.abs(m.observer.latitude)>90||!Number.isFinite(m.observer?.longitude)||Math.abs(m.observer.longitude)>180)throw Error('Invalid observing location');return m;
 }
-export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland,warm,onShellVisible,document:doc=globalThis.document,base='https://raw.githubusercontent.com/regtable/assets/main/dots/'}){
+export function createDomeShows({audiobook,mirror,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland,warm,onShellVisible,document:doc=globalThis.document,base='https://raw.githubusercontent.com/regtable/assets/main/dots/'}){
  const fallback={schemaVersion:1,defaultInterior:'woodland',observer:{name:'Jodrell Bank',latitude:53.2353,longitude:-2.3054,heightMetres:80},interiors:[{id:'woodland',title:'Woodland retreat',type:'gltf',enabled:true,glb:'interior-one.glb',collisions:'interior-one-collisions.json'}]};
  const shows=new Map(),showLoads=new Map(),rooms=new Map();
  let manifest=fallback,manifestReady=false,selected='woodland',pending=null,disposed=false,inside=false,wasInside=false,selectionTicket=0,activeShowId=null;
@@ -75,7 +75,7 @@ export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,hologr
   if(showLoads.has(def.id))return showLoads.get(def.id);if(shows.has(def.id))return shows.get(def.id);
   const ready=(async()=>{
    const factory=def.type==='maze'?(await import('./yellow-maze.mjs')).createYellowMaze:def.type==='library'?(await import('./infinite-bookshelves.mjs')).createLibrary:def.type==='planetarium'?(await import('./planetarium.mjs')).createPlanetarium:createVideoDome;
-   const p=await factory({audiobook,THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true),refreshVisuals:(root,update)=>{holograms.forget(root);update();holograms.snap(root,true);}});
+   const p=await factory({audiobook,mirror,THREE,GLTFLoader,base,definition:def,observer:manifest.observer,signal:abort.signal,document:doc,camera,release,interactionElement:renderer?.domElement,onExit:()=>select(manifest.defaultInterior,true),refreshVisuals:(root,update)=>{holograms.forget(root);update();holograms.snap(root,true);}});
    if(disposed){release(p.group);p.dispose();return null;}
    shows.set(def.id,p);group.add(p.group);holograms.register(p.group);
    await warm({THREE,renderer,camera,scene,root:p.group,cancelled:()=>disposed});return disposed?null:p;
@@ -130,7 +130,7 @@ export function createDomeShows({audiobook,THREE,GLTFLoader,group,release,hologr
  drawChoices();makePlates();
  const ready=fetch(new URL('interiors.manifest.json',base),{signal:abort.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(async data=>{if(disposed)return;manifest=validateManifest(data);selected=manifest.defaultInterior;const def=definition(selected);if(selected!=='woodland'){if(def.type==='gltf')await ensureRoom(def);else await ensureShow(def);}drawChoices();makePlates();}).catch(error=>{if(!disposed){manifest=fallback;selected='woodland';drawChoices();message.textContent='Using woodland fallback; manifest unavailable.';}}).finally(()=>{manifestReady=true;});
  return {group:consoleRoot,ready,
-  handleClick(object){if(!inside||disposed)return false;for(let o=object;o&&o!==group;o=o.parent)if(o.userData?.isDomeSelector){if(doc.pointerLockElement)doc.exitPointerLock?.();if(selected===manifest.defaultInterior&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};const d=definition(o.userData.domeInterior);if(d)openChoice(d);else{drawChoices();panel.style.display='block';}return true;}return false;},
+  handleClick(object){if(!inside||disposed)return false;if(shows.get(selected)?.handleClick?.(object))return true;for(let o=object;o&&o!==group;o=o.parent)if(o.userData?.isDomeSelector){if(doc.pointerLockElement)doc.exitPointerLock?.();if(selected===manifest.defaultInterior&&camera)returnPose={position:camera.position.clone(),quaternion:camera.quaternion.clone()};const d=definition(o.userData.domeInterior);if(d)openChoice(d);else{drawChoices();panel.style.display='block';}return true;}return false;},
   update(delta,player){
    if(disposed||!manifestReady)return;for(const room of rooms.values())room.update(player);inside=woodland.inside;consoleRoot.visible=inside&&selected===manifest.defaultInterior&&!pending;
    if(wasInside&&!inside){selectionTicket++;pending=null;returnPose=null;floorBridge=null;guideRequest=null;guideWritten=false;panel.style.display='none';for(const show of shows.values()){holograms.hide(show.group);show.deactivate?.();}selected=manifest.defaultInterior;}

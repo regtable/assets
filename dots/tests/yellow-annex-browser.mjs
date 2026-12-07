@@ -11,7 +11,7 @@ const fallback=resolve(process.env.DOME_ASSET_ROOT||dots);
 const three=process.env.DOME_THREE_ROOT||resolve(dirname(req.resolve('three')),'..');
 const prop=resolve(process.env.MAZE_PROP_ROOT||dots);
 const out=resolve(process.env.MAZE_QA_OUT||'yellow-annex-qa');
-const mime={'.html':'text/html','.mjs':'application/javascript','.js':'application/javascript','.svg':'image/svg+xml','.json':'application/json','.glb':'model/gltf-binary','.jpg':'image/jpeg','.png':'image/png'};
+const mime={'.html':'text/html','.mjs':'application/javascript','.js':'application/javascript','.svg':'image/svg+xml','.json':'application/json','.glb':'model/gltf-binary','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png'};
 const server=createServer((request,res)=>{
  const pathname=decodeURIComponent(new URL(request.url,'http://local').pathname);
  const options=pathname.startsWith('/three/')?[[three,pathname.slice(7)]]:pathname.startsWith('/props/')?[[prop,pathname.slice(7)]]:[[dots,pathname.slice(6)],[fallback,pathname.slice(6)]];
@@ -33,8 +33,10 @@ try{
  });
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(origin+'/dots/tests/yellow-annex.html');await page.waitForFunction(()=>!!window.yellowAnnexQA);
- const start=await page.evaluate(()=>yellowAnnexQA.start());assert.equal(start.dressing,2);
+ const start=await page.evaluate(()=>yellowAnnexQA.start());assert.equal(start.dressing,2);assert(start.exhibitCount>=12);
  await page.screenshot({path:resolve(out,'arrival.png')});
+ const exhibit=await page.evaluate(()=>yellowAnnexQA.exhibit());assert.equal(exhibit.archive,151);
+ await page.screenshot({path:resolve(out,'mirror-exhibit.png')});
  const result=await page.evaluate(()=>yellowAnnexQA.play());assert.deepEqual(errors,[]);
- console.log(JSON.stringify({browser:browser.version(),...start,...result},null,2));
+ console.log(JSON.stringify({browser:browser.version(),...start,...exhibit,...result},null,2));
 }finally{await browser?.close();server.close();}

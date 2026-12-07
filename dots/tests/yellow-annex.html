@@ -10,7 +10,10 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(65,innerWidth/innerHeig
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);scene.add(camera);
 camera.position.set(-20,14.02,-54.5);
-const dome=createDotsDome({THREE:T,GLTFLoader,renderer,camera,scene});scene.add(dome.group);
+const events=[];
+const audiobook={generateSong:async p=>{events.push(['generateSong',p]);return {id:'annex-mock-song'};},play:async id=>events.push(['play',id]),stop:()=>events.push(['stop'])};
+const mirror={generateImage:async p=>{events.push(['generateImage',p]);return {imageUrl:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAASCAIAAAC1qksFAAAAIklEQVR4nGP8sCyKgZaAiaamj1owasGoBaMWjFowagEUAAC17wIU3I1AKgAAAABJRU5ErkJggg=='};}};
+const dome=createDotsDome({THREE:T,GLTFLoader,renderer,camera,scene,audiobook,mirror});scene.add(dome.group);
 const button=s=>[...document.querySelectorAll('button')].find(x=>x.textContent===s);
 const get=s=>dome.group.getObjectByName(s);
 const ok=(v,s)=>{if(!v)throw Error(s);};
@@ -33,7 +36,46 @@ async function start(){
  const shell=dome.group.children.find(o=>o.scale.x===.8);ok(shell&&!shell.visible,'shell collision owner did not hand over');
  step(true);
  window.annex={fixed,room,saved,quat,original};
- return {fixed:fixed.toArray(),batches:room.children.filter(o=>o.isInstancedMesh).length,dressing:room.children.filter(o=>o.isGroup).length,triangles:renderer.info.render.triangles,draws:renderer.info.render.calls};
+ return {fixed:fixed.toArray(),batches:room.children.filter(o=>o.isInstancedMesh).length,dressing:room.children.filter(o=>o.isGroup&&o.userData.mirrorExhibit===undefined).length,exhibitCount:room.children.filter(o=>o.userData.mirrorExhibit!==undefined).length,triangles:renderer.info.render.triangles,draws:renderer.info.render.calls};
+}
+async function exhibit(){
+ const {room,fixed}=window.annex;
+ room.updateWorldMatrix(true,true);camera.updateWorldMatrix(true,false);
+ const ray=new T.Raycaster();ray.far=4.2;let found;
+ for(const f of room.children.filter(o=>Number.isInteger(o.userData.mirrorExhibit))){
+  const v=f.children.at(-1).getWorldPosition(new T.Vector3()).project(camera);
+  if(v.z< -1||v.z>1||Math.max(Math.abs(v.x),Math.abs(v.y))>.92)continue;
+  ray.setFromCamera(new T.Vector2(v.x,v.y),camera);
+  if(ray.intersectObject(room,true)[0]?.object.userData.mirrorExhibit===f.userData.mirrorExhibit){found={f,v};break;}
+ }
+ ok(found,'no nearby frame visible for pointer test');
+ const {f:frame,v}=found,rect=renderer.domElement.getBoundingClientRect();
+ for(const type of ['pointerdown','pointerup'])renderer.domElement.dispatchEvent(new PointerEvent(type,{pointerId:1,isPrimary:true,button:0,clientX:rect.left+(v.x+1)*rect.width/2,clientY:rect.top+(1-v.y)*rect.height/2}));
+ const modal=document.querySelector('dialog[aria-label="Mirror exhibit"]');
+ await wait(()=>modal.open&&!modal.querySelector('img').hidden,'catalogue failed to populate the exhibit');
+ const name=modal.querySelector('h2').textContent;
+ ok(getComputedStyle(modal.querySelector('.annex-mirror-choices')).gridTemplateColumns.split(' ').length===2,'modal choice grid must have two columns');
+ const choose=s=>[...modal.querySelectorAll('button')].find(b=>b.textContent===s);
+ const next=name;ok(!choose('Change picture'),'archive cycling must not be exposed');
+ const catalog=await (await fetch('../shows/maze-mirror-art/catalog.json')).json();
+ const rec=catalog.records.find(r=>r.title===next);
+ ok(rec,'selected picture is not from the real export');
+ choose('Swap picture').click();
+ await wait(()=>events.some(e=>e[0]==='generateImage'),'image bridge not called');
+ const details=events.find(e=>e[0]==='generateImage')[1];ok(details.prompt.endsWith(JSON.stringify(rec.look)),'wrong character look sent to image bridge');
+ await wait(()=>modal.querySelector('img').getAttribute('src').startsWith('data:'),'generated picture did not replace original in modal');
+ ok(modal.querySelector('h2').textContent===name,'swap changed the subject');
+ await wait(()=>frame.children.at(-1).material.map?.image?.width===32,'new picture not displayed in the frame');
+ choose('Make a song').click();
+ await wait(()=>events.filter(e=>e[0]==='play').length===1&&!!choose('Play song'),'song bridge did not generate and play');
+ const sent=events.find(e=>e[0]==='generateSong')[1];
+ ok(sent.title.startsWith(next)&&sent.soundPrompt===JSON.stringify(rec.ssavb),'wrong SSAVB or title sent');
+ choose('Play song').click();
+ await wait(()=>events.filter(e=>e[0]==='play').length===2,'song did not replay');
+ ok(events.filter(e=>e[0]==='generateSong').length===1,'play generated a duplicate');
+ choose('Close').click();ok(!modal.open&&camera.position.distanceTo(fixed)<1e-8,'modal or camera did not restore');
+ step(true);
+ return {exhibitTitle:next,archive:catalog.records.length,songCalls:1,imageCalls:1};
 }
 async function play(){
  const {fixed,room,saved,quat,original}=window.annex;
@@ -67,8 +109,9 @@ async function play(){
  button('Exit').click();await wait(()=>get('Dome inner rail selection plates').visible,'return did not restore original dome');
  ok(camera.position.distanceTo(saved)<1e-8&&1-Math.abs(camera.quaternion.dot(quat))<1e-9,'restored wrong return pose');
  ok(dome.group.children.some(o=>o.scale.x===.8&&o.visible),'dome shell did not return');
+ ok(events.filter(e=>e[0]==='stop').length===1,'owned soundtrack did not stop on exit');
  dome.dispose();renderer.dispose();ok(!document.querySelector('[aria-label="Move the Yellow Annex"]'),'controls leaked after teardown');
  return {moves,passages:dead,turn:true,shuffle:true,returned:true};
 }
-window.yellowAnnexQA={start,play};
+window.yellowAnnexQA={start,exhibit,play};
 </script></html>
