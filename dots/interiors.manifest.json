@@ -51,7 +51,15 @@
       "description": "Climb the spiral stacks or jump back to the reading plinth.",
       "enabled": true,
       "boardImage": "boards/infinite-bookshelves.svg"
+    },
+    {
+      "id": "yellow-annex",
+      "type": "maze",
+      "title": "Sunset 76 · Yellow Annex",
+      "description": "A yellow procedural corridor maze that moves around you. Find Room 76 without leaving the centre mark.",
+      "enabled": true,
+      "boardImage": "boards/yellow-annex.svg"
     }
   ],
-  "runtimeUrl": "https://rawcdn.githack.com/regtable/assets/cc44b649931e7697c6cb470cd1f8820967f1b8be/dots/dome-runtime.mjs"
+  "runtimeUrl": "https://rawcdn.githack.com/regtable/assets/1239acaad09e429cf997fec740c4e70887ff8a68/dots/dome-runtime.mjs"
 }
