@@ -1,6 +1,6 @@
 # EMS helicopter
 
-Original stylized air ambulance built in Blender, released under CC0-1.0.
+Sunset Rescue’s refreshed air ambulance is built in Blender, released under CC0-1.0.
 Includes editable Blender source, a self-contained GLB, two rotor animation
 clips, named rotor pivots, an original synthesized rotor-wash loop, and a
 Three.js TypeScript loader. No attribution is required.
@@ -39,13 +39,11 @@ are registered; this is an ambient scene prop.
 Rotor clips are included for reuse in other viewers. This loader rotates the
 named pivots directly so rotor speed can follow startup and shutdown.
 
-Rebuild with `blender --background --python build_helicopter.py` and
-`node build_audio.cjs` using the generator scripts included here.
+For the vehicle build, see [Editable source and safe export](#editable-source-and-safe-export). Regenerate the separate rotor-wash audio only when intended, using `node build_audio.cjs`.
 
 ## Ambulance and out-of-town tunnel
 
-`ems-ambulance.glb` is an original CC0 Blender ambulance with four named wheel
-pivots and alternating blue beacon materials. `emsService.ts` provides its
+`ems-ambulance.glb` is the refreshed Sunset Rescue 076 CC0 ambulance with four named wheel pivots and alternating blue beacon materials. `emsService.ts` provides its
 loader, five-minute departure/return sampler, original synthesized positional
 engine/siren audio, collision bounds and the scene's east-road tunnel.
 
@@ -58,5 +56,17 @@ along the route. Start-up takes six seconds, each drive 26 seconds, absence
 The tunnel must be paired with the matching opening in the scene's east wall
 and its movement handler must run before the legacy perimeter-wall check.
 It has a 12 metre mouth and 6.2 metre elliptical crown, with player edge bounds.
-The GLB needs no external textures or compression decoder. Rebuild using
-`blender --background --python build_ambulance.py`.
+The GLB needs no external textures or compression decoder.
+
+## Editable source and safe export
+
+The authoring files here match the models published in [the vehicle refresh](https://github.com/regtable/assets/commit/e30d81c93de652c04df6342e1bdda24f092079a3). Open `ems-ambulance.blend` or `ems-helicopter.blend` to edit the visual assets. Run the matching builder from this directory with Blender 4.3.2 and an explicit fresh output directory; the ambulance lettering uses DejaVu Sans Bold when installed at the standard Linux path.
+
+```sh
+blender -b --python-exit-code 1 -P build_ambulance.py -- /tmp/sunset76-ambulance
+blender -b --python-exit-code 1 -P build_helicopter.py -- /tmp/sunset76-helicopter
+```
+
+The builders refuse to overwrite an existing target. With this Blender version the ambulance and both trucks re-exported byte-for-byte; the helicopter matched in geometry, materials and animation, with only triangle index order differing. Review a new GLB before making any separate release change. Keep the ambulance wheel names and pivots, the two blue beacon materials, and the helicopter’s two rotor pivots and clips. The routes, audio, manifests and assets loaded in Flow are not changed by editing the Blender files.
+
+The pickup and pumper have separate [authoring instructions](../../retro-road/props/fire-appliances/README-authoring.md).
