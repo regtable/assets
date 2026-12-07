@@ -1,0 +1,186 @@
+{
+  "browser": "131.0.6778.85",
+  "timing": "12 animation-frame samples per view (2 if quick mode); renderer submit time excludes GPU completion",
+  "sdk": "injected recorder mock; no account or audio generation",
+  "platform": "Linux 6.18.64 x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "room": "local module",
+  "modes": {
+    "desktop": {
+      "factoryAndFirstDrawMs": 374,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "170",
+      "viewport": [
+        920,
+        584
+      ],
+      "movement": {
+        "stairs": [
+          {
+            "stair": 0,
+            "wraps": 3,
+            "backWraps": 3,
+            "maximumNormalizedFloor": 14.400000000000002,
+            "profile": null
+          },
+          {
+            "stair": 1,
+            "wraps": 3,
+            "backWraps": 3,
+            "maximumNormalizedFloor": 14.400000000000002,
+            "profile": null
+          },
+          {
+            "stair": 2,
+            "wraps": 3,
+            "backWraps": 3,
+            "maximumNormalizedFloor": 14.400000000000002,
+            "profile": {
+              "frameP95": 366.5999999999999,
+              "submitP95": 1.6000000000931323,
+              "calls": 72,
+              "triangles": 221392,
+              "geometries": 19,
+              "textures": 9,
+              "programs": 11
+            }
+          }
+        ],
+        "maximumFloorError": 3.8743019104003906e-7,
+        "floorSamples": 136,
+        "wrapSteps": [
+          -14.250000000000004,
+          -14.25,
+          -14.249999999999996,
+          14.249999999999996,
+          14.25,
+          14.250000000000004,
+          -14.250000000000004,
+          -14.25,
+          -14.249999999999996,
+          14.249999999999996,
+          14.25,
+          14.250000000000004,
+          -14.250000000000004,
+          -14.25,
+          -14.249999999999996,
+          14.249999999999996,
+          14.25,
+          14.250000000000004
+        ],
+        "walkedStairs": 3,
+        "cold": {
+          "frameP95": 16.799999999999955,
+          "submitP95": 1.2999999998137355,
+          "calls": 28,
+          "triangles": 126576,
+          "geometries": 16,
+          "textures": 9,
+          "programs": 8
+        }
+      },
+      "teardown": {
+        "memoryBefore": {
+          "geometries": 16,
+          "textures": 8
+        },
+        "memoryAfter": {
+          "geometries": 12,
+          "textures": 7
+        },
+        "pendingSDK": 0
+      },
+      "header": "Ember · Case 48 · Shelf 3",
+      "covers": [
+        "✦  VOL. 1  ✦Letters from Paper MoonsA. S. Fen",
+        "✦  VOL. 2  ✦The Orchard of Borrowed WintersBeren Moss",
+        "✦  VOL. 3  ✦A Quiet History of Hidden RiversMara Vale",
+        "✦  VOL. 4  ✦A Door into Blue HoursEllis Venn"
+      ],
+      "clips": [
+        "library-clip:library/48/3/4/page/1",
+        "library-clip:library/48/3/1/page/2",
+        "library-clip:library/48/3/3/page/1",
+        "library-clip:library/48/3/2/page/1",
+        "library-clip:library/48/3/1/page/3",
+        "library-clip:library/48/3/1/page/1"
+      ],
+      "calls": [
+        "generate",
+        "play",
+        "stop",
+        "generate",
+        "play",
+        "stop",
+        "generate",
+        "play",
+        "stop",
+        "generate",
+        "play",
+        "stop",
+        "extend",
+        "play",
+        "stop",
+        "play",
+        "stop",
+        "extend"
+      ]
+    },
+    "touch": {
+      "factoryAndFirstDrawMs": 329.6999999997206,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "renderer": "170",
+      "viewport": [
+        412,
+        780
+      ],
+      "teardown": {
+        "memoryBefore": {
+          "geometries": 16,
+          "textures": 8
+        },
+        "memoryAfter": {
+          "geometries": 12,
+          "textures": 7
+        },
+        "pendingSDK": 0
+      },
+      "header": "Ember · Case 48 · Shelf 3",
+      "covers": [
+        "✦  VOL. 1  ✦Letters from Paper MoonsA. S. Fen",
+        "✦  VOL. 2  ✦The Orchard of Borrowed WintersBeren Moss",
+        "✦  VOL. 3  ✦A Quiet History of Hidden RiversMara Vale",
+        "✦  VOL. 4  ✦A Door into Blue HoursEllis Venn"
+      ],
+      "clips": [
+        "library-clip:library/48/3/4/page/1",
+        "library-clip:library/48/3/1/page/2",
+        "library-clip:library/48/3/3/page/1",
+        "library-clip:library/48/3/2/page/1",
+        "library-clip:library/48/3/1/page/3",
+        "library-clip:library/48/3/1/page/1"
+      ],
+      "calls": [
+        "generate",
+        "play",
+        "stop",
+        "generate",
+        "play",
+        "stop",
+        "generate",
+        "play",
+        "stop",
+        "generate",
+        "play",
+        "stop",
+        "extend",
+        "play",
+        "stop",
+        "play",
+        "stop",
+        "extend"
+      ]
+    }
+  },
+  "railBoard": "rendered"
+}

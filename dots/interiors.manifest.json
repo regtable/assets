@@ -53,5 +53,5 @@
       "boardImage": "boards/infinite-bookshelves.svg"
     }
   ],
-  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@5b7a5aecc4bd4ce7d6d2ee731f19daad4c201673/dots/dome-runtime.mjs"
+  "runtimeUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@3dc4f0c61b5cf65b183b0318e96fe89d9ad51a8a/dots/dome-runtime.mjs"
 }

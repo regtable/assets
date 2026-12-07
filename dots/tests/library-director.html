@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;background:#18222a}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from '/three/examples/jsm/loaders/GLTFLoader.js';
+import {createDotsDome} from '/dots/dome-runtime.mjs';
+const scene=new T.Scene();
+scene.background=new T.Color(0x151b24);
+scene.add(new T.HemisphereLight(0xddddde,0x3d3924,2));
+const camera=new T.PerspectiveCamera(61,innerWidth/innerHeight,.05,160);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
+const player=new T.Vector3(-20,14.02,-54.5);
+camera.position.copy(player);
+const dome=createDotsDome({THREE:T,GLTFLoader,scene,camera,renderer,audiobook:null});
+scene.add(dome.group);
+function step(render=false){dome.update(1/60,player);scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);if(render)renderer.render(scene,camera);}
+const get=n=>dome.group.getObjectByName(n), plate=name=>get('Dome inner rail selection plates')?.children.find(c=>c.userData.domeInterior===name);
+const button=(name)=>[...document.querySelectorAll('button')].find(b=>b.textContent===name);
+function ok(v,reason){if(!v)throw Error(reason);}
+async function waitFor(condition,reason,duration=22000,requireFloor=false){const until=performance.now()+duration;while(performance.now()<until){step();if(requireFloor)ok(dome.surface(camera.position,camera.position.y-2)!=null,'Walking floor vanished while changing interiors');if(condition())return;await new Promise(r=>setTimeout(r,10));}throw Error(reason);}
+async function nearRail(){
+ await dome.ready;ok(dome.status==='ready','real dome shell ready');
+ await waitFor(()=>plate('infinite-bookshelves')&&plate('planetarium')&&plate('woodland'),'three manifest plates');
+ player.z=-55.6;step();ok(get('Dome inner rail selection plates').visible,'inside roof doorway');
+ player.set(-15.8,18.891543,-65);camera.position.copy(player);
+ await waitFor(()=>dome.surface(player,player.y-2)!=null,'actual woodland floor');
+}
+async function prepareRail(){await nearRail();
+ for(let i=0;i<100;i++)step();
+ const library=plate('infinite-bookshelves');
+ const art=library.children[1].material.map;
+ await waitFor(()=>art.version>=2,'library board SVG applied');
+ library.getWorldPosition(new T.Vector3());
+ const frame=library.children[1],center=frame.getWorldPosition(new T.Vector3());
+ const forward=new T.Vector3(0,0,1).transformDirection(frame.matrixWorld);
+ camera.position.copy(center.clone().addScaledVector(forward,2.3));camera.lookAt(center);step(true);
+ return {artVersion:art.version,plates:3};
+}
+async function run(){
+ camera.position.copy(player);camera.lookAt(-20,18,-68);step();
+ const rail=camera.position.clone(),heading=camera.quaternion.clone();
+ const start=performance.now();
+ ok(dome.handleClick(plate('infinite-bookshelves').children[1]),'library rail plate click');
+ button('Enter Infinite Bookshelves').click();
+ await waitFor(()=>Math.abs(camera.position.x-(-18.4))<.001&&button('Exit'),'library arrival',35000,true);
+ const cold=performance.now()-start;
+ const height=dome.surface(camera.position,camera.position.y-2);
+ ok(Math.abs(height-(12.02+4.871543))<.0001,'arrive at original bridge height');
+ for(let i=0;i<=24;i++){
+  const angle=i*.02,current=camera.position.clone();
+  const next=new T.Vector3(-20+10.1*Math.cos(angle),12.02+2+(i===0?.001:Math.ceil((angle-.02)*96/(2*Math.PI))*.15),-65+10.1*Math.sin(angle));
+  const intended=next.clone();
+  ok(!dome.checkCollision(next,current,.35)&&next.distanceTo(intended)<1e-9,'hidden shell must not obstruct the first stair at index '+i);
+  player.copy(next);camera.position.copy(next);step();
+ }
+ step(true);
+ button('Exit').click();
+ await waitFor(()=>get('Dome inner rail selection plates').visible,'exit restores woodland menu',18000,true);
+ ok(camera.position.distanceTo(rail)<1e-9&&1-Math.abs(camera.quaternion.dot(heading))<1e-10,'exit restores exact saved pose');
+ const reload=performance.now();
+ ok(dome.handleClick(plate('infinite-bookshelves').children[1]),'second rail click');
+ button('Enter Infinite Bookshelves').click();
+ await waitFor(()=>Math.abs(camera.position.x-(-18.4))<.001&&button('Exit'),'reentry',18000,true);
+ const warm=performance.now()-reload;
+ button('Exit').click();await waitFor(()=>get('Dome inner rail selection plates').visible,'second exit',18000,true);
+ ok(dome.handleClick(plate('planetarium').children[1]),'planetarium remains selectable');
+ ok(document.querySelector('[aria-label="Dome shows"] select')&&button('Live now · Jodrell Bank'),'planetarium still opens its distinct location menu');
+ dome.dispose();
+ ok(!document.querySelector('[data-dome-shows]')&&!document.querySelector('dialog[aria-label="Choose an audiobook"]'),'director and cached dialog removed');
+ renderer.dispose();return {coldMs:Math.round(cold),warmMs:Math.round(warm),exactPose:true,arrivalLocalY:height-12.02,plateCount:3,firstStairCollisionSamples:25};
+}
+window.libraryDirectorQA={prepareRail,run};
+</script>
