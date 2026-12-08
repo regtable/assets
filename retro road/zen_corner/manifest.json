@@ -1,6 +1,6 @@
 {
-  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@a8a03f607994b3f45713c6a824cd9a6178bc4c42/retro%20road/zen_corner/zen-garden-batched.mjs",
+  "moduleUrl": "https://cdn.jsdelivr.net/gh/regtable/assets@f6cba85254aabb0ccb8d88955242a16e37d9ae7a/retro%20road/zen_corner/rebuilt-batched/zen-garden-rebuilt-batched.mjs",
   "batched": true,
-  "version": "a8a03f607994b3f45713c6a824cd9a6178bc4c42",
-  "variant": "garden-batched"
+  "version": "f6cba85254aabb0ccb8d88955242a16e37d9ae7a",
+  "variant": "garden-rebuilt-batched"
 }
