@@ -52,18 +52,20 @@ export function createDotsDome({audiobook,mirror,THREE,GLTFLoader,renderer,camer
   }
   const holograms=createInteriorHolograms({THREE,scene:group});
   const interior=createDomeShows({audiobook,mirror,THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,createWoodland:createDomeInterior,warm:warmDomeInterior,onShellVisible:visible=>{shellActive=visible;if(model)model.visible=visible;}});
-  const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
+  const shellAsset=name=>new URL('./'+name,import.meta.url).href;
   let retryAt=0;
   function loadShell(){state='loading';return Promise.allSettled([
-    new GLTFLoader().loadAsync(base+'dome.glb'),
-    fetch(base+'collisions.json',{signal:abort.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dome collisions HTTP '+r.status);return r.json();})
+    new GLTFLoader().loadAsync(shellAsset('dome.glb')),
+    fetch(shellAsset('collisions.json'),{signal:abort.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Dome collisions HTTP '+r.status);return r.json();})
   ]).then(results=>{
     const gltf=results[0].status==='fulfilled'?results[0].value:null;
     if(state==='disposed'){if(gltf)release(gltf.scene);return;}
     if(results.some(r=>r.status==='rejected')){if(gltf)release(gltf.scene);throw results.find(r=>r.status==='rejected').reason;}
     model=gltf.scene;
     const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),scale=.8;
-    const offset=new THREE.Vector3(-center.x*scale,-box.min.y*scale,-center.z*scale);
+    const mount=model.userData.dotsShellMountOffset;
+    const offset=Array.isArray(mount)&&mount.length===3&&mount.every(Number.isFinite)
+      ?new THREE.Vector3(...mount):new THREE.Vector3(-center.x*scale,-box.min.y*scale,-center.z*scale);
     model.scale.setScalar(scale);model.position.copy(offset);model.visible=shellActive;
     collision=createDomeCollision(THREE,results[1].value,scale,offset);
     if(gltf.animations.length){mixer=new THREE.AnimationMixer(model);gltf.animations.forEach(clip=>mixer.clipAction(clip).play());}
@@ -93,10 +95,176 @@ export function createDotsDome({audiobook,mirror,THREE,GLTFLoader,renderer,camer
 
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
 // Separate, exportable interior. Coordinates are already final metres at the dome origin.
+function createWoodlandBarriers(rails) {
+ const eps=1e-7,same=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<eps;
+ const shapes=[];
+ for(let i=0;i<rails.length;){
+  const r=rails[i],path=[r],low=r.bottom<1;
+  let j=i+1;
+  while(low&&j<rails.length&&!same(path.at(-1).b,r.a)&&
+    same(path.at(-1).b,rails[j].a)&&rails[j].bottom===r.bottom&&rails[j].top===r.top)path.push(rails[j++]);
+  const closed=path.length>2&&same(path.at(-1).b,r.a);
+  for(const lines of closed?[path]:path.map(line=>[line])){
+   let minX=Infinity,minZ=Infinity,maxX=-Infinity,maxZ=-Infinity;
+   const spans=lines.map(({a,b},k)=>{
+    if(closed)b=lines[(k+1)%lines.length].a; // weld the exporter’s sub-ulp closing seam
+    minX=Math.min(minX,a[0],b[0]);maxX=Math.max(maxX,a[0],b[0]);
+    minZ=Math.min(minZ,a[1],b[1]);maxZ=Math.max(maxZ,a[1],b[1]);
+    const dx=b[0]-a[0],dz=b[1]-a[1];
+    return [a[0],a[1],dx,dz,1/(dx*dx+dz*dz||1)];
+   });
+   shapes.push({closed,spans,minX,maxX,minZ,maxZ,bottom:r.bottom,top:r.top});
+  }
+  i=j;
+ }
+ function depth(s,x,y,z,r){
+  if(y-2>=s.top||y<=s.bottom+.15||x<s.minX-r||x>s.maxX+r||z<s.minZ-r||z>s.maxZ+r)return 0;
+  let min=Infinity,inside=false;
+  for(const [ax,az,dx,dz,inv] of s.spans){
+   const px=x-ax,pz=z-az,t=Math.max(0,Math.min(1,(px*dx+pz*dz)*inv));
+   min=Math.min(min,(px-t*dx)**2+(pz-t*dz)**2);
+   if(s.closed&&(az>z)!==(az+dz>z)&&px<pz*dx/dz)inside=!inside;
+  }
+  return Math.max(0,r+(inside?1:-1)*Math.sqrt(min));
+ }
+ function probe(x,y,z,endY,reach,radius,near=shapes){
+  const r=radius+.035,pad=reach+r,lo=Math.min(y,endY),hi=Math.max(y,endY);
+  const tests=near.filter(s=>lo-2<s.top&&hi>s.bottom+.15&&x>=s.minX-pad&&x<=s.maxX+pad&&z>=s.minZ-pad&&z<=s.maxZ+pad);
+  const before=tests.map(s=>depth(s,x,y,z,r)),sum=before.reduce((a,b)=>a+b,0);
+  function change(nx,ny,nz,requireProgress){
+   let cost=0,midCost=0;
+   for(let i=0;i<tests.length;i++){
+    const s=tests[i],b=before[i],d=depth(s,nx,ny,nz,r),m=depth(s,(x+nx)*.5,(y+ny)*.5,(z+nz)*.5,r);
+    if((b<=eps&&(d>eps||m>eps))||m>Math.max(b,d)+eps)return Infinity;
+    cost+=d;midCost+=m;
+   }
+   if(midCost>sum+eps||cost>sum+eps||(requireProgress&&sum>eps&&cost>=sum-eps))return Infinity;
+   return cost;
+  }
+  return {change,sum};
+ }
+ function blocks(x,y,z,nx,ny,nz,radius){
+  const dx=nx-x,dy=ny-y,dz=nz-z,count=Math.max(1,Math.ceil(Math.hypot(dx,dy,dz)/.045-1e-9));
+  for(let i=0;i<count;i++){
+   const x0=x+dx*i/count,y0=y+dy*i/count,z0=z+dz*i/count,y1=y+dy*(i+1)/count;
+   const p=probe(x0,y0,z0,y1,Math.hypot(dx,dz)/count,radius);
+   if(!Number.isFinite(p.change(x+dx*(i+1)/count,y1,z+dz*(i+1)/count,false)))return true;
+  }
+  return false;
+ }
+ function escapePocket(x,y,z,radius){
+  // A narrow pocket may require walking along an already-overlapped buffer before
+  // moving out. Search a bounded local grid; never acquire another blocker or cross
+  // the solid face of a blocker the player is still outside of.
+  const r=radius+.035,reach=1.25,grid=.06,pad=reach+r;
+  const close=shapes.filter(s=>y-2<s.top&&y>s.bottom+.15&&x>=s.minX-pad&&x<=s.maxX+pad&&z>=s.minZ-pad&&z<=s.maxZ+pad);
+  const initial=close.map(s=>depth(s,x,y,z,r));
+  const legal=(px,pz)=>close.every((s,i)=>{
+   const v=depth(s,px,y,pz,r),b=initial[i];
+   return b<=eps?v<=eps:b<r-eps?v<r-eps:true;
+  });
+  const edge=(ax,az,bx,bz)=>legal(bx,bz)&&legal((ax+bx)*.5,(az+bz)*.5);
+  const clear=(px,pz)=>close.every(s=>depth(s,px,y,pz,r)<=eps);
+  const queue=[[0,0,-1]],seen=new Set(['0,0']);
+  for(let k=0;k<queue.length&&k<900;k++){
+   const [i,j]=queue[k],px=x+i*grid,pz=z+j*grid;
+   if(k&&clear(px,pz)){
+    const path=[];
+    for(let p=k;p>0;p=queue[p][2])path.push([x+queue[p][0]*grid,z+queue[p][1]*grid]);
+    return {path:path.reverse(),edge};
+   }
+   for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+    const dx=i+u,dz=j+v,key=dx+','+dz;
+    if(seen.has(key)||Math.hypot(dx,dz)*grid>reach||!edge(px,pz,x+dx*grid,z+dz*grid))continue;
+    seen.add(key);queue.push([dx,dz,k]);
+   }
+  }
+  return null;
+ }
+ let recoveryPlan=null,failedPocket=null,recoveryRadius=NaN;
+ function followPocket(plan,x,z,stride){
+  const [tx,tz]=plan.path[0],d=Math.hypot(tx-x,tz-z);
+  const t=Math.min(1,stride/Math.max(d,eps)),nx=x+(tx-x)*t,nz=z+(tz-z)*t;
+  if(!plan.edge(x,z,nx,nz))return null;
+  if(t===1)plan.path.shift();
+  return [nx,nz];
+ }
+ let recoveryAngle=null,recoveryX=NaN,recoveryY=NaN,recoveryZ=NaN;
+ const turns=Array.from({length:24},(_,i)=>i*2*Math.PI/24);
+ function slide(x,y,z,nx,ny,nz,radius){
+  const dx=nx-x,dy=ny-y,dz=nz-z,length=Math.hypot(dx,dz);
+  if(length<eps)return [nx,nz,false]; // no synthetic horizontal motion without player input
+  const count=Math.max(1,Math.ceil(Math.hypot(length,dy)/.045-1e-9)),stride=length/count,heading=Math.atan2(dz,dx);
+  let px=x,pz=z;
+  if(Math.hypot(x-recoveryX,y-recoveryY,z-recoveryZ)>eps||!Number.isFinite(recoveryX)||radius!==recoveryRadius){recoveryAngle=null;recoveryPlan=null;failedPocket=null;}
+  for(let i=0;i<count;i++){
+   const y0=y+dy*i/count,y1=y+dy*(i+1)/count,p=probe(px,y0,pz,y1,stride,radius);
+   const wantedX=px+dx/count,wantedZ=pz+dz/count;
+   if(p.sum<=eps){recoveryAngle=null;recoveryPlan=null;}
+   if(Math.abs(y1-y0)>eps)recoveryPlan=null;
+   if(recoveryPlan){
+    const next=followPocket(recoveryPlan,px,pz,stride);
+    if(!recoveryPlan.path.length||!next)recoveryPlan=null;
+    if(next){[px,pz]=next;continue;}
+   }
+   if(recoveryAngle!==null){
+    const hx=px+Math.cos(recoveryAngle)*stride,hz=pz+Math.sin(recoveryAngle)*stride;
+    if(Number.isFinite(p.change(hx,y1,hz,true))){px=hx;pz=hz;continue;}
+    recoveryAngle=null;
+   }
+   if(p.sum<=eps&&Number.isFinite(p.change(wantedX,y1,wantedZ,true))){px=wantedX;pz=wantedZ;continue;}
+   let best=-Infinity,bx=px,bz=pz,chosen=null;
+   const nearby=p.sum>eps?shapes.filter(s=>y0-2<s.top&&y0>s.bottom+.15&&px>=s.minX-2&&px<=s.maxX+2&&pz>=s.minZ-2&&pz<=s.maxZ+2):null;
+   for(const scale of [1,.5]){
+    for(const turn of turns){
+     const forward=Math.cos(turn);
+     if(p.sum<=eps&&forward<=eps)continue;
+     const a=heading+turn,hx=px+Math.cos(a)*stride*scale,hz=pz+Math.sin(a)*stride*scale;
+     const cost=p.change(hx,y1,hz,true);
+     if(!Number.isFinite(cost))continue;
+     let escape=Infinity;
+     if(nearby&&scale===1){
+      const ux=Math.cos(a),uz=Math.sin(a),reach=stride;let ex=hx,ez=hz;
+      for(let k=0;k*reach<=1.71&&k<=86;k++){
+       const q=probe(ex,y1,ez,y1,reach,radius,nearby);
+       if(q.sum<=eps){escape=stride+k*reach;break;}
+       const gx=ex+ux*reach,gz=ez+uz*reach;
+       if(!Number.isFinite(q.change(gx,y1,gz,true)))break;
+       ex=gx;ez=gz;
+      }
+     }
+     const score=p.sum<=eps?forward*scale:Number.isFinite(escape)?4-escape+.0001*forward:(p.sum-cost)+.001*forward*stride*scale;
+     if(score>best){best=score;bx=hx;bz=hz;chosen=Number.isFinite(escape)?a:null;}
+    }
+   }
+   if(best===-Infinity){
+    if(p.sum>eps&&Math.abs(y1-y0)<=eps){
+     if(!failedPocket||Math.hypot(px-failedPocket[0],y0-failedPocket[1],pz-failedPocket[2])>eps){
+      recoveryPlan=escapePocket(px,y0,pz,radius);
+      if(!recoveryPlan)failedPocket=[px,y0,pz];
+     }
+     if(recoveryPlan){
+      const next=followPocket(recoveryPlan,px,pz,stride);
+      if(!recoveryPlan.path.length||!next)recoveryPlan=null;
+      if(next){[px,pz]=next;continue;}
+     }
+    }
+    // The unchanged horizontal point still needs a vertical clearance check.
+    if(!Number.isFinite(p.change(px,y1,pz,false)))return [px,pz,false];
+   }
+   px=bx;pz=bz;recoveryAngle=chosen;
+  }
+  recoveryX=px;recoveryY=ny;recoveryZ=pz;recoveryRadius=radius;
+  return [px,pz,true];
+ }
+ return {blocks,slide};
+}
+
 export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,renderer,camera,scene,isSelected=()=>true,isVisible=isSelected,getDefinition=()=>null,shouldPreload=()=>true}) {
  const base='https://raw.githubusercontent.com/regtable/assets/main/dots/';
  let inside=false,previous=null,model=null,data=null,loading=false,prepared=false,generation=0,disposed=false,retryAt=0;
  const local=new THREE.Vector3();
+ let woodlandBarriers=null,checkedWoodlandMove=null;
  function unload(){if(model&&prepared){if(holograms)holograms.hide(model);else model.visible=false;}}
  async function load(){
   if(disposed||model||loading||Date.now()<retryAt)return;
@@ -105,7 +273,7 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
   const gltf=results[0].status==='fulfilled'?results[0].value:null;
   if(disposed||ticket!==generation){if(gltf)release(gltf.scene);return;}
   if(results.some(r=>r.status==='rejected')){loading=false;if(gltf)release(gltf.scene);retryAt=Date.now()+5000;console.warn('Dome interior unavailable',results);return;}
-  data=results[1].value;model=gltf.scene;model.name='Dome_Interior_'+(definition.id||'One');model.visible=false;group.add(model);holograms?.register(model);
+  data=results[1].value;if(definition.id==='woodland'||(!definition.id&&!definition.glb&&!definition.collisions))woodlandBarriers=createWoodlandBarriers(data.rails);model=gltf.scene;model.name='Dome_Interior_'+(definition.id||'One');model.visible=false;group.add(model);holograms?.register(model);
   try {await warmDomeInterior({THREE,renderer,camera,scene,root:model,cancelled:()=>disposed});}
   catch(error){if(!disposed)console.warn('Dome GPU preparation unavailable',error);}
   if(disposed)return;loading=false;prepared=true;
@@ -143,6 +311,16 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
   },
   checkCollision(next,current,radius){
    if(!inside||!isSelected()||!prepared||!data)return false;
+   if(woodlandBarriers){
+    const p=group.position,w=checkedWoodlandMove;
+    checkedWoodlandMove=null;
+    // The host immediately checks the exact endpoint produced by slideMovement.
+    // Do not reject a validated bent path by testing its untraveled straight chord.
+    if(w&&w[0]===next&&w[1]===current.x&&w[2]===current.y&&w[3]===current.z&&
+      w[4]===next.x&&w[5]===next.y&&w[6]===next.z&&w[7]===radius&&
+      w[8]===p.x&&w[9]===p.y&&w[10]===p.z)return false;
+    return woodlandBarriers.blocks(current.x-p.x,current.y-p.y,current.z-p.z,next.x-p.x,next.y-p.y,next.z-p.z,radius);
+   }
    const steps=Math.max(1,Math.ceil(next.distanceTo(current)/.1));
    for(let i=1;i<=steps;i++){
     local.lerpVectors(current,next,i/steps).sub(group.position);const feet=local.y-2;
@@ -151,6 +329,14 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
   },
   slideMovement(next,current,radius){
    if(!inside||!isSelected()||!prepared||!data)return;
+   if(woodlandBarriers){
+    checkedWoodlandMove=null;
+    const p=group.position;
+    const [x,z,verified]=woodlandBarriers.slide(current.x-p.x,current.y-p.y,current.z-p.z,next.x-p.x,next.y-p.y,next.z-p.z,radius);
+    next.x=x+p.x;next.z=z+p.z;
+    if(verified)checkedWoodlandMove=[next,current.x,current.y,current.z,next.x,next.y,next.z,radius,p.x,p.y,p.z];
+    return;
+   }
    const distance=next.distanceTo(current),steps=Math.max(1,Math.ceil(distance/.08));
    const dx=(next.x-current.x)/steps,dz=(next.z-current.z)/steps;
    let x=current.x-group.position.x,z=current.z-group.position.z;
@@ -174,7 +360,7 @@ export function createDomeInterior({THREE,GLTFLoader,group,release,holograms,ren
    }
    next.x=x+group.position.x;next.z=z+group.position.z;
   },
-  dispose(){if(disposed)return;disposed=true;inside=false;generation++;if(model){holograms?.forget(model);model.removeFromParent();release(model);}model=null;data=null;prepared=false;previous=null;}
+  dispose(){if(disposed)return;disposed=true;inside=false;generation++;if(model){holograms?.forget(model);model.removeFromParent();release(model);}model=null;data=null;woodlandBarriers=null;checkedWoodlandMove=null;prepared=false;previous=null;}
  };
 }
 
