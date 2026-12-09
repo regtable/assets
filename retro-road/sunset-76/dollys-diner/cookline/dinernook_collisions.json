@@ -1,0 +1,157 @@
+{
+  "asset_name": "dinernook",
+  "version": "1.0.0",
+  "units": "meters",
+  "coordinate_system": "Y-up, right-handed (glTF/Three.js standard)",
+  "description": "Universal collision boundary volumes for dinernook",
+  "glb_normalization_offset": {
+    "offset_x": 0,
+    "offset_y": 0,
+    "offset_z": 0,
+    "description": "local_position = world_position - offset"
+  },
+  "room_bounds": {
+    "min": [
+      0.605,
+      0.015,
+      -8.965
+    ],
+    "max": [
+      3.545,
+      1.045,
+      -6.845
+    ],
+    "size": [
+      2.94,
+      1.03,
+      2.12
+    ]
+  },
+  "colliders_count": 4,
+  "colliders": [
+    {
+      "id": "dinernook_obstacle_1",
+      "name": "Diner_NE_Nook_Sofa",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.715,
+        0.4405,
+        -8.515
+      ],
+      "size": [
+        2.22,
+        0.851,
+        0.9
+      ],
+      "min": [
+        0.605,
+        0.015,
+        -8.965
+      ],
+      "max": [
+        2.825,
+        0.866,
+        -8.065
+      ],
+      "worldPosition": [
+        1.715,
+        0.4405,
+        -8.515
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_2",
+      "name": "Diner_NE_Nook_Armchair",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        3.115,
+        0.422,
+        -7.295
+      ],
+      "size": [
+        0.86,
+        0.814,
+        0.9
+      ],
+      "min": [
+        2.685,
+        0.015,
+        -7.745
+      ],
+      "max": [
+        3.545,
+        0.829,
+        -6.845
+      ],
+      "worldPosition": [
+        3.115,
+        0.422,
+        -7.295
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_3",
+      "name": "Diner_NE_Nook_Coffee_Table",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.715,
+        0.3185,
+        -7.245
+      ],
+      "size": [
+        1.24,
+        0.607,
+        0.66
+      ],
+      "min": [
+        1.095,
+        0.015,
+        -7.575
+      ],
+      "max": [
+        2.335,
+        0.622,
+        -6.915
+      ],
+      "worldPosition": [
+        1.715,
+        0.3185,
+        -7.245
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_4",
+      "name": "Diner_NE_Nook_End_Table",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        3.185,
+        0.53,
+        -8.545
+      ],
+      "size": [
+        0.532,
+        1.03,
+        0.532
+      ],
+      "min": [
+        2.919,
+        0.015,
+        -8.811
+      ],
+      "max": [
+        3.451,
+        1.045,
+        -8.279
+      ],
+      "worldPosition": [
+        3.185,
+        0.53,
+        -8.545
+      ]
+    }
+  ]
+}
