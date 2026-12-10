@@ -1,12 +1,23 @@
-# Curl Service · Salon counter proofs
+# Curl Service · Salon counter A–Z
 
-Two fictional 1976 salon products with a shared curl-rosette mark, apricot and lilac ink, and distinct proportions and mascots. Both are separate **1,122 × 1,402 RGBA PNG cutouts**.
+**26 fictional 1976 hairdresser products** for Shaggy Shears. Each has a 1,122 × 1,402 transparent master PNG and a lighter 320 × 400 transparent shelf copy. The approved **Bouffant Bounce** and **Helmet Hold** masters are unchanged.
 
-[![Curl Service salon counter product proofs](proofs.jpg)](proofs.jpg)
+[See all 26 at a glance](gallery.jpg) · [Shelf PNGs](shelf/) · [Machine-readable catalog](catalog.json) · [Original two proofs](proofs.jpg)
 
-| Product | Label line | Original PNG |
-| --- | --- | --- |
-| **Bouffant Bounce** · Shampoo | Big hair. Small problems. | [Download](bouffant-bounce-shampoo.png) |
-| **Helmet Hold** · Hairspray | The wind can do one. | [Download](helmet-hold-hairspray.png) |
+Tap any product for its full-size master.
 
-These are front-facing stock sprites, not flat UV label maps. Both illustrations were generated independently; the empty space around the containers is real alpha. The companion [textures](../textures) are for the salon interior, not printed product wraps. No scene or gameplay changes are included.
+| | | |
+| :---: | :---: | :---: |
+| <a href="a-auburn-ambush.png"><img width="172" src="shelf/a-auburn-ambush.png" alt="Auburn Ambush product"></a><br><b>A · Auburn Ambush</b><br>Colour gloss | <a href="bouffant-bounce-shampoo.png"><img width="172" src="shelf/b-bouffant-bounce.png" alt="Bouffant Bounce product"></a><br><b>B · Bouffant Bounce</b><br>Shampoo | <a href="c-curl-custard.png"><img width="172" src="shelf/c-curl-custard.png" alt="Curl Custard product"></a><br><b>C · Curl Custard</b><br>Curl cream |
+| <a href="d-detangle-disco.png"><img width="172" src="shelf/d-detangle-disco.png" alt="Detangle Disco product"></a><br><b>D · Detangle Disco</b><br>Detangler | <a href="e-ends-elixir.png"><img width="172" src="shelf/e-ends-elixir.png" alt="Ends Elixir product"></a><br><b>E · Ends Elixir</b><br>Hair serum | <a href="f-fringe-fizz.png"><img width="172" src="shelf/f-fringe-fizz.png" alt="Fringe Fizz product"></a><br><b>F · Fringe Fizz</b><br>Root mousse |
+| <a href="g-gloss-gossip.png"><img width="172" src="shelf/g-gloss-gossip.png" alt="Gloss Gossip product"></a><br><b>G · Gloss Gossip</b><br>Shine drops | <a href="helmet-hold-hairspray.png"><img width="172" src="shelf/h-helmet-hold.png" alt="Helmet Hold product"></a><br><b>H · Helmet Hold</b><br>Hairspray | <a href="i-ivory-illusion.png"><img width="172" src="shelf/i-ivory-illusion.png" alt="Ivory Illusion product"></a><br><b>I · Ivory Illusion</b><br>Salon toner |
+| <a href="j-jelly-jive.png"><img width="172" src="shelf/j-jelly-jive.png" alt="Jelly Jive product"></a><br><b>J · Jelly Jive</b><br>Styling jelly | <a href="k-kink-keeper.png"><img width="172" src="shelf/k-kink-keeper.png" alt="Kink Keeper product"></a><br><b>K · Kink Keeper</b><br>Curl butter | <a href="l-lather-lounge.png"><img width="172" src="shelf/l-lather-lounge.png" alt="Lather Lounge product"></a><br><b>L · Lather Lounge</b><br>Clarifying shampoo |
+| <a href="m-mane-meringue.png"><img width="172" src="shelf/m-mane-meringue.png" alt="Mane Meringue product"></a><br><b>M · Mane Meringue</b><br>Hair mask | <a href="n-neat-nape.png"><img width="172" src="shelf/n-neat-nape.png" alt="Neat Nape product"></a><br><b>N · Neat Nape</b><br>Neck dusting powder | <a href="o-occipital-oracle.png"><img width="172" src="shelf/o-occipital-oracle.png" alt="Occipital Oracle product"></a><br><b>O · Occipital Oracle</b><br>Hair tonic |
+| <a href="p-perm-parlour.png"><img width="172" src="shelf/p-perm-parlour.png" alt="Perm Parlour product"></a><br><b>P · Perm Parlour</b><br>Perm kit | <a href="q-quiff-quake.png"><img width="172" src="shelf/q-quiff-quake.png" alt="Quiff Quake product"></a><br><b>Q · Quiff Quake</b><br>Root lift | <a href="r-roller-riot.png"><img width="172" src="shelf/r-roller-riot.png" alt="Roller Riot product"></a><br><b>R · Roller Riot</b><br>Setting lotion |
+| <a href="s-sideburn-swagger.png"><img width="172" src="shelf/s-sideburn-swagger.png" alt="Sideburn Swagger product"></a><br><b>S · Sideburn Swagger</b><br>Styling wax | <a href="t-tease-telex.png"><img width="172" src="shelf/t-tease-telex.png" alt="Tease Telex product"></a><br><b>T · Tease Telex</b><br>Texture spray | <a href="u-updo-uprising.png"><img width="172" src="shelf/u-updo-uprising.png" alt="Updo Uprising product"></a><br><b>U · Updo Uprising</b><br>Hairpins |
+| <a href="v-volume-velvet.png"><img width="172" src="shelf/v-volume-velvet.png" alt="Volume Velvet product"></a><br><b>V · Volume Velvet</b><br>Volumising mist | <a href="w-wave-warden.png"><img width="172" src="shelf/w-wave-warden.png" alt="Wave Warden product"></a><br><b>W · Wave Warden</b><br>Wave cream | <a href="x-xtra-xtravagance.png"><img width="172" src="shelf/x-xtra-xtravagance.png" alt="Xtra Xtravagance product"></a><br><b>X · Xtra Xtravagance</b><br>Glitter gel |
+| <a href="y-yesteryear-ylang.png"><img width="172" src="shelf/y-yesteryear-ylang.png" alt="Yesteryear Ylang product"></a><br><b>Y · Yesteryear Ylang</b><br>Conditioner | <a href="z-zigzag-zing.png"><img width="172" src="shelf/z-zigzag-zing.png" alt="Zigzag Zing product"></a><br><b>Z · Zigzag Zing</b><br>Finishing spray |  |
+
+## Placing these on a shelf
+
+Use the PNGs in `shelf/` for in-room stock and the larger masters for close-ups. In the catalog, each path is relative to `catalog.json`; resolve it against that file’s URL. The suggested height applies to the visible product, not to the surrounding transparent margin. `shelfAlphaBounds` gives the visible pixel rectangle at half alpha; place its bottom edge on the shelf. For stock behind transmissive glass, start with sRGB colour and a 0.5 alpha test on an opaque depth-writing material, rather than an ordinary blended billboard. These are flat front-facing sprites, not 3D containers or wrapped UV labels. No venue, collision, or furniture files changed.

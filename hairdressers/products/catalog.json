@@ -1,0 +1,515 @@
+{
+  "brand": "Curl Service",
+  "venue": "Shaggy Shears, Room 4",
+  "fictional": true,
+  "canvas": {
+    "master": [
+      1122,
+      1402
+    ],
+    "shelf": [
+      320,
+      400
+    ],
+    "colorSpace": "sRGB",
+    "alpha": true
+  },
+  "pathsRelativeTo": "catalog.json",
+  "items": [
+    {
+      "letter": "A",
+      "name": "Auburn Ambush",
+      "type": "Colour gloss",
+      "tagline": "A sneak attack on beige.",
+      "master": "a-auburn-ambush.png",
+      "shelf": "shelf/a-auburn-ambush.png",
+      "suggestedVisibleHeightM": 0.188,
+      "shelfAlphaBounds": {
+        "x": 48,
+        "y": 15,
+        "width": 224,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "B",
+      "name": "Bouffant Bounce",
+      "type": "Shampoo",
+      "tagline": "Big hair. Small problems.",
+      "master": "bouffant-bounce-shampoo.png",
+      "shelf": "shelf/b-bouffant-bounce.png",
+      "suggestedVisibleHeightM": 0.208,
+      "shelfAlphaBounds": {
+        "x": 10,
+        "y": 10,
+        "width": 300,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.975
+      ]
+    },
+    {
+      "letter": "C",
+      "name": "Curl Custard",
+      "type": "Curl cream",
+      "tagline": "Stir up a spiral.",
+      "master": "c-curl-custard.png",
+      "shelf": "shelf/c-curl-custard.png",
+      "suggestedVisibleHeightM": 0.09,
+      "shelfAlphaBounds": {
+        "x": 10,
+        "y": 51,
+        "width": 300,
+        "height": 344
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "D",
+      "name": "Detangle Disco",
+      "type": "Detangler",
+      "tagline": "Two-step past the knots.",
+      "master": "d-detangle-disco.png",
+      "shelf": "shelf/d-detangle-disco.png",
+      "suggestedVisibleHeightM": 0.224,
+      "shelfAlphaBounds": {
+        "x": 30,
+        "y": 15,
+        "width": 260,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "E",
+      "name": "Ends Elixir",
+      "type": "Hair serum",
+      "tagline": "Split decision.",
+      "master": "e-ends-elixir.png",
+      "shelf": "shelf/e-ends-elixir.png",
+      "suggestedVisibleHeightM": 0.129,
+      "shelfAlphaBounds": {
+        "x": 81,
+        "y": 15,
+        "width": 158,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "F",
+      "name": "Fringe Fizz",
+      "type": "Root mousse",
+      "tagline": "Bangs with a backbone.",
+      "master": "f-fringe-fizz.png",
+      "shelf": "shelf/f-fringe-fizz.png",
+      "suggestedVisibleHeightM": 0.238,
+      "shelfAlphaBounds": {
+        "x": 96,
+        "y": 15,
+        "width": 128,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "G",
+      "name": "Gloss Gossip",
+      "type": "Shine drops",
+      "tagline": "Your shine told first.",
+      "master": "g-gloss-gossip.png",
+      "shelf": "shelf/g-gloss-gossip.png",
+      "suggestedVisibleHeightM": 0.116,
+      "shelfAlphaBounds": {
+        "x": 13,
+        "y": 15,
+        "width": 294,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "H",
+      "name": "Helmet Hold",
+      "type": "Hairspray",
+      "tagline": "The wind can do one.",
+      "master": "helmet-hold-hairspray.png",
+      "shelf": "shelf/h-helmet-hold.png",
+      "suggestedVisibleHeightM": 0.251,
+      "shelfAlphaBounds": {
+        "x": 89,
+        "y": 10,
+        "width": 142,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.975
+      ]
+    },
+    {
+      "letter": "I",
+      "name": "Ivory Illusion",
+      "type": "Salon toner",
+      "tagline": "Brass? Never met her.",
+      "master": "i-ivory-illusion.png",
+      "shelf": "shelf/i-ivory-illusion.png",
+      "suggestedVisibleHeightM": 0.182,
+      "shelfAlphaBounds": {
+        "x": 25,
+        "y": 15,
+        "width": 270,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "J",
+      "name": "Jelly Jive",
+      "type": "Styling jelly",
+      "tagline": "Give that curl a beat.",
+      "master": "j-jelly-jive.png",
+      "shelf": "shelf/j-jelly-jive.png",
+      "suggestedVisibleHeightM": 0.169,
+      "shelfAlphaBounds": {
+        "x": 60,
+        "y": 15,
+        "width": 200,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "K",
+      "name": "Kink Keeper",
+      "type": "Curl butter",
+      "tagline": "Let the zigzag live.",
+      "master": "k-kink-keeper.png",
+      "shelf": "shelf/k-kink-keeper.png",
+      "suggestedVisibleHeightM": 0.083,
+      "shelfAlphaBounds": {
+        "x": 10,
+        "y": 58,
+        "width": 300,
+        "height": 337
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "L",
+      "name": "Lather Lounge",
+      "type": "Clarifying shampoo",
+      "tagline": "Even bubbles need a sit-down.",
+      "master": "l-lather-lounge.png",
+      "shelf": "shelf/l-lather-lounge.png",
+      "suggestedVisibleHeightM": 0.212,
+      "shelfAlphaBounds": {
+        "x": 45,
+        "y": 15,
+        "width": 230,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "M",
+      "name": "Mane Meringue",
+      "type": "Hair mask",
+      "tagline": "Fluff without the fuss.",
+      "master": "m-mane-meringue.png",
+      "shelf": "shelf/m-mane-meringue.png",
+      "suggestedVisibleHeightM": 0.105,
+      "shelfAlphaBounds": {
+        "x": 23,
+        "y": 15,
+        "width": 274,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "N",
+      "name": "Neat Nape",
+      "type": "Neck dusting powder",
+      "tagline": "Curtains for clippings.",
+      "master": "n-neat-nape.png",
+      "shelf": "shelf/n-neat-nape.png",
+      "suggestedVisibleHeightM": 0.132,
+      "shelfAlphaBounds": {
+        "x": 39,
+        "y": 15,
+        "width": 242,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "O",
+      "name": "Occipital Oracle",
+      "type": "Hair tonic",
+      "tagline": "Knows what’s behind you.",
+      "master": "o-occipital-oracle.png",
+      "shelf": "shelf/o-occipital-oracle.png",
+      "suggestedVisibleHeightM": 0.165,
+      "shelfAlphaBounds": {
+        "x": 44,
+        "y": 15,
+        "width": 232,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "P",
+      "name": "Perm Parlour",
+      "type": "Perm kit",
+      "tagline": "Mind the bend.",
+      "master": "p-perm-parlour.png",
+      "shelf": "shelf/p-perm-parlour.png",
+      "suggestedVisibleHeightM": 0.132,
+      "shelfAlphaBounds": {
+        "x": 15,
+        "y": 15,
+        "width": 290,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "Q",
+      "name": "Quiff Quake",
+      "type": "Root lift",
+      "tagline": "Upheaval at the roots.",
+      "master": "q-quiff-quake.png",
+      "shelf": "shelf/q-quiff-quake.png",
+      "suggestedVisibleHeightM": 0.235,
+      "shelfAlphaBounds": {
+        "x": 90,
+        "y": 15,
+        "width": 140,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "R",
+      "name": "Roller Riot",
+      "type": "Setting lotion",
+      "tagline": "Small rollers. Big opinions.",
+      "master": "r-roller-riot.png",
+      "shelf": "shelf/r-roller-riot.png",
+      "suggestedVisibleHeightM": 0.205,
+      "shelfAlphaBounds": {
+        "x": 45,
+        "y": 15,
+        "width": 230,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "S",
+      "name": "Sideburn Swagger",
+      "type": "Styling wax",
+      "tagline": "Long on confidence.",
+      "master": "s-sideburn-swagger.png",
+      "shelf": "shelf/s-sideburn-swagger.png",
+      "suggestedVisibleHeightM": 0.078,
+      "shelfAlphaBounds": {
+        "x": 10,
+        "y": 29,
+        "width": 300,
+        "height": 366
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "T",
+      "name": "Tease Telex",
+      "type": "Texture spray",
+      "tagline": "Urgent message: more volume.",
+      "master": "t-tease-telex.png",
+      "shelf": "shelf/t-tease-telex.png",
+      "suggestedVisibleHeightM": 0.22,
+      "shelfAlphaBounds": {
+        "x": 64,
+        "y": 15,
+        "width": 192,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "U",
+      "name": "Updo Uprising",
+      "type": "Hairpins",
+      "tagline": "Hold the fort.",
+      "master": "u-updo-uprising.png",
+      "shelf": "shelf/u-updo-uprising.png",
+      "suggestedVisibleHeightM": 0.154,
+      "shelfAlphaBounds": {
+        "x": 49,
+        "y": 15,
+        "width": 222,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "V",
+      "name": "Volume Velvet",
+      "type": "Volumising mist",
+      "tagline": "A little extra, darling.",
+      "master": "v-volume-velvet.png",
+      "shelf": "shelf/v-volume-velvet.png",
+      "suggestedVisibleHeightM": 0.21,
+      "shelfAlphaBounds": {
+        "x": 59,
+        "y": 15,
+        "width": 202,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "W",
+      "name": "Wave Warden",
+      "type": "Wave cream",
+      "tagline": "Keep the bends in line.",
+      "master": "w-wave-warden.png",
+      "shelf": "shelf/w-wave-warden.png",
+      "suggestedVisibleHeightM": 0.185,
+      "shelfAlphaBounds": {
+        "x": 10,
+        "y": 18,
+        "width": 300,
+        "height": 377
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "X",
+      "name": "Xtra Xtravagance",
+      "type": "Glitter gel",
+      "tagline": "Subtle was fully booked.",
+      "master": "x-xtra-xtravagance.png",
+      "shelf": "shelf/x-xtra-xtravagance.png",
+      "suggestedVisibleHeightM": 0.147,
+      "shelfAlphaBounds": {
+        "x": 10,
+        "y": 15,
+        "width": 300,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "Y",
+      "name": "Yesteryear Ylang",
+      "type": "Conditioner",
+      "tagline": "Smells like an encore.",
+      "master": "y-yesteryear-ylang.png",
+      "shelf": "shelf/y-yesteryear-ylang.png",
+      "suggestedVisibleHeightM": 0.204,
+      "shelfAlphaBounds": {
+        "x": 29,
+        "y": 15,
+        "width": 262,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    },
+    {
+      "letter": "Z",
+      "name": "Zigzag Zing",
+      "type": "Finishing spray",
+      "tagline": "Static can take a day off.",
+      "master": "z-zigzag-zing.png",
+      "shelf": "shelf/z-zigzag-zing.png",
+      "suggestedVisibleHeightM": 0.229,
+      "shelfAlphaBounds": {
+        "x": 65,
+        "y": 15,
+        "width": 190,
+        "height": 380
+      },
+      "shelfAnchorUV": [
+        0.5,
+        0.9875
+      ]
+    }
+  ],
+  "shelfAnchorConvention": "UV with origin at top left; repeat or crop only deliberately. Anchor the visible bottom on the shelf. Suggested height is for visible alpha."
+}
