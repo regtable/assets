@@ -12,22 +12,22 @@
   },
   "room_bounds": {
     "min": [
-      0.605,
+      -3.535,
       0.015,
       -11.575
     ],
     "max": [
       3.545,
-      1.045,
+      1.94,
       -9.455
     ],
     "size": [
-      2.94,
-      1.03,
+      7.08,
+      1.925,
       2.12
     ]
   },
-  "colliders_count": 4,
+  "colliders_count": 8,
   "colliders": [
     {
       "id": "dinernook_obstacle_1",
@@ -151,6 +151,130 @@
         3.185,
         0.53,
         -11.155
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_5",
+      "name": "Diner_Jukebox_Unit",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.84,
+        0.9239,
+        -11.2608
+      ],
+      "size": [
+        1.07,
+        1.8158,
+        0.5798
+      ],
+      "min": [
+        -1.375,
+        0.016,
+        -11.5507
+      ],
+      "max": [
+        -0.305,
+        1.8318,
+        -10.9709
+      ],
+      "worldPosition": [
+        -0.84,
+        0.9239,
+        -11.2608
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_6",
+      "name": "Diner_Souvenirs_Sauces_Shelf",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.915,
+        0.9775,
+        -11.259
+      ],
+      "size": [
+        1.24,
+        1.925,
+        0.512
+      ],
+      "min": [
+        -3.535,
+        0.015,
+        -11.515
+      ],
+      "max": [
+        -2.295,
+        1.94,
+        -11.003
+      ],
+      "worldPosition": [
+        -2.915,
+        0.9775,
+        -11.259
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_7",
+      "name": "Diner_Nook_Plant_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -1.8116,
+        0.7072,
+        -11.2175
+      ],
+      "size": [
+        0.3439,
+        1.3844,
+        0.4278
+      ],
+      "min": [
+        -1.9835,
+        0.015,
+        -11.4314
+      ],
+      "max": [
+        -1.6397,
+        1.3994,
+        -11.0036
+      ],
+      "worldPosition": [
+        -1.8116,
+        0.7072,
+        -11.2175
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_8",
+      "name": "Diner_Nook_Plant_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.1385,
+        0.7079,
+        -11.2173
+      ],
+      "size": [
+        0.3268,
+        1.3858,
+        0.4484
+      ],
+      "min": [
+        -0.0249,
+        0.015,
+        -11.4415
+      ],
+      "max": [
+        0.3019,
+        1.4008,
+        -10.9931
+      ],
+      "worldPosition": [
+        0.1385,
+        0.7079,
+        -11.2173
       ]
     }
   ]
