@@ -1,0 +1,218 @@
+{
+  "collection": "Harmony Hospital Pharma",
+  "setting": "Sunset 76 hospital",
+  "width": 1122,
+  "height": 1402,
+  "format": "PNG RGBA",
+  "fictional": true,
+  "items": [
+    {
+      "letter": "A",
+      "name": "Aftercare Assist",
+      "pack": "bottle",
+      "tagline": "Put your feet up. Clock says so.",
+      "png": "a-aftercare-assist-bottle.png",
+      "thumbnail": "thumbs/a.webp"
+    },
+    {
+      "letter": "B",
+      "name": "Bedside Boost",
+      "pack": "bottle",
+      "tagline": "For when the bed wins.",
+      "png": "b-bedside-boost-bottle.png",
+      "thumbnail": "thumbs/b.webp"
+    },
+    {
+      "letter": "C",
+      "name": "Chart Chums",
+      "pack": "box",
+      "tagline": "Initial here. Gossip later.",
+      "png": "c-chart-chums-box.png",
+      "thumbnail": "thumbs/c.webp"
+    },
+    {
+      "letter": "D",
+      "name": "Dozy Drops",
+      "pack": "bottle",
+      "tagline": "The duvet made me do it.",
+      "png": "d-dozy-drops-bottle.png",
+      "thumbnail": "thumbs/d.webp"
+    },
+    {
+      "letter": "E",
+      "name": "Exam Extras",
+      "pack": "box",
+      "tagline": "No pop quiz. Promise.",
+      "png": "e-exam-extras-box.png",
+      "thumbnail": "thumbs/e.webp"
+    },
+    {
+      "letter": "F",
+      "name": "Fret Fizz",
+      "pack": "bottle",
+      "tagline": "Grumble in a lower register.",
+      "png": "f-fret-fizz-bottle.png",
+      "thumbnail": "thumbs/f.webp"
+    },
+    {
+      "letter": "G",
+      "name": "Gown Guards",
+      "pack": "box",
+      "tagline": "Which way round? Great question.",
+      "png": "g-gown-guards-box.png",
+      "thumbnail": "thumbs/g.webp"
+    },
+    {
+      "letter": "H",
+      "name": "Hallway Hush",
+      "pack": "bottle",
+      "tagline": "Shhh. The wheels are thinking.",
+      "png": "h-hallway-hush-bottle.png",
+      "thumbnail": "thumbs/h.webp"
+    },
+    {
+      "letter": "I",
+      "name": "Intake Icebreakers",
+      "pack": "box",
+      "tagline": "Small talk, shrink-wrapped.",
+      "png": "i-intake-icebreakers-box.png",
+      "thumbnail": "thumbs/i.webp"
+    },
+    {
+      "letter": "J",
+      "name": "Jitter Jars",
+      "pack": "bottle",
+      "tagline": "Even the lid's fidgeting.",
+      "png": "j-jitter-jars-bottle.png",
+      "thumbnail": "thumbs/j.webp"
+    },
+    {
+      "letter": "K",
+      "name": "Knee Knacks",
+      "pack": "box",
+      "tagline": "The floor sends its regards.",
+      "png": "k-knee-knacks-box.png",
+      "thumbnail": "thumbs/k.webp"
+    },
+    {
+      "letter": "L",
+      "name": "Lobby Lull",
+      "pack": "bottle",
+      "tagline": "The chairs have stories.",
+      "png": "l-lobby-lull-bottle.png",
+      "thumbnail": "thumbs/l.webp"
+    },
+    {
+      "letter": "M",
+      "name": "Midnight Menders",
+      "pack": "box",
+      "tagline": "Coffee not included.",
+      "png": "m-midnight-menders-box.png",
+      "thumbnail": "thumbs/m.webp"
+    },
+    {
+      "letter": "N",
+      "name": "Noon Nudge",
+      "pack": "bottle",
+      "tagline": "Lunch break called.",
+      "png": "n-noon-nudge-bottle.png",
+      "thumbnail": "thumbs/n.webp"
+    },
+    {
+      "letter": "O",
+      "name": "Observation Owls",
+      "pack": "box",
+      "tagline": "Very good at looking.",
+      "png": "o-observation-owls-box.png",
+      "thumbnail": "thumbs/o.webp"
+    },
+    {
+      "letter": "P",
+      "name": "Pager Perks",
+      "pack": "bottle",
+      "tagline": "Buzz responsibly.",
+      "png": "p-pager-perks-bottle.png",
+      "thumbnail": "thumbs/p.webp"
+    },
+    {
+      "letter": "Q",
+      "name": "Queue Quiets",
+      "pack": "box",
+      "tagline": "Number 43. Still 43.",
+      "png": "q-queue-quiets-box.png",
+      "thumbnail": "thumbs/q.webp"
+    },
+    {
+      "letter": "R",
+      "name": "Recovery Rounds",
+      "pack": "box",
+      "tagline": "Back on your feet-ish.",
+      "png": "r-recovery-rounds-box.png",
+      "thumbnail": "thumbs/r.webp"
+    },
+    {
+      "letter": "S",
+      "name": "Slipper Squad",
+      "pack": "bottle",
+      "tagline": "Quiet feet. Loud opinions.",
+      "png": "s-slipper-squad-bottle.png",
+      "thumbnail": "thumbs/s.webp"
+    },
+    {
+      "letter": "T",
+      "name": "Trolley Tuck",
+      "pack": "box",
+      "tagline": "Squeaks sold separately.",
+      "png": "t-trolley-tuck-box.png",
+      "thumbnail": "thumbs/t.webp"
+    },
+    {
+      "letter": "U",
+      "name": "Upstairs Uplift",
+      "pack": "bottle",
+      "tagline": "The lift's on break.",
+      "png": "u-upstairs-uplift-bottle.png",
+      "thumbnail": "thumbs/u.webp"
+    },
+    {
+      "letter": "V",
+      "name": "Visiting Vouchers",
+      "pack": "box",
+      "tagline": "In and out before the pudding.",
+      "png": "v-visiting-vouchers-box.png",
+      "thumbnail": "thumbs/v.webp"
+    },
+    {
+      "letter": "W",
+      "name": "Ward Wobbles",
+      "pack": "bottle",
+      "tagline": "A little sideways, thanks.",
+      "png": "w-ward-wobbles-bottle.png",
+      "thumbnail": "thumbs/w.webp"
+    },
+    {
+      "letter": "X",
+      "name": "Xenon Xylophones",
+      "pack": "box",
+      "tagline": "Read the scan in B-flat.",
+      "png": "x-xenon-xylophones-box.png",
+      "thumbnail": "thumbs/x.webp"
+    },
+    {
+      "letter": "Y",
+      "name": "Yawning Yardsticks",
+      "pack": "bottle",
+      "tagline": "Measure once. Yawn twice.",
+      "png": "y-yawning-yardsticks-bottle.png",
+      "thumbnail": "thumbs/y.webp"
+    },
+    {
+      "letter": "Z",
+      "name": "Zip Zappers",
+      "pack": "box",
+      "tagline": "Closing time, finally.",
+      "png": "z-zip-zappers-box.png",
+      "thumbnail": "thumbs/z.webp"
+    }
+  ]
+}
