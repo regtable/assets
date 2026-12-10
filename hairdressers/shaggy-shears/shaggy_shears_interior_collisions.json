@@ -10,39 +10,641 @@
   ],
   "colliders": [
     {
-      "id": "waiting-sofa",
+      "id": "Black and brass retail backing",
       "type": "box",
       "min": [
-        -4.723,
-        -0.778,
-        0.22
+        4.76205,
+        0.0975,
+        2.14921
       ],
       "max": [
-        -2.661,
-        1.499,
-        4.7
+        4.97305,
+        2.7085,
+        4.79421
       ]
     },
     {
-      "id": "waiting-magazine-table",
+      "id": "Perm 02 dryer dome",
       "type": "box",
       "min": [
-        -3.43958,
-        0.014,
-        1.82297
+        3.255,
+        1.525,
+        -2.64685
       ],
       "max": [
-        -2.38642,
-        0.545,
-        3.25703
+        4.325,
+        2.093,
+        -1.67315
       ]
     },
     {
-      "id": "waiting-floor-lamp",
+      "id": "Perm 03 dryer dome",
+      "type": "box",
+      "min": [
+        3.255,
+        1.525,
+        -4.13685
+      ],
+      "max": [
+        4.325,
+        2.093,
+        -3.16315
+      ]
+    },
+    {
+      "id": "Perm 01 dryer dome",
+      "type": "box",
+      "min": [
+        3.255,
+        1.525,
+        -1.15685
+      ],
+      "max": [
+        4.325,
+        2.093,
+        -0.18315
+      ]
+    },
+    {
+      "id": "Waiting sofa black shell",
+      "type": "box",
+      "min": [
+        -4.592,
+        0.145,
+        1.245
+      ],
+      "max": [
+        -3.672,
+        0.405,
+        3.675
+      ]
+    },
+    {
+      "id": "Waiting sofa low back",
+      "type": "box",
+      "min": [
+        -4.65976,
+        0.32129,
+        1.305
+      ],
+      "max": [
+        -4.34424,
+        1.08071,
+        3.615
+      ]
+    },
+    {
+      "id": "Vanity 01 backing",
+      "type": "box",
+      "min": [
+        -4.955,
+        1.246,
+        -1.173
+      ],
+      "max": [
+        -4.81,
+        3.126,
+        0.333
+      ]
+    },
+    {
+      "id": "Vanity 02 backing",
+      "type": "box",
+      "min": [
+        -4.955,
+        1.246,
+        -2.933
+      ],
+      "max": [
+        -4.81,
+        3.126,
+        -1.427
+      ]
+    },
+    {
+      "id": "Wash basin pedestal enamel housing",
+      "type": "box",
+      "min": [
+        -4.83,
+        0.074,
+        -4.275
+      ],
+      "max": [
+        -4.22,
+        0.984,
+        -3.565
+      ]
+    },
+    {
+      "id": "Black and brass retail backing.002",
+      "type": "box",
+      "min": [
+        4.82816,
+        0.0618,
+        0.18223
+      ],
+      "max": [
+        4.9619,
+        1.71676,
+        1.85874
+      ]
+    },
+    {
+      "id": "Backwash reclining padded back",
+      "type": "box",
+      "min": [
+        -4.19738,
+        0.56509,
+        -4.313
+      ],
+      "max": [
+        -3.32262,
+        1.07491,
+        -3.527
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 sweeping base",
+      "type": "box",
+      "min": [
+        2.16227,
+        0.025,
+        2.14554
+      ],
+      "max": [
+        2.93227,
+        0.195,
+        4.77787
+      ]
+    },
+    {
+      "id": "Actual hollow black shampoo bowl",
+      "type": "box",
+      "min": [
+        -4.90392,
+        0.91599,
+        -4.42602
+      ],
+      "max": [
+        -3.91608,
+        1.227,
+        -3.41398
+      ]
+    },
+    {
+      "id": "Backwash light arch backing",
+      "type": "box",
+      "min": [
+        -4.977,
+        1.576,
+        -4.588
+      ],
+      "max": [
+        -4.832,
+        3.051,
+        -3.252
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 sweeping base.002",
+      "type": "box",
+      "min": [
+        -4.95338,
+        0.025,
+        4.0756
+      ],
+      "max": [
+        -3.03338,
+        0.195,
+        4.8456
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 sweeping base.003",
+      "type": "box",
+      "min": [
+        -4.95338,
+        0.025,
+        4.06261
+      ],
+      "max": [
+        -3.03338,
+        0.195,
+        4.83261
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 curved lacquer top",
+      "type": "box",
+      "min": [
+        2.13727,
+        0.992,
+        2.0907
+      ],
+      "max": [
+        2.95727,
+        1.102,
+        4.83271
+      ]
+    },
+    {
+      "id": "Cabinet curved side.001",
+      "type": "box",
+      "min": [
+        4.35855,
+        0.08,
+        4.67771
+      ],
+      "max": [
+        4.90655,
+        2.71,
+        4.83771
+      ]
+    },
+    {
+      "id": "Cabinet curved side",
+      "type": "box",
+      "min": [
+        4.35855,
+        0.08,
+        2.10571
+      ],
+      "max": [
+        4.90655,
+        2.71,
+        2.26571
+      ]
+    },
+    {
+      "id": "Wash chaise low pedestal",
+      "type": "box",
+      "min": [
+        -3.803,
+        0.038,
+        -4.339
+      ],
+      "max": [
+        -2.513,
+        0.244,
+        -3.501
+      ]
+    },
+    {
+      "id": "Vanity 02 drawer carcass",
+      "type": "box",
+      "min": [
+        -4.9605,
+        0.275,
+        -1.9105
+      ],
+      "max": [
+        -4.3195,
+        0.917,
+        -1.3955
+      ]
+    },
+    {
+      "id": "Vanity 01 drawer carcass",
+      "type": "box",
+      "min": [
+        -4.9605,
+        0.275,
+        -0.1505
+      ],
+      "max": [
+        -4.3195,
+        0.917,
+        0.3645
+      ]
+    },
+    {
+      "id": "Vanity 02 other end pedestal",
+      "type": "box",
+      "min": [
+        -4.9575,
+        0.1135,
+        -2.966
+      ],
+      "max": [
+        -4.3225,
+        0.9165,
+        -2.574
+      ]
+    },
+    {
+      "id": "Vanity 01 other end pedestal",
+      "type": "box",
+      "min": [
+        -4.9575,
+        0.1135,
+        -1.206
+      ],
+      "max": [
+        -4.3225,
+        0.9165,
+        -0.814
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 curved lacquer top.003",
+      "type": "box",
+      "min": [
+        -4.99338,
+        0.992,
+        4.03761
+      ],
+      "max": [
+        -2.99338,
+        1.102,
+        4.85761
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 curved lacquer top.002",
+      "type": "box",
+      "min": [
+        -4.99338,
+        0.992,
+        4.0506
+      ],
+      "max": [
+        -2.99338,
+        1.102,
+        4.8706
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 staff drawers",
+      "type": "box",
+      "min": [
+        2.60927,
+        0.199,
+        3.71534
+      ],
+      "max": [
+        2.90127,
+        0.949,
+        4.52423
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 compartment backing",
+      "type": "box",
+      "min": [
+        2.51727,
+        0.191,
+        2.34777
+      ],
+      "max": [
+        2.60527,
+        0.977,
+        4.57564
+      ]
+    },
+    {
+      "id": "Vanity 01 champagne frame",
+      "type": "box",
+      "min": [
+        -4.814,
+        1.31,
+        -1.115
+      ],
+      "max": [
+        -4.756,
+        3.07,
+        0.275
+      ]
+    },
+    {
+      "id": "Vanity 02 champagne frame",
+      "type": "box",
+      "min": [
+        -4.814,
+        1.31,
+        -2.875
+      ],
+      "max": [
+        -4.756,
+        3.07,
+        -1.485
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 corner north",
+      "type": "box",
+      "min": [
+        2.17727,
+        0.184,
+        2.13937
+      ],
+      "max": [
+        2.91727,
+        0.968,
+        2.3793
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 corner south",
+      "type": "box",
+      "min": [
+        2.17727,
+        0.184,
+        4.54411
+      ],
+      "max": [
+        2.91727,
+        0.968,
+        4.78404
+      ]
+    },
+    {
+      "id": "Vanity 02 laminate working top",
+      "type": "box",
+      "min": [
+        -4.951,
+        0.917,
+        -3.015
+      ],
+      "max": [
+        -4.049,
+        1.005,
+        -1.345
+      ]
+    },
+    {
+      "id": "Vanity 01 laminate working top",
+      "type": "box",
+      "min": [
+        -4.951,
+        0.917,
+        -1.255
+      ],
+      "max": [
+        -4.049,
+        1.005,
+        0.415
+      ]
+    },
+    {
+      "id": "Waiting sofa separate tufted back",
+      "type": "box",
+      "min": [
+        -4.54982,
+        0.45419,
+        1.371
+      ],
+      "max": [
+        -4.25018,
+        1.06181,
+        2.083
+      ]
+    },
+    {
+      "id": "Waiting sofa separate tufted back.001",
+      "type": "box",
+      "min": [
+        -4.54982,
+        0.45419,
+        2.104
+      ],
+      "max": [
+        -4.25018,
+        1.06181,
+        2.816
+      ]
+    },
+    {
+      "id": "Waiting sofa separate tufted back.002",
+      "type": "box",
+      "min": [
+        -4.54982,
+        0.45419,
+        2.837
+      ],
+      "max": [
+        -4.25018,
+        1.06181,
+        3.549
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 staff drawers.002",
+      "type": "box",
+      "min": [
+        -3.80838,
+        0.199,
+        4.1066
+      ],
+      "max": [
+        -3.21838,
+        0.949,
+        4.3986
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 staff drawers.003",
+      "type": "box",
+      "min": [
+        -4.76838,
+        0.199,
+        4.50961
+      ],
+      "max": [
+        -4.17838,
+        0.949,
+        4.80161
+      ]
+    },
+    {
+      "id": "Perm 01 rolled back shell",
+      "type": "box",
+      "min": [
+        3.94679,
+        0.55164,
+        -1.051
+      ],
+      "max": [
+        4.20321,
+        1.19436,
+        -0.289
+      ]
+    },
+    {
+      "id": "Perm 02 rolled back shell",
+      "type": "box",
+      "min": [
+        3.94679,
+        0.55164,
+        -2.541
+      ],
+      "max": [
+        4.20321,
+        1.19436,
+        -1.779
+      ]
+    },
+    {
+      "id": "Perm 03 rolled back shell",
+      "type": "box",
+      "min": [
+        3.94679,
+        0.55164,
+        -4.031
+      ],
+      "max": [
+        4.20321,
+        1.19436,
+        -3.269
+      ]
+    },
+    {
+      "id": "Vanity 01 rolled back shell",
+      "type": "box",
+      "min": [
+        -2.70321,
+        0.55164,
+        -0.801
+      ],
+      "max": [
+        -2.44679,
+        1.19436,
+        -0.039
+      ]
+    },
+    {
+      "id": "Vanity 02 rolled back shell",
+      "type": "box",
+      "min": [
+        -2.70321,
+        0.55164,
+        -2.561
+      ],
+      "max": [
+        -2.44679,
+        1.19436,
+        -1.799
+      ]
+    },
+    {
+      "id": "Chaise lower mechanical box",
+      "type": "box",
+      "min": [
+        -3.7315,
+        0.1975,
+        -4.2325
+      ],
+      "max": [
+        -2.7845,
+        0.4085,
+        -3.6075
+      ]
+    },
+    {
+      "id": "Bell-shaped gold floor lamp shade",
       "type": "box",
       "min": [
         -4.786,
-        0.004,
+        1.77,
         0.664
       ],
       "max": [
@@ -52,189 +654,1281 @@
       ]
     },
     {
-      "id": "shampoo-recliner",
+      "id": "Wash seat curved shell",
       "type": "box",
       "min": [
-        -5.0,
-        -0.377,
-        -5.373
+        -3.4755,
+        0.4025,
+        -4.3275
       ],
       "max": [
-        -1.769,
-        2.004,
-        -2.467
+        -2.7045,
+        0.5995,
+        -3.5125
       ]
     },
     {
-      "id": "ceramic-shampoo-basin",
+      "id": "Coffee table black laminate",
       "type": "box",
       "min": [
-        -5.841,
-        -0.06,
-        -5.12
+        -3.43255,
+        0.464,
+        1.83
       ],
       "max": [
-        -3.531,
-        2.45,
-        -2.43
+        -2.39345,
+        0.545,
+        3.25
       ]
     },
     {
-      "id": "checkout-desk",
+      "id": "Perm 01 rear rubber cable",
       "type": "box",
       "min": [
-        1.92927,
-        -0.625,
-        2.0907
+        4.50828,
+        0.12111,
+        -0.90152
       ],
       "max": [
-        3.95527,
-        1.775,
-        5.62789
+        4.94804,
+        1.85315,
+        -0.74833
       ]
     },
     {
-      "id": "right-wall-retail-shelf",
+      "id": "Perm 02 rear rubber cable",
       "type": "box",
       "min": [
-        4.27855,
-        0.08,
-        2.10571
+        4.50828,
+        0.12111,
+        -2.39152
       ],
       "max": [
-        4.97305,
+        4.94804,
+        1.85315,
+        -2.23833
+      ]
+    },
+    {
+      "id": "Perm 03 rear rubber cable",
+      "type": "box",
+      "min": [
+        4.50828,
+        0.12111,
+        -3.88152
+      ],
+      "max": [
+        4.94804,
+        1.85315,
+        -3.72833
+      ]
+    },
+    {
+      "id": "Wash seat cushion",
+      "type": "box",
+      "min": [
+        -3.4615,
+        0.5295,
+        -4.3095
+      ],
+      "max": [
+        -2.6925,
+        0.7225,
+        -3.5305
+      ]
+    },
+    {
+      "id": "Waiting sofa individual seat",
+      "type": "box",
+      "min": [
+        -4.374,
+        0.3725,
+        1.3695
+      ],
+      "max": [
+        -3.728,
+        0.6175,
+        2.0845
+      ]
+    },
+    {
+      "id": "Waiting sofa individual seat.001",
+      "type": "box",
+      "min": [
+        -4.374,
+        0.3725,
+        2.1025
+      ],
+      "max": [
+        -3.728,
+        0.6175,
+        2.8175
+      ]
+    },
+    {
+      "id": "Waiting sofa individual seat.002",
+      "type": "box",
+      "min": [
+        -4.374,
+        0.3725,
+        2.8355
+      ],
+      "max": [
+        -3.728,
+        0.6175,
+        3.5505
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 compartment backing.002",
+      "type": "box",
+      "min": [
+        -4.80588,
+        0.191,
+        4.4026
+      ],
+      "max": [
+        -3.18088,
+        0.977,
+        4.4906
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 compartment backing.003",
+      "type": "box",
+      "min": [
+        -4.80588,
+        0.191,
+        4.41761
+      ],
+      "max": [
+        -3.18088,
+        0.977,
+        4.50561
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 gold counterline",
+      "type": "box",
+      "min": [
+        2.13127,
+        0.9725,
+        2.10304
+      ],
+      "max": [
+        2.95527,
+        1.0195,
+        4.82037
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank",
+      "type": "box",
+      "min": [
+        4.34255,
+        0.1735,
+        2.22171
+      ],
+      "max": [
+        4.90255,
+        0.2465,
+        4.7217
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.001",
+      "type": "box",
+      "min": [
+        4.34255,
+        0.5585,
+        2.22171
+      ],
+      "max": [
+        4.90255,
+        0.6315,
+        4.7217
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.002",
+      "type": "box",
+      "min": [
+        4.34255,
+        0.9755,
+        2.22171
+      ],
+      "max": [
+        4.90255,
+        1.0485,
+        4.7217
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.003",
+      "type": "box",
+      "min": [
+        4.34255,
+        1.4085,
+        2.22171
+      ],
+      "max": [
+        4.90255,
+        1.4815,
+        4.7217
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.004",
+      "type": "box",
+      "min": [
+        4.34255,
+        1.8385,
+        2.22171
+      ],
+      "max": [
+        4.90255,
+        1.9115,
+        4.7217
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.005",
+      "type": "box",
+      "min": [
+        4.34255,
+        2.2615,
+        2.22171
+      ],
+      "max": [
+        4.90255,
+        2.3345,
+        4.7217
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.006",
+      "type": "box",
+      "min": [
+        4.34255,
+        2.6475,
+        2.22171
+      ],
+      "max": [
+        4.90255,
         2.7205,
-        4.83771
+        4.7217
       ]
     },
     {
-      "id": "second-retail-shelf",
+      "id": "Counter cabinet \u2022 corner south.003",
       "type": "box",
       "min": [
-        4.27855,
-        0.08,
-        2.10571
+        -4.95788,
+        0.184,
+        4.07761
       ],
       "max": [
-        4.97305,
-        2.7205,
-        4.83771
+        -4.78288,
+        0.968,
+        4.81761
       ]
     },
     {
-      "id": "retail-shelf-3",
+      "id": "Counter cabinet \u2022 corner north.002",
       "type": "box",
       "min": [
-        4.5217,
+        -4.95788,
+        0.184,
+        4.0906
+      ],
+      "max": [
+        -4.78288,
+        0.968,
+        4.8306
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 corner north.003",
+      "type": "box",
+      "min": [
+        -3.20388,
+        0.184,
+        4.07761
+      ],
+      "max": [
+        -3.02888,
+        0.968,
+        4.81761
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 corner south.002",
+      "type": "box",
+      "min": [
+        -3.20388,
+        0.184,
+        4.0906
+      ],
+      "max": [
+        -3.02888,
+        0.968,
+        4.8306
+      ]
+    },
+    {
+      "id": "Backwash light arch champagne frame",
+      "type": "box",
+      "min": [
+        -4.836,
+        1.64,
+        -4.53
+      ],
+      "max": [
+        -4.778,
+        2.995,
+        -3.31
+      ]
+    },
+    {
+      "id": "Vanity 01 padded back",
+      "type": "box",
+      "min": [
+        -2.75885,
+        0.57955,
+        -0.78
+      ],
+      "max": [
+        -2.54715,
+        1.19445,
+        -0.06
+      ]
+    },
+    {
+      "id": "Vanity 02 padded back",
+      "type": "box",
+      "min": [
+        -2.75885,
+        0.57955,
+        -2.54
+      ],
+      "max": [
+        -2.54715,
+        1.19445,
+        -1.82
+      ]
+    },
+    {
+      "id": "Perm 01 padded back",
+      "type": "box",
+      "min": [
+        3.89115,
+        0.57955,
+        -1.03
+      ],
+      "max": [
+        4.10285,
+        1.19445,
+        -0.31
+      ]
+    },
+    {
+      "id": "Perm 02 padded back",
+      "type": "box",
+      "min": [
+        3.89115,
+        0.57955,
+        -2.52
+      ],
+      "max": [
+        4.10285,
+        1.19445,
+        -1.8
+      ]
+    },
+    {
+      "id": "Perm 03 padded back",
+      "type": "box",
+      "min": [
+        3.89115,
+        0.57955,
+        -4.01
+      ],
+      "max": [
+        4.10285,
+        1.19445,
+        -3.29
+      ]
+    },
+    {
+      "id": "Chaise long calf support",
+      "type": "box",
+      "min": [
+        -2.76158,
+        0.44464,
+        -4.263
+      ],
+      "max": [
+        -2.17642,
+        0.66336,
+        -3.577
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 gold counterline.003",
+      "type": "box",
+      "min": [
+        -4.98438,
+        0.9725,
+        4.03161
+      ],
+      "max": [
+        -3.00238,
+        1.0195,
+        4.85561
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 gold counterline.002",
+      "type": "box",
+      "min": [
+        -4.98438,
+        0.9725,
+        4.0526
+      ],
+      "max": [
+        -3.00238,
+        1.0195,
+        4.8766
+      ]
+    },
+    {
+      "id": "Vanity 02 piped seat cushion",
+      "type": "box",
+      "min": [
+        -3.25,
+        0.4795,
+        -2.535
+      ],
+      "max": [
+        -2.61,
+        0.6445,
+        -1.825
+      ]
+    },
+    {
+      "id": "Perm 02 piped seat cushion",
+      "type": "box",
+      "min": [
+        3.4,
+        0.4795,
+        -2.515
+      ],
+      "max": [
+        4.04,
+        0.6445,
+        -1.805
+      ]
+    },
+    {
+      "id": "Vanity 01 piped seat cushion",
+      "type": "box",
+      "min": [
+        -3.25,
+        0.4795,
+        -0.775
+      ],
+      "max": [
+        -2.61,
+        0.6445,
+        -0.065
+      ]
+    },
+    {
+      "id": "Perm 01 piped seat cushion",
+      "type": "box",
+      "min": [
+        3.4,
+        0.4795,
+        -1.025
+      ],
+      "max": [
+        4.04,
+        0.6445,
+        -0.315
+      ]
+    },
+    {
+      "id": "Perm 03 piped seat cushion",
+      "type": "box",
+      "min": [
+        3.4,
+        0.4795,
+        -4.005
+      ],
+      "max": [
+        4.04,
+        0.6445,
+        -3.295
+      ]
+    },
+    {
+      "id": "Perm 03 spun gold rolled rim",
+      "type": "box",
+      "min": [
+        3.253,
+        1.501,
+        -4.13867
+      ],
+      "max": [
+        4.327,
+        1.57,
+        -3.16133
+      ]
+    },
+    {
+      "id": "Perm 01 spun gold rolled rim",
+      "type": "box",
+      "min": [
+        3.253,
+        1.501,
+        -1.15867
+      ],
+      "max": [
+        4.327,
+        1.57,
+        -0.18133
+      ]
+    },
+    {
+      "id": "Perm 02 spun gold rolled rim",
+      "type": "box",
+      "min": [
+        3.253,
+        1.501,
+        -2.64867
+      ],
+      "max": [
+        4.327,
+        1.57,
+        -1.67133
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 low brass stripe",
+      "type": "box",
+      "min": [
+        2.15027,
+        0.1645,
+        2.14212
+      ],
+      "max": [
+        2.93227,
+        0.1995,
+        4.78129
+      ]
+    },
+    {
+      "id": "Chaise brass railing",
+      "type": "box",
+      "min": [
+        -3.81846,
+        0.60834,
+        -3.59512
+      ],
+      "max": [
+        -2.73911,
+        0.94787,
+        -3.41043
+      ]
+    },
+    {
+      "id": "Chaise brass railing.001",
+      "type": "box",
+      "min": [
+        -3.81846,
+        0.60834,
+        -4.42957
+      ],
+      "max": [
+        -2.73911,
+        0.94787,
+        -4.24488
+      ]
+    },
+    {
+      "id": "Cabinet curved side.004",
+      "type": "box",
+      "min": [
+        4.5724,
         0.05071,
         0.15466
       ],
       "max": [
-        4.9619,
-        1.72437,
-        1.88631
+        4.91975,
+        1.71771,
+        0.25607
       ]
     },
     {
-      "id": "retail-shelf-4",
+      "id": "Cabinet curved side.005",
       "type": "box",
       "min": [
-        4.5217,
+        4.5724,
         0.05071,
-        0.15466
+        1.7849
       ],
       "max": [
-        4.9619,
-        1.72437,
+        4.91975,
+        1.71771,
         1.88631
       ]
     },
     {
-      "id": "checkout-desk-2",
+      "id": "Perm 03 curved seat shell",
       "type": "box",
       "min": [
-        1.92927,
-        -0.625,
-        2.0907
+        3.39,
+        0.43,
+        -4.03
       ],
       "max": [
-        3.95527,
-        1.775,
-        5.62789
+        4.09,
+        0.54,
+        -3.27
       ]
     },
     {
-      "id": "checkout-desk-3",
+      "id": "Vanity 01 curved seat shell",
       "type": "box",
       "min": [
-        -4.99338,
-        -0.625,
-        3.0526
+        -3.26,
+        0.43,
+        -0.8
       ],
       "max": [
-        -2.41338,
-        1.775,
-        5.0786
+        -2.56,
+        0.54,
+        -0.04
       ]
     },
     {
-      "id": "checkout-desk-4",
+      "id": "Vanity 02 curved seat shell",
       "type": "box",
       "min": [
-        -5.57338,
-        -0.625,
-        3.82961
+        -3.26,
+        0.43,
+        -2.56
       ],
       "max": [
-        -2.99338,
-        1.775,
-        5.85561
+        -2.56,
+        0.54,
+        -1.8
       ]
     },
     {
-      "id": "perm-1-chair",
+      "id": "Perm 01 curved seat shell",
       "type": "box",
       "min": [
-        2.427,
-        -0.82,
-        -2.12
+        3.39,
+        0.43,
+        -1.05
       ],
       "max": [
-        5.07,
-        2.085,
-        0.78
+        4.09,
+        0.54,
+        -0.29
       ]
     },
     {
-      "id": "perm-1-post",
+      "id": "Perm 02 curved seat shell",
       "type": "box",
       "min": [
-        4.272,
-        0.0155,
-        -0.888
+        3.39,
+        0.43,
+        -2.54
       ],
       "max": [
-        4.708,
-        1.946,
-        -0.452
+        4.09,
+        0.54,
+        -1.78
       ]
     },
     {
-      "id": "perm-2-chair",
+      "id": "Counter cabinet \u2022 low brass stripe.002",
       "type": "box",
       "min": [
-        2.427,
-        -0.82,
-        -3.61
+        -4.95588,
+        0.1645,
+        4.0756
       ],
       "max": [
-        5.07,
-        2.085,
-        -0.71
+        -3.03088,
+        0.1995,
+        4.8576
       ]
     },
     {
-      "id": "perm-2-post",
+      "id": "Counter cabinet \u2022 low brass stripe.003",
+      "type": "box",
+      "min": [
+        -4.95588,
+        0.1645,
+        4.05061
+      ],
+      "max": [
+        -3.03088,
+        0.1995,
+        4.83261
+      ]
+    },
+    {
+      "id": "Sofa round rolled arm",
+      "type": "box",
+      "min": [
+        -4.525,
+        0.494,
+        1.158
+      ],
+      "max": [
+        -3.675,
+        0.788,
+        1.368
+      ]
+    },
+    {
+      "id": "Sofa round rolled arm.001",
+      "type": "box",
+      "min": [
+        -4.525,
+        0.494,
+        3.552
+      ],
+      "max": [
+        -3.675,
+        0.788,
+        3.762
+      ]
+    },
+    {
+      "id": "Perm 01 hydraulic pedestal",
+      "type": "box",
+      "min": [
+        3.346,
+        0.0115,
+        -1.084
+      ],
+      "max": [
+        4.174,
+        0.0845,
+        -0.256
+      ]
+    },
+    {
+      "id": "Perm 02 hydraulic pedestal",
+      "type": "box",
+      "min": [
+        3.346,
+        0.0115,
+        -2.574
+      ],
+      "max": [
+        4.174,
+        0.0845,
+        -1.746
+      ]
+    },
+    {
+      "id": "Perm 03 hydraulic pedestal",
+      "type": "box",
+      "min": [
+        3.346,
+        0.0115,
+        -4.064
+      ],
+      "max": [
+        4.174,
+        0.0845,
+        -3.236
+      ]
+    },
+    {
+      "id": "Vanity 01 hydraulic pedestal",
+      "type": "box",
+      "min": [
+        -3.304,
+        0.0115,
+        -0.834
+      ],
+      "max": [
+        -2.476,
+        0.0845,
+        -0.006
+      ]
+    },
+    {
+      "id": "Vanity 02 hydraulic pedestal",
+      "type": "box",
+      "min": [
+        -3.304,
+        0.0115,
+        -2.594
+      ],
+      "max": [
+        -2.476,
+        0.0845,
+        -1.766
+      ]
+    },
+    {
+      "id": "Checkout display shelf 02 \u2022 tray",
+      "type": "box",
+      "min": [
+        2.18477,
+        0.574,
+        2.3649
+      ],
+      "max": [
+        2.55577,
+        0.634,
+        4.55851
+      ]
+    },
+    {
+      "id": "Checkout display shelf 01 \u2022 tray",
+      "type": "box",
+      "min": [
+        2.18477,
+        0.245,
+        2.3649
+      ],
+      "max": [
+        2.55577,
+        0.305,
+        4.55851
+      ]
+    },
+    {
+      "id": "Coffee table solid brass band",
+      "type": "box",
+      "min": [
+        -3.43958,
+        0.461,
+        1.82297
+      ],
+      "max": [
+        -2.38642,
+        0.49,
+        3.25703
+      ]
+    },
+    {
+      "id": "Chaise base brass band",
+      "type": "box",
+      "min": [
+        -3.8095,
+        0.176,
+        -4.3455
+      ],
+      "max": [
+        -2.5065,
+        0.212,
+        -3.4945
+      ]
+    },
+    {
+      "id": "Checkout display shelf 02 \u2022 tray.002",
+      "type": "box",
+      "min": [
+        -4.79338,
+        0.574,
+        4.4521
+      ],
+      "max": [
+        -3.19338,
+        0.634,
+        4.8231
+      ]
+    },
+    {
+      "id": "Checkout display shelf 01 \u2022 tray.002",
+      "type": "box",
+      "min": [
+        -4.79338,
+        0.245,
+        4.4521
+      ],
+      "max": [
+        -3.19338,
+        0.305,
+        4.8231
+      ]
+    },
+    {
+      "id": "Checkout display shelf 02 \u2022 tray.003",
+      "type": "box",
+      "min": [
+        -4.79338,
+        0.574,
+        4.08511
+      ],
+      "max": [
+        -3.19338,
+        0.634,
+        4.45611
+      ]
+    },
+    {
+      "id": "Checkout display shelf 01 \u2022 tray.003",
+      "type": "box",
+      "min": [
+        -4.79338,
+        0.245,
+        4.08511
+      ],
+      "max": [
+        -3.19338,
+        0.305,
+        4.45611
+      ]
+    },
+    {
+      "id": "Perm 03 tubular brass arm",
+      "type": "box",
+      "min": [
+        3.41573,
+        0.60974,
+        -4.15082
+      ],
+      "max": [
+        4.08668,
+        0.87787,
+        -3.95877
+      ]
+    },
+    {
+      "id": "Perm 02 tubular brass arm",
+      "type": "box",
+      "min": [
+        3.41573,
+        0.60974,
+        -2.66082
+      ],
+      "max": [
+        4.08668,
+        0.87787,
+        -2.46877
+      ]
+    },
+    {
+      "id": "Perm 03 tubular brass arm.001",
+      "type": "box",
+      "min": [
+        3.41573,
+        0.60974,
+        -3.34123
+      ],
+      "max": [
+        4.08668,
+        0.87787,
+        -3.14918
+      ]
+    },
+    {
+      "id": "Perm 01 tubular brass arm.001",
+      "type": "box",
+      "min": [
+        3.41573,
+        0.60974,
+        -0.36123
+      ],
+      "max": [
+        4.08668,
+        0.87787,
+        -0.16918
+      ]
+    },
+    {
+      "id": "Perm 01 tubular brass arm",
+      "type": "box",
+      "min": [
+        3.41573,
+        0.60974,
+        -1.17082
+      ],
+      "max": [
+        4.08668,
+        0.87787,
+        -0.97877
+      ]
+    },
+    {
+      "id": "Vanity 02 tubular brass arm",
+      "type": "box",
+      "min": [
+        -3.23427,
+        0.60974,
+        -2.68082
+      ],
+      "max": [
+        -2.56332,
+        0.87787,
+        -2.48877
+      ]
+    },
+    {
+      "id": "Vanity 02 tubular brass arm.001",
+      "type": "box",
+      "min": [
+        -3.23427,
+        0.60974,
+        -1.87123
+      ],
+      "max": [
+        -2.56332,
+        0.87787,
+        -1.67918
+      ]
+    },
+    {
+      "id": "Vanity 01 tubular brass arm.001",
+      "type": "box",
+      "min": [
+        -3.23427,
+        0.60974,
+        -0.11123
+      ],
+      "max": [
+        -2.56332,
+        0.87787,
+        0.08082
+      ]
+    },
+    {
+      "id": "Perm 02 tubular brass arm.001",
+      "type": "box",
+      "min": [
+        3.41573,
+        0.60974,
+        -1.85123
+      ],
+      "max": [
+        4.08668,
+        0.87787,
+        -1.65918
+      ]
+    },
+    {
+      "id": "Vanity 01 tubular brass arm",
+      "type": "box",
+      "min": [
+        -3.23427,
+        0.60974,
+        -0.92082
+      ],
+      "max": [
+        -2.56332,
+        0.87787,
+        -0.72877
+      ]
+    },
+    {
+      "id": "Vanity 01 silver pane \u2022 source geometry",
+      "type": "box",
+      "min": [
+        -4.758,
+        1.362,
+        -1.063
+      ],
+      "max": [
+        -4.743,
+        3.018,
+        0.223
+      ]
+    },
+    {
+      "id": "Vanity 02 silver pane \u2022 source geometry",
+      "type": "box",
+      "min": [
+        -4.758,
+        1.362,
+        -2.823
+      ],
+      "max": [
+        -4.743,
+        3.018,
+        -1.537
+      ]
+    },
+    {
+      "id": "Shower handset braided hose",
+      "type": "box",
+      "min": [
+        -4.86479,
+        0.92548,
+        -3.70475
+      ],
+      "max": [
+        -4.52761,
+        1.23188,
+        -3.41225
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.019",
+      "type": "box",
+      "min": [
+        4.56226,
+        1.43343,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        1.47971,
+        1.81279
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.015",
+      "type": "box",
+      "min": [
+        4.56226,
+        0.354,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        0.40027,
+        1.81279
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.017",
+      "type": "box",
+      "min": [
+        4.56226,
+        0.89277,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        0.93904,
+        1.81279
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.018",
+      "type": "box",
+      "min": [
+        4.56226,
+        1.16532,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        1.21159,
+        1.81279
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.020",
+      "type": "box",
+      "min": [
+        4.56226,
+        1.6781,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        1.72437,
+        1.81279
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.014",
+      "type": "box",
+      "min": [
+        4.56226,
+        0.10997,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        0.15624,
+        1.81279
+      ]
+    },
+    {
+      "id": "Retail shelf lacquer plank.016",
+      "type": "box",
+      "min": [
+        4.56226,
+        0.61831,
+        0.22818
+      ],
+      "max": [
+        4.91721,
+        0.66458,
+        1.81279
+      ]
+    },
+    {
+      "id": "Perm 02 swan-neck dryer swing arm",
+      "type": "box",
+      "min": [
+        3.83985,
+        1.80081,
+        -2.22
+      ],
+      "max": [
+        4.54534,
+        2.10177,
+        -2.1
+      ]
+    },
+    {
+      "id": "Perm 03 swan-neck dryer swing arm",
+      "type": "box",
+      "min": [
+        3.83985,
+        1.80081,
+        -3.71
+      ],
+      "max": [
+        4.54534,
+        2.10177,
+        -3.59
+      ]
+    },
+    {
+      "id": "Perm 01 swan-neck dryer swing arm",
+      "type": "box",
+      "min": [
+        3.83985,
+        1.80081,
+        -0.73
+      ],
+      "max": [
+        4.54534,
+        2.10177,
+        -0.61
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 header panel",
+      "type": "box",
+      "min": [
+        2.15577,
+        0.818,
+        2.33748
+      ],
+      "max": [
+        2.22277,
+        0.982,
+        4.58593
+      ]
+    },
+    {
+      "id": "Perm 02 dryer weighted foot",
       "type": "box",
       "min": [
         4.272,
@@ -243,26 +1937,26 @@
       ],
       "max": [
         4.708,
-        1.946,
+        0.1305,
         -1.942
       ]
     },
     {
-      "id": "perm-3-chair",
+      "id": "Perm 01 dryer weighted foot",
       "type": "box",
       "min": [
-        2.427,
-        -0.82,
-        -5.1
+        4.272,
+        0.0155,
+        -0.888
       ],
       "max": [
-        5.07,
-        2.085,
-        -2.2
+        4.708,
+        0.1305,
+        -0.452
       ]
     },
     {
-      "id": "perm-3-post",
+      "id": "Perm 03 dryer weighted foot",
       "type": "box",
       "min": [
         4.272,
@@ -271,64 +1965,8030 @@
       ],
       "max": [
         4.708,
-        1.946,
+        0.1305,
         -3.432
       ]
     },
     {
-      "id": "vanity-1-chair",
+      "id": "Wait floor lamp brass foot",
       "type": "box",
       "min": [
-        -4.647,
-        -0.82,
-        -1.87
+        -4.762,
+        0.004,
+        0.688
       ],
       "max": [
-        -1.58,
-        2.085,
-        1.03
+        -4.278,
+        0.096,
+        1.172
       ]
     },
     {
-      "id": "vanity-1-counter",
+      "id": "Backwash light arch black lacquer inset",
       "type": "box",
       "min": [
-        -5.275,
-        -0.617,
-        -1.74
+        -4.78,
+        1.692,
+        -4.478
       ],
       "max": [
-        -1.665,
-        1.799,
-        1.16
+        -4.765,
+        2.943,
+        -3.362
       ]
     },
     {
-      "id": "vanity-2-chair",
+      "id": "Sofa front brass toe strip",
       "type": "box",
       "min": [
-        -4.647,
-        -0.82,
-        -3.63
+        -3.73873,
+        0.19544,
+        1.217
       ],
       "max": [
-        -1.58,
-        2.085,
-        -0.73
+        -3.59916,
+        0.25199,
+        3.703
       ]
     },
     {
-      "id": "vanity-2-counter",
+      "id": "Perm 02 rear upright",
       "type": "box",
       "min": [
-        -5.275,
-        -0.617,
+        4.44,
+        0.116,
+        -2.21
+      ],
+      "max": [
+        4.54,
+        1.946,
+        -2.11
+      ]
+    },
+    {
+      "id": "Perm 03 rear upright",
+      "type": "box",
+      "min": [
+        4.44,
+        0.116,
+        -3.7
+      ],
+      "max": [
+        4.54,
+        1.946,
+        -3.6
+      ]
+    },
+    {
+      "id": "Perm 01 rear upright",
+      "type": "box",
+      "min": [
+        4.44,
+        0.116,
+        -0.72
+      ],
+      "max": [
+        4.54,
+        1.946,
+        -0.62
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 header panel.002",
+      "type": "box",
+      "min": [
+        -4.81338,
+        0.818,
+        4.7851
+      ],
+      "max": [
+        -3.17338,
+        0.982,
+        4.8521
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 header panel.003",
+      "type": "box",
+      "min": [
+        -4.81338,
+        0.818,
+        4.05611
+      ],
+      "max": [
+        -3.17338,
+        0.982,
+        4.12311
+      ]
+    },
+    {
+      "id": "Perm 03 hydraulic pedestal.002",
+      "type": "box",
+      "min": [
+        3.573,
+        0.0975,
+        -3.837
+      ],
+      "max": [
+        3.947,
+        0.2225,
+        -3.463
+      ]
+    },
+    {
+      "id": "Vanity 01 hydraulic pedestal.002",
+      "type": "box",
+      "min": [
+        -3.077,
+        0.0975,
+        -0.607
+      ],
+      "max": [
+        -2.703,
+        0.2225,
+        -0.233
+      ]
+    },
+    {
+      "id": "Perm 01 hydraulic pedestal.002",
+      "type": "box",
+      "min": [
+        3.573,
+        0.0975,
+        -0.857
+      ],
+      "max": [
+        3.947,
+        0.2225,
+        -0.483
+      ]
+    },
+    {
+      "id": "Vanity 02 hydraulic pedestal.002",
+      "type": "box",
+      "min": [
+        -3.077,
+        0.0975,
+        -2.367
+      ],
+      "max": [
+        -2.703,
+        0.2225,
+        -1.993
+      ]
+    },
+    {
+      "id": "Perm 02 hydraulic pedestal.002",
+      "type": "box",
+      "min": [
+        3.573,
+        0.0975,
+        -2.347
+      ],
+      "max": [
+        3.947,
+        0.2225,
+        -1.973
+      ]
+    },
+    {
+      "id": "Perm 02 hydraulic pedestal.001",
+      "type": "box",
+      "min": [
+        3.389,
+        0.0775,
+        -2.531
+      ],
+      "max": [
+        4.131,
+        0.1085,
+        -1.789
+      ]
+    },
+    {
+      "id": "Perm 01 hydraulic pedestal.001",
+      "type": "box",
+      "min": [
+        3.389,
+        0.0775,
+        -1.041
+      ],
+      "max": [
+        4.131,
+        0.1085,
+        -0.299
+      ]
+    },
+    {
+      "id": "Perm 03 hydraulic pedestal.001",
+      "type": "box",
+      "min": [
+        3.389,
+        0.0775,
+        -4.021
+      ],
+      "max": [
+        4.131,
+        0.1085,
+        -3.279
+      ]
+    },
+    {
+      "id": "Vanity 02 hydraulic pedestal.001",
+      "type": "box",
+      "min": [
+        -3.261,
+        0.0775,
+        -2.551
+      ],
+      "max": [
+        -2.519,
+        0.1085,
+        -1.809
+      ]
+    },
+    {
+      "id": "Vanity 01 hydraulic pedestal.001",
+      "type": "box",
+      "min": [
+        -3.261,
+        0.0775,
+        -0.791
+      ],
+      "max": [
+        -2.519,
+        0.1085,
+        -0.049
+      ]
+    },
+    {
+      "id": "Perm 02 black height sleeve",
+      "type": "box",
+      "min": [
+        4.412,
+        1.315,
+        -2.238
+      ],
+      "max": [
+        4.568,
+        1.805,
+        -2.082
+      ]
+    },
+    {
+      "id": "Perm 03 black height sleeve",
+      "type": "box",
+      "min": [
+        4.412,
+        1.315,
+        -3.728
+      ],
+      "max": [
+        4.568,
+        1.805,
+        -3.572
+      ]
+    },
+    {
+      "id": "Perm 01 black height sleeve",
+      "type": "box",
+      "min": [
+        4.412,
+        1.315,
+        -0.748
+      ],
+      "max": [
+        4.568,
+        1.805,
+        -0.592
+      ]
+    },
+    {
+      "id": "Vanity 02 U footrest",
+      "type": "box",
+      "min": [
+        -3.65494,
+        0.19484,
+        -2.44904
+      ],
+      "max": [
+        -3.19814,
+        0.44251,
+        -2.34971
+      ]
+    },
+    {
+      "id": "Vanity 01 U footrest",
+      "type": "box",
+      "min": [
+        -3.65494,
+        0.19484,
+        -0.68904
+      ],
+      "max": [
+        -3.19814,
+        0.44251,
+        -0.58971
+      ]
+    },
+    {
+      "id": "Vanity 01 U footrest.001",
+      "type": "box",
+      "min": [
+        -3.65494,
+        0.19484,
+        -0.25029
+      ],
+      "max": [
+        -3.19814,
+        0.44251,
+        -0.15096
+      ]
+    },
+    {
+      "id": "Vanity 02 U footrest.001",
+      "type": "box",
+      "min": [
+        -3.65494,
+        0.19484,
+        -2.01029
+      ],
+      "max": [
+        -3.19814,
+        0.44251,
+        -1.91096
+      ]
+    },
+    {
+      "id": "Wait lamp slender column",
+      "type": "box",
+      "min": [
+        -4.557,
+        0.05,
+        0.893
+      ],
+      "max": [
+        -4.483,
+        1.91,
+        0.967
+      ]
+    },
+    {
+      "id": "Hinged supply drawer",
+      "type": "box",
+      "min": [
+        4.31255,
+        0.2425,
+        2.25371
+      ],
+      "max": [
+        4.38255,
+        0.5615,
+        2.68971
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.001",
+      "type": "box",
+      "min": [
+        4.31255,
+        0.2425,
+        2.74571
+      ],
+      "max": [
+        4.38255,
+        0.5615,
+        3.18171
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.002",
+      "type": "box",
+      "min": [
+        4.31255,
+        0.2425,
+        3.23771
+      ],
+      "max": [
+        4.38255,
+        0.5615,
+        3.67371
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.003",
+      "type": "box",
+      "min": [
+        4.31255,
+        0.2425,
+        3.72971
+      ],
+      "max": [
+        4.38255,
+        0.5615,
+        4.16571
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.004",
+      "type": "box",
+      "min": [
+        4.31255,
+        0.2425,
+        4.22171
+      ],
+      "max": [
+        4.38255,
+        0.5615,
+        4.65771
+      ]
+    },
+    {
+      "id": "Vanity 01 hydraulic pedestal.003",
+      "type": "box",
+      "min": [
+        -2.986,
+        0.175,
+        -0.516
+      ],
+      "max": [
+        -2.794,
+        0.425,
+        -0.324
+      ]
+    },
+    {
+      "id": "Vanity 02 hydraulic pedestal.003",
+      "type": "box",
+      "min": [
+        -2.986,
+        0.175,
+        -2.276
+      ],
+      "max": [
+        -2.794,
+        0.425,
+        -2.084
+      ]
+    },
+    {
+      "id": "Perm 03 hydraulic pedestal.003",
+      "type": "box",
+      "min": [
+        3.664,
+        0.175,
+        -3.746
+      ],
+      "max": [
+        3.856,
+        0.425,
+        -3.554
+      ]
+    },
+    {
+      "id": "Perm 01 hydraulic pedestal.003",
+      "type": "box",
+      "min": [
+        3.664,
+        0.175,
+        -0.766
+      ],
+      "max": [
+        3.856,
+        0.425,
+        -0.574
+      ]
+    },
+    {
+      "id": "Perm 02 hydraulic pedestal.003",
+      "type": "box",
+      "min": [
+        3.664,
+        0.175,
+        -2.256
+      ],
+      "max": [
+        3.856,
+        0.425,
+        -2.064
+      ]
+    },
+    {
+      "id": "Swan-neck hot and cold mixer",
+      "type": "box",
+      "min": [
+        -4.75987,
+        1.21917,
+        -4.14872
+      ],
+      "max": [
+        -4.50454,
+        1.48281,
+        -4.02457
+      ]
+    },
+    {
+      "id": "Splayed brass table leg",
+      "type": "box",
+      "min": [
+        -3.29007,
+        0.0259,
+        2.84846
+      ],
+      "max": [
+        -3.15153,
+        0.4771,
+        2.97614
+      ]
+    },
+    {
+      "id": "Splayed brass table leg.001",
+      "type": "box",
+      "min": [
+        -2.63425,
+        0.02599,
+        2.74827
+      ],
+      "max": [
+        -2.48495,
+        0.47701,
+        2.85733
+      ]
+    },
+    {
+      "id": "Vanity 02 Gold hair-tool cup",
+      "type": "box",
+      "min": [
+        -4.657,
+        1.009,
+        -2.672
+      ],
+      "max": [
+        -4.493,
+        1.199,
+        -2.508
+      ]
+    },
+    {
+      "id": "Vanity 01 Gold hair-tool cup",
+      "type": "box",
+      "min": [
+        -4.657,
+        1.009,
+        -0.912
+      ],
+      "max": [
+        -4.493,
+        1.199,
+        -0.748
+      ]
+    },
+    {
+      "id": "Perm 02 hydraulic pedestal.004",
+      "type": "box",
+      "min": [
+        3.61,
+        0.3795,
+        -2.31
+      ],
+      "max": [
+        3.91,
+        0.4345,
+        -2.01
+      ]
+    },
+    {
+      "id": "Perm 01 hydraulic pedestal.004",
+      "type": "box",
+      "min": [
+        3.61,
+        0.3795,
+        -0.82
+      ],
+      "max": [
+        3.91,
+        0.4345,
+        -0.52
+      ]
+    },
+    {
+      "id": "Vanity 02 hydraulic pedestal.004",
+      "type": "box",
+      "min": [
+        -3.04,
+        0.3795,
+        -2.33
+      ],
+      "max": [
+        -2.74,
+        0.4345,
+        -2.03
+      ]
+    },
+    {
+      "id": "Perm 03 hydraulic pedestal.004",
+      "type": "box",
+      "min": [
+        3.61,
+        0.3795,
+        -3.8
+      ],
+      "max": [
+        3.91,
+        0.4345,
         -3.5
+      ]
+    },
+    {
+      "id": "Vanity 01 hydraulic pedestal.004",
+      "type": "box",
+      "min": [
+        -3.04,
+        0.3795,
+        -0.57
       ],
       "max": [
-        -1.665,
-        1.799,
-        -0.6
+        -2.74,
+        0.4345,
+        -0.27
+      ]
+    },
+    {
+      "id": "Splayed brass table leg.002",
+      "type": "box",
+      "min": [
+        -2.91485,
+        0.0267,
+        1.96137
+      ],
+      "max": [
+        -2.84275,
+        0.4763,
+        2.11123
+      ]
+    },
+    {
+      "id": "Backwash housing grille",
+      "type": "box",
+      "min": [
+        -4.2275,
+        0.19,
+        -4.115
+      ],
+      "max": [
+        -4.1905,
+        0.51,
+        -3.725
+      ]
+    },
+    {
+      "id": "Vanity 02 folded towel",
+      "type": "box",
+      "min": [
+        -4.7085,
+        0.997,
+        -1.966
+      ],
+      "max": [
+        -4.4615,
+        1.061,
+        -1.674
+      ]
+    },
+    {
+      "id": "Vanity 01 folded towel",
+      "type": "box",
+      "min": [
+        -4.7085,
+        0.997,
+        -0.206
+      ],
+      "max": [
+        -4.4615,
+        1.061,
+        0.086
+      ]
+    },
+    {
+      "id": "Rolled towel on shelf.001",
+      "type": "box",
+      "min": [
+        4.38755,
+        2.34,
+        4.38871
+      ],
+      "max": [
+        4.67755,
+        2.43,
+        4.55471
+      ]
+    },
+    {
+      "id": "Rolled towel on shelf",
+      "type": "box",
+      "min": [
+        4.38755,
+        2.34,
+        4.18871
+      ],
+      "max": [
+        4.67755,
+        2.43,
+        4.35471
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front",
+      "type": "box",
+      "min": [
+        2.88977,
+        0.292,
+        3.75304
+      ],
+      "max": [
+        2.92477,
+        0.458,
+        4.48653
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.001",
+      "type": "box",
+      "min": [
+        2.88977,
+        0.492,
+        3.75304
+      ],
+      "max": [
+        2.92477,
+        0.658,
+        4.48653
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.002",
+      "type": "box",
+      "min": [
+        2.88977,
+        0.692,
+        3.75304
+      ],
+      "max": [
+        2.92477,
+        0.858,
+        4.48653
+      ]
+    },
+    {
+      "id": "Vanity 01 lift foot pedal",
+      "type": "box",
+      "min": [
+        -2.94202,
+        0.15401,
+        -0.27827
+      ],
+      "max": [
+        -2.80456,
+        0.25518,
+        0.01382
+      ]
+    },
+    {
+      "id": "Perm 01 lift foot pedal",
+      "type": "box",
+      "min": [
+        3.70798,
+        0.15401,
+        -0.52827
+      ],
+      "max": [
+        3.84544,
+        0.25518,
+        -0.23618
+      ]
+    },
+    {
+      "id": "Perm 03 lift foot pedal",
+      "type": "box",
+      "min": [
+        3.70798,
+        0.15401,
+        -3.50827
+      ],
+      "max": [
+        3.84544,
+        0.25518,
+        -3.21618
+      ]
+    },
+    {
+      "id": "Vanity 02 lift foot pedal",
+      "type": "box",
+      "min": [
+        -2.94202,
+        0.15401,
+        -2.03827
+      ],
+      "max": [
+        -2.80456,
+        0.25518,
+        -1.74618
+      ]
+    },
+    {
+      "id": "Perm 02 lift foot pedal",
+      "type": "box",
+      "min": [
+        3.70798,
+        0.15401,
+        -2.01827
+      ],
+      "max": [
+        3.84544,
+        0.25518,
+        -1.72618
+      ]
+    },
+    {
+      "id": "Vanity 02 drawer front",
+      "type": "box",
+      "min": [
+        -4.335,
+        0.298,
+        -1.8825
+      ],
+      "max": [
+        -4.285,
+        0.468,
+        -1.4235
+      ]
+    },
+    {
+      "id": "Vanity 02 drawer front.001",
+      "type": "box",
+      "min": [
+        -4.335,
+        0.506,
+        -1.8825
+      ],
+      "max": [
+        -4.285,
+        0.676,
+        -1.4235
+      ]
+    },
+    {
+      "id": "Vanity 02 drawer front.002",
+      "type": "box",
+      "min": [
+        -4.335,
+        0.714,
+        -1.8825
+      ],
+      "max": [
+        -4.285,
+        0.884,
+        -1.4235
+      ]
+    },
+    {
+      "id": "Vanity 01 drawer front",
+      "type": "box",
+      "min": [
+        -4.335,
+        0.298,
+        -0.1225
+      ],
+      "max": [
+        -4.285,
+        0.468,
+        0.3365
+      ]
+    },
+    {
+      "id": "Vanity 01 drawer front.001",
+      "type": "box",
+      "min": [
+        -4.335,
+        0.506,
+        -0.1225
+      ],
+      "max": [
+        -4.285,
+        0.676,
+        0.3365
+      ]
+    },
+    {
+      "id": "Vanity 01 drawer front.002",
+      "type": "box",
+      "min": [
+        -4.335,
+        0.714,
+        -0.1225
+      ],
+      "max": [
+        -4.285,
+        0.884,
+        0.3365
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.006",
+      "type": "box",
+      "min": [
+        -3.78088,
+        0.292,
+        4.0831
+      ],
+      "max": [
+        -3.24588,
+        0.458,
+        4.1181
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.007",
+      "type": "box",
+      "min": [
+        -3.78088,
+        0.492,
+        4.0831
+      ],
+      "max": [
+        -3.24588,
+        0.658,
+        4.1181
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.008",
+      "type": "box",
+      "min": [
+        -3.78088,
+        0.692,
+        4.0831
+      ],
+      "max": [
+        -3.24588,
+        0.858,
+        4.1181
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.009",
+      "type": "box",
+      "min": [
+        -4.74088,
+        0.292,
+        4.79011
+      ],
+      "max": [
+        -4.20588,
+        0.458,
+        4.82511
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.010",
+      "type": "box",
+      "min": [
+        -4.74088,
+        0.492,
+        4.79011
+      ],
+      "max": [
+        -4.20588,
+        0.658,
+        4.82511
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer front.011",
+      "type": "box",
+      "min": [
+        -4.74088,
+        0.692,
+        4.79011
+      ],
+      "max": [
+        -4.20588,
+        0.858,
+        4.82511
+      ]
+    },
+    {
+      "id": "Black rolled shampoo towel",
+      "type": "box",
+      "min": [
+        -4.785,
+        0.8535,
+        -4.7935
+      ],
+      "max": [
+        -4.535,
+        0.9245,
+        -4.6205
+      ]
+    },
+    {
+      "id": "Small backwash towel rail",
+      "type": "box",
+      "min": [
+        -4.783,
+        0.814,
+        -4.8045
+      ],
+      "max": [
+        -4.457,
+        0.856,
+        -4.6015
+      ]
+    },
+    {
+      "id": "Perm 01 pivot collar",
+      "type": "box",
+      "min": [
+        4.393,
+        1.8535,
+        -0.767
+      ],
+      "max": [
+        4.587,
+        1.9265,
+        -0.573
+      ]
+    },
+    {
+      "id": "Perm 02 pivot collar",
+      "type": "box",
+      "min": [
+        4.393,
+        1.8535,
+        -2.257
+      ],
+      "max": [
+        4.587,
+        1.9265,
+        -2.063
+      ]
+    },
+    {
+      "id": "Perm 03 pivot collar",
+      "type": "box",
+      "min": [
+        4.393,
+        1.8535,
+        -3.747
+      ],
+      "max": [
+        4.587,
+        1.9265,
+        -3.553
+      ]
+    },
+    {
+      "id": "Cabinet gold face strip.001",
+      "type": "box",
+      "min": [
+        4.33255,
+        0.185,
+        4.73321
+      ],
+      "max": [
+        4.35255,
+        2.715,
+        4.78221
+      ]
+    },
+    {
+      "id": "Cabinet gold face strip",
+      "type": "box",
+      "min": [
+        4.33255,
+        0.185,
+        2.16121
+      ],
+      "max": [
+        4.35255,
+        2.715,
+        2.21021
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.010",
+      "type": "box",
+      "min": [
+        4.54325,
+        0.15371,
+        0.24847
+      ],
+      "max": [
+        4.58762,
+        0.3559,
+        0.52482
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.011",
+      "type": "box",
+      "min": [
+        4.54325,
+        0.15371,
+        0.56032
+      ],
+      "max": [
+        4.58762,
+        0.3559,
+        0.83667
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.012",
+      "type": "box",
+      "min": [
+        4.54325,
+        0.15371,
+        0.87217
+      ],
+      "max": [
+        4.58762,
+        0.3559,
+        1.14852
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.013",
+      "type": "box",
+      "min": [
+        4.54325,
+        0.15371,
+        1.18402
+      ],
+      "max": [
+        4.58762,
+        0.3559,
+        1.46037
+      ]
+    },
+    {
+      "id": "Hinged supply drawer.014",
+      "type": "box",
+      "min": [
+        4.54325,
+        0.15371,
+        1.49587
+      ],
+      "max": [
+        4.58762,
+        0.3559,
+        1.77222
+      ]
+    },
+    {
+      "id": "Vanity 02 vinyl arm grip",
+      "type": "box",
+      "min": [
+        -3.1245,
+        0.791,
+        -2.6695
+      ],
+      "max": [
+        -2.7595,
+        0.881,
+        -2.5945
+      ]
+    },
+    {
+      "id": "Vanity 02 vinyl arm grip.001",
+      "type": "box",
+      "min": [
+        -3.1245,
+        0.791,
+        -1.7655
+      ],
+      "max": [
+        -2.7595,
+        0.881,
+        -1.6905
+      ]
+    },
+    {
+      "id": "Perm 02 vinyl arm grip",
+      "type": "box",
+      "min": [
+        3.5255,
+        0.791,
+        -2.6495
+      ],
+      "max": [
+        3.8905,
+        0.881,
+        -2.5745
+      ]
+    },
+    {
+      "id": "Perm 03 vinyl arm grip",
+      "type": "box",
+      "min": [
+        3.5255,
+        0.791,
+        -4.1395
+      ],
+      "max": [
+        3.8905,
+        0.881,
+        -4.0645
+      ]
+    },
+    {
+      "id": "Perm 03 vinyl arm grip.001",
+      "type": "box",
+      "min": [
+        3.5255,
+        0.791,
+        -3.2355
+      ],
+      "max": [
+        3.8905,
+        0.881,
+        -3.1605
+      ]
+    },
+    {
+      "id": "Vanity 01 vinyl arm grip.001",
+      "type": "box",
+      "min": [
+        -3.1245,
+        0.791,
+        -0.0055
+      ],
+      "max": [
+        -2.7595,
+        0.881,
+        0.0695
+      ]
+    },
+    {
+      "id": "Perm 01 vinyl arm grip.001",
+      "type": "box",
+      "min": [
+        3.5255,
+        0.791,
+        -0.2555
+      ],
+      "max": [
+        3.8905,
+        0.881,
+        -0.1805
+      ]
+    },
+    {
+      "id": "Vanity 01 vinyl arm grip",
+      "type": "box",
+      "min": [
+        -3.1245,
+        0.791,
+        -0.9095
+      ],
+      "max": [
+        -2.7595,
+        0.881,
+        -0.8345
+      ]
+    },
+    {
+      "id": "Perm 01 vinyl arm grip",
+      "type": "box",
+      "min": [
+        3.5255,
+        0.791,
+        -1.1595
+      ],
+      "max": [
+        3.8905,
+        0.881,
+        -1.0845
+      ]
+    },
+    {
+      "id": "Perm 02 vinyl arm grip.001",
+      "type": "box",
+      "min": [
+        3.5255,
+        0.791,
+        -1.7455
+      ],
+      "max": [
+        3.8905,
+        0.881,
+        -1.6705
+      ]
+    },
+    {
+      "id": "Backwash light arch fan etching.002",
+      "type": "box",
+      "min": [
+        -4.765,
+        2.169,
+        -4.29194
+      ],
+      "max": [
+        -4.749,
+        2.36728,
+        -3.54806
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.001",
+      "type": "box",
+      "min": [
+        4.30905,
+        0.586,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        0.618,
+        4.71671
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.002",
+      "type": "box",
+      "min": [
+        4.30905,
+        1.003,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        1.035,
+        4.71671
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.003",
+      "type": "box",
+      "min": [
+        4.30905,
+        1.436,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        1.468,
+        4.71671
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.005",
+      "type": "box",
+      "min": [
+        4.30905,
+        2.289,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        2.321,
+        4.71671
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.006",
+      "type": "box",
+      "min": [
+        4.30905,
+        2.675,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        2.707,
+        4.71671
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip",
+      "type": "box",
+      "min": [
+        4.30905,
+        0.201,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        0.233,
+        4.71671
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.004",
+      "type": "box",
+      "min": [
+        4.30905,
+        1.866,
+        2.22671
+      ],
+      "max": [
+        4.33605,
+        1.898,
+        4.71671
+      ]
+    },
+    {
+      "id": "Vanity 01 gilt worktop edge",
+      "type": "box",
+      "min": [
+        -4.061,
+        0.927,
+        -1.225
+      ],
+      "max": [
+        -4.021,
+        0.959,
+        0.385
+      ]
+    },
+    {
+      "id": "Vanity 02 gilt worktop edge",
+      "type": "box",
+      "min": [
+        -4.061,
+        0.927,
+        -2.985
+      ],
+      "max": [
+        -4.021,
+        0.959,
+        -1.375
+      ]
+    },
+    {
+      "id": "Fanned magazine pages.001",
+      "type": "box",
+      "min": [
+        -2.94378,
+        0.5575,
+        2.2243
+      ],
+      "max": [
+        -2.63622,
+        0.5745,
+        2.5957
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 0 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        0.648,
+        2.38271
+      ],
+      "max": [
+        4.55855,
+        0.874,
+        2.50071
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 4 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.45355,
+        1.065,
+        3.36271
+      ],
+      "max": [
+        4.52555,
+        1.291,
+        3.48071
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 0 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.45355,
+        1.931,
+        2.38271
+      ],
+      "max": [
+        4.52555,
+        2.157,
+        2.50071
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 4 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        2.35,
+        3.36271
+      ],
+      "max": [
+        4.55855,
+        2.576,
+        3.48071
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 3 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.45355,
+        0.648,
+        3.11771
+      ],
+      "max": [
+        4.52555,
+        0.874,
+        3.23571
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 6 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        0.648,
+        3.85271
+      ],
+      "max": [
+        4.55855,
+        0.874,
+        3.97071
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 1 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        1.065,
+        2.62771
+      ],
+      "max": [
+        4.55855,
+        1.291,
+        2.74571
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 2 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        1.498,
+        2.87271
+      ],
+      "max": [
+        4.55855,
+        1.724,
+        2.99071
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 5 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.45355,
+        1.498,
+        3.60771
+      ],
+      "max": [
+        4.52555,
+        1.724,
+        3.72571
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 3 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        1.931,
+        3.11771
+      ],
+      "max": [
+        4.55855,
+        2.157,
+        3.23571
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 6 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.45355,
+        1.931,
+        3.85271
+      ],
+      "max": [
+        4.52555,
+        2.157,
+        3.97071
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 1 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.45355,
+        2.35,
+        2.62771
+      ],
+      "max": [
+        4.52555,
+        2.576,
+        2.74571
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 7 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        1.065,
+        4.09771
+      ],
+      "max": [
+        4.55855,
+        1.291,
+        4.21571
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 8 apricot shampoo",
+      "type": "box",
+      "min": [
+        4.48655,
+        1.498,
+        4.34271
+      ],
+      "max": [
+        4.55855,
+        1.724,
+        4.46071
+      ]
+    },
+    {
+      "id": "Vanity 02 foil tread rail",
+      "type": "box",
+      "min": [
+        -3.675,
+        0.188,
+        -2.37
+      ],
+      "max": [
+        -3.605,
+        0.258,
+        -1.99
+      ]
+    },
+    {
+      "id": "Vanity 01 foil tread rail",
+      "type": "box",
+      "min": [
+        -3.675,
+        0.188,
+        -0.61
+      ],
+      "max": [
+        -3.605,
+        0.258,
+        -0.23
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.009",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.82627,
+        -4.44793
+      ],
+      "max": [
+        -4.625,
+        2.94427,
+        -4.33393
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.008",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.71683,
+        -1.17083
+      ],
+      "max": [
+        -4.603,
+        2.83483,
+        -1.05683
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.012",
+      "type": "box",
+      "min": [
+        -4.739,
+        3.02207,
+        -1.9496
+      ],
+      "max": [
+        -4.603,
+        3.14007,
+        -1.8356
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.003",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.421,
+        0.282
+      ],
+      "max": [
+        -4.603,
+        2.539,
+        0.396
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.014",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.71683,
+        0.21683
+      ],
+      "max": [
+        -4.603,
+        2.83483,
+        0.33083
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.010",
+      "type": "box",
+      "min": [
+        -4.739,
+        3.02207,
+        -0.7644
+      ],
+      "max": [
+        -4.603,
+        3.14007,
+        -0.6504
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.012",
+      "type": "box",
+      "min": [
+        -4.739,
+        3.02207,
+        -0.1896
+      ],
+      "max": [
+        -4.603,
+        3.14007,
+        -0.0756
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.007",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.421,
+        -1.236
+      ],
+      "max": [
+        -4.603,
+        2.539,
+        -1.122
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.003",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.421,
+        -1.478
+      ],
+      "max": [
+        -4.603,
+        2.539,
+        -1.364
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.007",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.421,
+        -2.996
+      ],
+      "max": [
+        -4.603,
+        2.539,
+        -2.882
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.008",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.71683,
+        -2.93083
+      ],
+      "max": [
+        -4.603,
+        2.83483,
+        -2.81683
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.010",
+      "type": "box",
+      "min": [
+        -4.739,
+        3.02207,
+        -2.5244
+      ],
+      "max": [
+        -4.603,
+        3.14007,
+        -2.4104
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.014",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.71683,
+        -1.54317
+      ],
+      "max": [
+        -4.603,
+        2.83483,
+        -1.42917
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.002",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.421,
+        -3.303
+      ],
+      "max": [
+        -4.625,
+        2.539,
+        -3.189
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.003",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.751,
+        -3.303
+      ],
+      "max": [
+        -4.625,
+        2.869,
+        -3.189
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.006",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.421,
+        -4.651
+      ],
+      "max": [
+        -4.625,
+        2.539,
+        -4.537
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.007",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.751,
+        -4.651
+      ],
+      "max": [
+        -4.625,
+        2.869,
+        -4.537
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.001",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.761,
+        0.282
+      ],
+      "max": [
+        -4.603,
+        1.879,
+        0.396
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.009",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.89981,
+        -1.00804
+      ],
+      "max": [
+        -4.603,
+        3.01781,
+        -0.89404
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.005",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.761,
+        -1.236
+      ],
+      "max": [
+        -4.603,
+        1.879,
+        -1.122
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.001",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.761,
+        -1.478
+      ],
+      "max": [
+        -4.603,
+        1.879,
+        -1.364
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.005",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.761,
+        -2.996
+      ],
+      "max": [
+        -4.603,
+        1.879,
+        -2.882
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb",
+      "type": "box",
+      "min": [
+        -4.761,
+        1.761,
+        -3.303
+      ],
+      "max": [
+        -4.625,
+        1.879,
+        -3.189
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.004",
+      "type": "box",
+      "min": [
+        -4.761,
+        1.761,
+        -4.651
+      ],
+      "max": [
+        -4.625,
+        1.879,
+        -4.537
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.431,
+        0.282
+      ],
+      "max": [
+        -4.603,
+        1.549,
+        0.396
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.002",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.091,
+        0.282
+      ],
+      "max": [
+        -4.603,
+        2.209,
+        0.396
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.011",
+      "type": "box",
+      "min": [
+        -4.739,
+        3.065,
+        -0.477
+      ],
+      "max": [
+        -4.603,
+        3.183,
+        -0.363
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.013",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.89981,
+        0.05404
+      ],
+      "max": [
+        -4.603,
+        3.01781,
+        0.16804
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.004",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.431,
+        -1.236
+      ],
+      "max": [
+        -4.603,
+        1.549,
+        -1.122
+      ]
+    },
+    {
+      "id": "Vanity 01 opal vanity bulb.006",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.091,
+        -1.236
+      ],
+      "max": [
+        -4.603,
+        2.209,
+        -1.122
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.431,
+        -1.478
+      ],
+      "max": [
+        -4.603,
+        1.549,
+        -1.364
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.002",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.091,
+        -1.478
+      ],
+      "max": [
+        -4.603,
+        2.209,
+        -1.364
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.004",
+      "type": "box",
+      "min": [
+        -4.739,
+        1.431,
+        -2.996
+      ],
+      "max": [
+        -4.603,
+        1.549,
+        -2.882
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.006",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.091,
+        -2.996
+      ],
+      "max": [
+        -4.603,
+        2.209,
+        -2.882
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.009",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.89981,
+        -2.76804
+      ],
+      "max": [
+        -4.603,
+        3.01781,
+        -2.65404
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.011",
+      "type": "box",
+      "min": [
+        -4.739,
+        3.065,
+        -2.237
+      ],
+      "max": [
+        -4.603,
+        3.183,
+        -2.123
+      ]
+    },
+    {
+      "id": "Vanity 02 opal vanity bulb.013",
+      "type": "box",
+      "min": [
+        -4.739,
+        2.89981,
+        -1.70596
+      ],
+      "max": [
+        -4.603,
+        3.01781,
+        -1.59196
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.001",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.091,
+        -3.303
+      ],
+      "max": [
+        -4.625,
+        2.209,
+        -3.189
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.005",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.091,
+        -4.651
+      ],
+      "max": [
+        -4.625,
+        2.209,
+        -4.537
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.008",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.64492,
+        -4.5923
+      ],
+      "max": [
+        -4.625,
+        2.76292,
+        -4.4783
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.010",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.94745,
+        -4.23187
+      ],
+      "max": [
+        -4.625,
+        3.06545,
+        -4.11787
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.011",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.99,
+        -3.977
+      ],
+      "max": [
+        -4.625,
+        3.108,
+        -3.863
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.012",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.94745,
+        -3.72213
+      ],
+      "max": [
+        -4.625,
+        3.06545,
+        -3.60813
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.013",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.82627,
+        -3.50607
+      ],
+      "max": [
+        -4.625,
+        2.94427,
+        -3.39207
+      ]
+    },
+    {
+      "id": "Backwash light arch opal vanity bulb.014",
+      "type": "box",
+      "min": [
+        -4.761,
+        2.64492,
+        -3.3617
+      ],
+      "max": [
+        -4.625,
+        2.76292,
+        -3.2477
+      ]
+    },
+    {
+      "id": "Fanned magazine pages",
+      "type": "box",
+      "min": [
+        -3.13228,
+        0.5465,
+        2.40098
+      ],
+      "max": [
+        -2.84772,
+        0.5635,
+        2.75902
+      ]
+    },
+    {
+      "id": "Fanned magazine pages.002",
+      "type": "box",
+      "min": [
+        -3.09254,
+        0.5685,
+        2.47718
+      ],
+      "max": [
+        -2.82746,
+        0.5855,
+        2.82282
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        1.0635,
+        4.36271
+      ],
+      "max": [
+        4.52855,
+        1.3145,
+        4.44071
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        1.4965,
+        2.40271
+      ],
+      "max": [
+        4.56155,
+        1.7475,
+        2.48071
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        0.6465,
+        3.38271
+      ],
+      "max": [
+        4.56155,
+        0.8975,
+        3.46071
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        0.6465,
+        4.11771
+      ],
+      "max": [
+        4.52855,
+        0.8975,
+        4.19571
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        1.9295,
+        3.38271
+      ],
+      "max": [
+        4.52855,
+        2.1805,
+        3.46071
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        1.9295,
+        4.11771
+      ],
+      "max": [
+        4.56155,
+        2.1805,
+        4.19571
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        1.0635,
+        2.89271
+      ],
+      "max": [
+        4.52855,
+        1.3145,
+        2.97071
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        1.0635,
+        3.62771
+      ],
+      "max": [
+        4.56155,
+        1.3145,
+        3.70571
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        1.4965,
+        3.13771
+      ],
+      "max": [
+        4.52855,
+        1.7475,
+        3.21571
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        1.4965,
+        3.87271
+      ],
+      "max": [
+        4.56155,
+        1.7475,
+        3.95071
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        0.6465,
+        2.64771
+      ],
+      "max": [
+        4.52855,
+        0.8975,
+        2.72571
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        1.9295,
+        2.64771
+      ],
+      "max": [
+        4.56155,
+        2.1805,
+        2.72571
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.48355,
+        2.3485,
+        2.89271
+      ],
+      "max": [
+        4.56155,
+        2.5995,
+        2.97071
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 vintage hair spray",
+      "type": "box",
+      "min": [
+        4.45055,
+        2.3485,
+        3.62771
+      ],
+      "max": [
+        4.52855,
+        2.5995,
+        3.70571
+      ]
+    },
+    {
+      "id": "Checkout display shelf 02 \u2022 gilt front lip",
+      "type": "box",
+      "min": [
+        2.18127,
+        0.608,
+        2.38547
+      ],
+      "max": [
+        2.20727,
+        0.634,
+        4.53794
+      ]
+    },
+    {
+      "id": "Checkout display shelf 01 \u2022 gilt front lip",
+      "type": "box",
+      "min": [
+        2.18127,
+        0.279,
+        2.38547
+      ],
+      "max": [
+        2.20727,
+        0.305,
+        4.53794
+      ]
+    },
+    {
+      "id": "Sofa tapered brass foot.003",
+      "type": "box",
+      "min": [
+        -3.846,
+        0.02196,
+        3.49843
+      ],
+      "max": [
+        -3.764,
+        0.15504,
+        3.61208
+      ]
+    },
+    {
+      "id": "Sofa tapered brass foot.001",
+      "type": "box",
+      "min": [
+        -3.846,
+        0.02196,
+        1.30792
+      ],
+      "max": [
+        -3.764,
+        0.15504,
+        1.42157
+      ]
+    },
+    {
+      "id": "Sofa tapered brass foot.002",
+      "type": "box",
+      "min": [
+        -4.489,
+        0.02196,
+        3.49843
+      ],
+      "max": [
+        -4.407,
+        0.15504,
+        3.61208
+      ]
+    },
+    {
+      "id": "Sofa tapered brass foot",
+      "type": "box",
+      "min": [
+        -4.489,
+        0.02196,
+        1.30792
+      ],
+      "max": [
+        -4.407,
+        0.15504,
+        1.42157
+      ]
+    },
+    {
+      "id": "Rolled towel on shelf.004",
+      "type": "box",
+      "min": [
+        4.59079,
+        1.48319,
+        1.47495
+      ],
+      "max": [
+        4.7746,
+        1.54024,
+        1.58017
+      ]
+    },
+    {
+      "id": "Rolled towel on shelf.005",
+      "type": "box",
+      "min": [
+        4.59079,
+        1.48319,
+        1.60172
+      ],
+      "max": [
+        4.7746,
+        1.54024,
+        1.70694
+      ]
+    },
+    {
+      "id": "Checkout display shelf 02 \u2022 gilt front lip.002",
+      "type": "box",
+      "min": [
+        -4.77838,
+        0.608,
+        4.8006
+      ],
+      "max": [
+        -3.20838,
+        0.634,
+        4.8266
+      ]
+    },
+    {
+      "id": "Checkout display shelf 02 \u2022 gilt front lip.003",
+      "type": "box",
+      "min": [
+        -4.77838,
+        0.608,
+        4.08161
+      ],
+      "max": [
+        -3.20838,
+        0.634,
+        4.10761
+      ]
+    },
+    {
+      "id": "Checkout display shelf 01 \u2022 gilt front lip.002",
+      "type": "box",
+      "min": [
+        -4.77838,
+        0.279,
+        4.8006
+      ],
+      "max": [
+        -3.20838,
+        0.305,
+        4.8266
+      ]
+    },
+    {
+      "id": "Checkout display shelf 01 \u2022 gilt front lip.003",
+      "type": "box",
+      "min": [
+        -4.77838,
+        0.279,
+        4.08161
+      ],
+      "max": [
+        -3.20838,
+        0.305,
+        4.10761
+      ]
+    },
+    {
+      "id": "Hair-rinse spray handle",
+      "type": "box",
+      "min": [
+        -4.58189,
+        1.15118,
+        -3.57256
+      ],
+      "max": [
+        -4.46311,
+        1.27182,
+        -3.50044
+      ]
+    },
+    {
+      "id": "Towel rail end cap",
+      "type": "box",
+      "min": [
+        -4.479,
+        0.7115,
+        -4.746
+      ],
+      "max": [
+        -4.381,
+        0.8145,
+        -4.648
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 7 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        1.4865,
+        4.09871
+      ],
+      "max": [
+        4.54755,
+        1.5555,
+        4.21471
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 3 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        2.3385,
+        3.11871
+      ],
+      "max": [
+        4.54755,
+        2.4075,
+        3.23471
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 8 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        1.9195,
+        4.34371
+      ],
+      "max": [
+        4.54755,
+        1.9885,
+        4.45971
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 1 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        1.4865,
+        2.62871
+      ],
+      "max": [
+        4.54755,
+        1.5555,
+        2.74471
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 5 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        0.6365,
+        3.60871
+      ],
+      "max": [
+        4.54755,
+        0.7055,
+        3.72471
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 6 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        1.0535,
+        3.85371
+      ],
+      "max": [
+        4.54755,
+        1.1225,
+        3.96971
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 2 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        1.9195,
+        2.87371
+      ],
+      "max": [
+        4.54755,
+        1.9885,
+        2.98971
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 8 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.46455,
+        0.6365,
+        4.34371
+      ],
+      "max": [
+        4.58055,
+        0.7055,
+        4.45971
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 0 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.43155,
+        1.0535,
+        2.38371
+      ],
+      "max": [
+        4.54755,
+        1.1225,
+        2.49971
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 0 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.46455,
+        2.3385,
+        2.38371
+      ],
+      "max": [
+        4.58055,
+        2.4075,
+        2.49971
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 2 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.46455,
+        0.6365,
+        2.87371
+      ],
+      "max": [
+        4.58055,
+        0.7055,
+        2.98971
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 3 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.46455,
+        1.0535,
+        3.11871
+      ],
+      "max": [
+        4.58055,
+        1.1225,
+        3.23471
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 5 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.46455,
+        1.9195,
+        3.60871
+      ],
+      "max": [
+        4.58055,
+        1.9885,
+        3.72471
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 4 hair lacquer pot",
+      "type": "box",
+      "min": [
+        4.46455,
+        1.4865,
+        3.36371
+      ],
+      "max": [
+        4.58055,
+        1.5555,
+        3.47971
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.009",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.82327,
+        -4.45293
+      ],
+      "max": [
+        -4.714,
+        2.94727,
+        -4.32893
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.004",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.428,
+        -1.241
+      ],
+      "max": [
+        -4.692,
+        1.552,
+        -1.117
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.006",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.088,
+        -1.241
+      ],
+      "max": [
+        -4.692,
+        2.212,
+        -1.117
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.428,
+        -1.483
+      ],
+      "max": [
+        -4.692,
+        1.552,
+        -1.359
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.002",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.088,
+        -1.483
+      ],
+      "max": [
+        -4.692,
+        2.212,
+        -1.359
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.004",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.428,
+        -3.001
+      ],
+      "max": [
+        -4.692,
+        1.552,
+        -2.877
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.006",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.088,
+        -3.001
+      ],
+      "max": [
+        -4.692,
+        2.212,
+        -2.877
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.009",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.89681,
+        -2.77304
+      ],
+      "max": [
+        -4.692,
+        3.02081,
+        -2.64904
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.011",
+      "type": "box",
+      "min": [
+        -4.741,
+        3.062,
+        -2.242
+      ],
+      "max": [
+        -4.692,
+        3.186,
+        -2.118
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.013",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.89681,
+        -1.71096
+      ],
+      "max": [
+        -4.692,
+        3.02081,
+        -1.58696
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.011",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.987,
+        -3.982
+      ],
+      "max": [
+        -4.714,
+        3.111,
+        -3.858
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.013",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.82327,
+        -3.51107
+      ],
+      "max": [
+        -4.714,
+        2.94727,
+        -3.38707
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.428,
+        0.277
+      ],
+      "max": [
+        -4.692,
+        1.552,
+        0.401
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.002",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.088,
+        0.277
+      ],
+      "max": [
+        -4.692,
+        2.212,
+        0.401
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.011",
+      "type": "box",
+      "min": [
+        -4.741,
+        3.062,
+        -0.482
+      ],
+      "max": [
+        -4.692,
+        3.186,
+        -0.358
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.013",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.89681,
+        0.04904
+      ],
+      "max": [
+        -4.692,
+        3.02081,
+        0.17304
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.005",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.758,
+        -1.241
+      ],
+      "max": [
+        -4.692,
+        1.882,
+        -1.117
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.009",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.89681,
+        -1.01304
+      ],
+      "max": [
+        -4.692,
+        3.02081,
+        -0.88904
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.001",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.758,
+        -1.483
+      ],
+      "max": [
+        -4.692,
+        1.882,
+        -1.359
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.005",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.758,
+        -3.001
+      ],
+      "max": [
+        -4.692,
+        1.882,
+        -2.877
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.001",
+      "type": "box",
+      "min": [
+        -4.741,
+        1.758,
+        0.277
+      ],
+      "max": [
+        -4.692,
+        1.882,
+        0.401
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.007",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.418,
+        -1.241
+      ],
+      "max": [
+        -4.692,
+        2.542,
+        -1.117
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.003",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.418,
+        -1.483
+      ],
+      "max": [
+        -4.692,
+        2.542,
+        -1.359
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.007",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.418,
+        -3.001
+      ],
+      "max": [
+        -4.692,
+        2.542,
+        -2.877
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.008",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.71383,
+        -2.93583
+      ],
+      "max": [
+        -4.692,
+        2.83783,
+        -2.81183
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.014",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.71383,
+        -1.54817
+      ],
+      "max": [
+        -4.692,
+        2.83783,
+        -1.42417
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.001",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.088,
+        -3.308
+      ],
+      "max": [
+        -4.714,
+        2.212,
+        -3.184
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.005",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.088,
+        -4.656
+      ],
+      "max": [
+        -4.714,
+        2.212,
+        -4.532
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.008",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.64192,
+        -4.5973
+      ],
+      "max": [
+        -4.714,
+        2.76592,
+        -4.4733
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.010",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.94445,
+        -4.23687
+      ],
+      "max": [
+        -4.714,
+        3.06845,
+        -4.11287
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.012",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.94445,
+        -3.72713
+      ],
+      "max": [
+        -4.714,
+        3.06845,
+        -3.60313
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.014",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.64192,
+        -3.3667
+      ],
+      "max": [
+        -4.714,
+        2.76592,
+        -3.2427
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.014",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.71383,
+        0.21183
+      ],
+      "max": [
+        -4.692,
+        2.83783,
+        0.33583
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.003",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.418,
+        0.277
+      ],
+      "max": [
+        -4.692,
+        2.542,
+        0.401
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.010",
+      "type": "box",
+      "min": [
+        -4.741,
+        3.01907,
+        -0.7694
+      ],
+      "max": [
+        -4.692,
+        3.14307,
+        -0.6454
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.012",
+      "type": "box",
+      "min": [
+        -4.741,
+        3.01907,
+        -0.1946
+      ],
+      "max": [
+        -4.692,
+        3.14307,
+        -0.0706
+      ]
+    },
+    {
+      "id": "Vanity 01 lampholder.008",
+      "type": "box",
+      "min": [
+        -4.741,
+        2.71383,
+        -1.17583
+      ],
+      "max": [
+        -4.692,
+        2.83783,
+        -1.05183
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.012",
+      "type": "box",
+      "min": [
+        -4.741,
+        3.01907,
+        -1.9546
+      ],
+      "max": [
+        -4.692,
+        3.14307,
+        -1.8306
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder",
+      "type": "box",
+      "min": [
+        -4.763,
+        1.758,
+        -3.308
+      ],
+      "max": [
+        -4.714,
+        1.882,
+        -3.184
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.004",
+      "type": "box",
+      "min": [
+        -4.763,
+        1.758,
+        -4.656
+      ],
+      "max": [
+        -4.714,
+        1.882,
+        -4.532
+      ]
+    },
+    {
+      "id": "Vanity 02 lampholder.010",
+      "type": "box",
+      "min": [
+        -4.741,
+        3.01907,
+        -2.5294
+      ],
+      "max": [
+        -4.692,
+        3.14307,
+        -2.4054
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.002",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.418,
+        -3.308
+      ],
+      "max": [
+        -4.714,
+        2.542,
+        -3.184
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.003",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.748,
+        -3.308
+      ],
+      "max": [
+        -4.714,
+        2.872,
+        -3.184
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.006",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.418,
+        -4.656
+      ],
+      "max": [
+        -4.714,
+        2.542,
+        -4.532
+      ]
+    },
+    {
+      "id": "Backwash light arch lampholder.007",
+      "type": "box",
+      "min": [
+        -4.763,
+        2.748,
+        -4.656
+      ],
+      "max": [
+        -4.714,
+        2.872,
+        -4.532
+      ]
+    },
+    {
+      "id": "Tap base",
+      "type": "box",
+      "min": [
+        -4.791,
+        1.195,
+        -4.187
+      ],
+      "max": [
+        -4.663,
+        1.239,
+        -4.059
+      ]
+    },
+    {
+      "id": "Cabinet gold face strip.005",
+      "type": "box",
+      "min": [
+        4.55592,
+        0.11726,
+        1.82008
+      ],
+      "max": [
+        4.5686,
+        1.72088,
+        1.85114
+      ]
+    },
+    {
+      "id": "Cabinet gold face strip.004",
+      "type": "box",
+      "min": [
+        4.55592,
+        0.11726,
+        0.18984
+      ],
+      "max": [
+        4.5686,
+        1.72088,
+        0.22089
+      ]
+    },
+    {
+      "id": "Magazine card cover.001",
+      "type": "box",
+      "min": [
+        -2.94948,
+        0.5725,
+        2.21754
+      ],
+      "max": [
+        -2.63052,
+        0.5775,
+        2.60246
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.016",
+      "type": "box",
+      "min": [
+        4.54103,
+        0.63574,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        0.65603,
+        1.80962
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.014",
+      "type": "box",
+      "min": [
+        4.54103,
+        0.1274,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        0.14769,
+        1.80962
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.018",
+      "type": "box",
+      "min": [
+        4.54103,
+        1.18275,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        1.20303,
+        1.80962
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.020",
+      "type": "box",
+      "min": [
+        4.54103,
+        1.69553,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        1.71581,
+        1.80962
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.015",
+      "type": "box",
+      "min": [
+        4.54103,
+        0.37143,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        0.39171,
+        1.80962
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.017",
+      "type": "box",
+      "min": [
+        4.54103,
+        0.9102,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        0.93048,
+        1.80962
+      ]
+    },
+    {
+      "id": "Shelf lip brass strip.019",
+      "type": "box",
+      "min": [
+        4.54103,
+        1.45087,
+        0.23135
+      ],
+      "max": [
+        4.55814,
+        1.47115,
+        1.80962
+      ]
+    },
+    {
+      "id": "Magazine card cover",
+      "type": "box",
+      "min": [
+        -3.13726,
+        0.5615,
+        2.39478
+      ],
+      "max": [
+        -2.84274,
+        0.5665,
+        2.76522
+      ]
+    },
+    {
+      "id": "Seat front saddle stitch.002",
+      "type": "box",
+      "min": [
+        -3.73198,
+        0.485,
+        2.15447
+      ],
+      "max": [
+        -3.696,
+        0.508,
+        2.76051
+      ]
+    },
+    {
+      "id": "Seat front saddle stitch.004",
+      "type": "box",
+      "min": [
+        -3.73198,
+        0.485,
+        2.88747
+      ],
+      "max": [
+        -3.696,
+        0.508,
+        3.49351
+      ]
+    },
+    {
+      "id": "Seat front saddle stitch",
+      "type": "box",
+      "min": [
+        -3.73198,
+        0.485,
+        1.42147
+      ],
+      "max": [
+        -3.696,
+        0.508,
+        2.02751
+      ]
+    },
+    {
+      "id": "Vanity 01 hairbrush head.002",
+      "type": "box",
+      "min": [
+        -4.626,
+        1.244,
+        -0.89
+      ],
+      "max": [
+        -4.574,
+        1.356,
+        -0.804
+      ]
+    },
+    {
+      "id": "Vanity 02 hairbrush head.002",
+      "type": "box",
+      "min": [
+        -4.626,
+        1.244,
+        -2.65
+      ],
+      "max": [
+        -4.574,
+        1.356,
+        -2.564
+      ]
+    },
+    {
+      "id": "Vanity 01 hairbrush head.001",
+      "type": "box",
+      "min": [
+        -4.6,
+        1.266,
+        -0.907
+      ],
+      "max": [
+        -4.548,
+        1.378,
+        -0.821
+      ]
+    },
+    {
+      "id": "Vanity 01 hairbrush head",
+      "type": "box",
+      "min": [
+        -4.574,
+        1.288,
+        -0.829
+      ],
+      "max": [
+        -4.522,
+        1.4,
+        -0.743
+      ]
+    },
+    {
+      "id": "Vanity 02 hairbrush head",
+      "type": "box",
+      "min": [
+        -4.574,
+        1.288,
+        -2.589
+      ],
+      "max": [
+        -4.522,
+        1.4,
+        -2.503
+      ]
+    },
+    {
+      "id": "Vanity 02 hairbrush head.001",
+      "type": "box",
+      "min": [
+        -4.6,
+        1.266,
+        -2.667
+      ],
+      "max": [
+        -4.548,
+        1.378,
+        -2.581
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 1 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.63262,
+        1.48953,
+        0.48552
+      ],
+      "max": [
+        4.67826,
+        1.63278,
+        0.56032
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 0 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.63262,
+        1.22395,
+        0.33023
+      ],
+      "max": [
+        4.67826,
+        1.3672,
+        0.40503
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 3 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.63262,
+        0.41073,
+        0.79611
+      ],
+      "max": [
+        4.67826,
+        0.55398,
+        0.8709
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 4 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.63262,
+        0.67504,
+        0.9514
+      ],
+      "max": [
+        4.67826,
+        0.81829,
+        1.02619
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 6 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.63262,
+        1.22395,
+        1.26198
+      ],
+      "max": [
+        4.67826,
+        1.3672,
+        1.33677
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 5 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.63262,
+        0.9495,
+        1.10669
+      ],
+      "max": [
+        4.67826,
+        1.09274,
+        1.18148
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 1 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        0.67504,
+        0.48552
+      ],
+      "max": [
+        4.69917,
+        0.81829,
+        0.56032
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 0 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        0.41073,
+        0.33023
+      ],
+      "max": [
+        4.69917,
+        0.55398,
+        0.40503
+      ]
+    },
+    {
+      "id": "Magazine card cover.002",
+      "type": "box",
+      "min": [
+        -3.09692,
+        0.5835,
+        2.47146
+      ],
+      "max": [
+        -2.82308,
+        0.5885,
+        2.82854
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 2 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        0.9495,
+        0.64081
+      ],
+      "max": [
+        4.69917,
+        1.09274,
+        0.71561
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 8 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        0.9495,
+        1.57256
+      ],
+      "max": [
+        4.69917,
+        1.09274,
+        1.64736
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 3 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        1.22395,
+        0.79611
+      ],
+      "max": [
+        4.69917,
+        1.3672,
+        0.8709
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 6 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        0.41073,
+        1.26198
+      ],
+      "max": [
+        4.69917,
+        0.55398,
+        1.33677
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 7 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        0.67504,
+        1.41727
+      ],
+      "max": [
+        4.69917,
+        0.81829,
+        1.49206
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 4 apricot shampoo.002",
+      "type": "box",
+      "min": [
+        4.65354,
+        1.48953,
+        0.9514
+      ],
+      "max": [
+        4.69917,
+        1.63278,
+        1.02619
+      ]
+    },
+    {
+      "id": "Perm 02 thermostat knob",
+      "type": "box",
+      "min": [
+        3.246,
+        1.722,
+        -2.346
+      ],
+      "max": [
+        3.298,
+        1.818,
+        -2.25
+      ]
+    },
+    {
+      "id": "Perm 01 thermostat knob",
+      "type": "box",
+      "min": [
+        3.246,
+        1.722,
+        -0.856
+      ],
+      "max": [
+        3.298,
+        1.818,
+        -0.76
+      ]
+    },
+    {
+      "id": "Perm 03 thermostat knob",
+      "type": "box",
+      "min": [
+        3.246,
+        1.722,
+        -3.836
+      ],
+      "max": [
+        3.298,
+        1.818,
+        -3.74
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        1.303,
+        4.35971
+      ],
+      "max": [
+        4.53155,
+        1.361,
+        4.44371
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        0.886,
+        4.11471
+      ],
+      "max": [
+        4.53155,
+        0.944,
+        4.19871
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        1.303,
+        2.88971
+      ],
+      "max": [
+        4.53155,
+        1.361,
+        2.97371
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        1.736,
+        3.13471
+      ],
+      "max": [
+        4.53155,
+        1.794,
+        3.21871
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        0.886,
+        2.64471
+      ],
+      "max": [
+        4.53155,
+        0.944,
+        2.72871
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        2.588,
+        3.62471
+      ],
+      "max": [
+        4.53155,
+        2.646,
+        3.70871
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 ivory cap",
+      "type": "box",
+      "min": [
+        4.44755,
+        2.169,
+        3.37971
+      ],
+      "max": [
+        4.53155,
+        2.227,
+        3.46371
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        2.169,
+        4.11471
+      ],
+      "max": [
+        4.56455,
+        2.227,
+        4.19871
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        1.303,
+        3.62471
+      ],
+      "max": [
+        4.56455,
+        1.361,
+        3.70871
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        1.736,
+        2.39971
+      ],
+      "max": [
+        4.56455,
+        1.794,
+        2.48371
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        1.736,
+        3.86971
+      ],
+      "max": [
+        4.56455,
+        1.794,
+        3.95371
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        2.169,
+        2.64471
+      ],
+      "max": [
+        4.56455,
+        2.227,
+        2.72871
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        2.588,
+        2.88971
+      ],
+      "max": [
+        4.56455,
+        2.646,
+        2.97371
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 ivory cap",
+      "type": "box",
+      "min": [
+        4.48055,
+        0.886,
+        3.37971
+      ],
+      "max": [
+        4.56455,
+        0.944,
+        3.46371
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        0.67409,
+        0.65349
+      ],
+      "max": [
+        4.68016,
+        0.83319,
+        0.70293
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        0.67409,
+        1.58524
+      ],
+      "max": [
+        4.68016,
+        0.83319,
+        1.63468
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        0.40978,
+        0.4982
+      ],
+      "max": [
+        4.68016,
+        0.56887,
+        0.54764
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        0.40978,
+        1.42995
+      ],
+      "max": [
+        4.68016,
+        0.56887,
+        1.47939
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        0.94855,
+        0.80878
+      ],
+      "max": [
+        4.68016,
+        1.10764,
+        0.85822
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        1.223,
+        0.96407
+      ],
+      "max": [
+        4.68016,
+        1.38209,
+        1.01351
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.63072,
+        1.48858,
+        1.11937
+      ],
+      "max": [
+        4.68016,
+        1.64767,
+        1.16881
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        0.67409,
+        1.11937
+      ],
+      "max": [
+        4.70107,
+        0.83319,
+        1.16881
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        0.94855,
+        1.27466
+      ],
+      "max": [
+        4.70107,
+        1.10764,
+        1.3241
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        1.223,
+        0.4982
+      ],
+      "max": [
+        4.70107,
+        1.38209,
+        0.54764
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        1.48858,
+        0.65349
+      ],
+      "max": [
+        4.70107,
+        1.64767,
+        0.70293
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        0.94855,
+        0.34291
+      ],
+      "max": [
+        4.70107,
+        1.10764,
+        0.39235
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        0.40978,
+        0.96407
+      ],
+      "max": [
+        4.70107,
+        0.56887,
+        1.01351
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 vintage hair spray.002",
+      "type": "box",
+      "min": [
+        4.65164,
+        1.223,
+        1.42995
+      ],
+      "max": [
+        4.70107,
+        1.38209,
+        1.47939
+      ]
+    },
+    {
+      "id": "Table floor pad",
+      "type": "box",
+      "min": [
+        -3.3126,
+        0.014,
+        2.8906
+      ],
+      "max": [
+        -3.2046,
+        0.046,
+        2.9986
+      ]
+    },
+    {
+      "id": "Table floor pad.001",
+      "type": "box",
+      "min": [
+        -2.5702,
+        0.014,
+        2.7716
+      ],
+      "max": [
+        -2.4622,
+        0.046,
+        2.8796
+      ]
+    },
+    {
+      "id": "Table floor pad.002",
+      "type": "box",
+      "min": [
+        -2.9286,
+        0.014,
+        1.9386
+      ],
+      "max": [
+        -2.8206,
+        0.046,
+        2.0466
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles",
+      "type": "box",
+      "min": [
+        2.92005,
+        0.364,
+        3.97447
+      ],
+      "max": [
+        2.97626,
+        0.386,
+        4.26511
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.001",
+      "type": "box",
+      "min": [
+        2.92005,
+        0.564,
+        3.97447
+      ],
+      "max": [
+        2.97626,
+        0.586,
+        4.26511
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.002",
+      "type": "box",
+      "min": [
+        2.92005,
+        0.764,
+        3.97447
+      ],
+      "max": [
+        2.97626,
+        0.786,
+        4.26511
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 8 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        1.9825,
+        4.34071
+      ],
+      "max": [
+        4.55055,
+        2.0055,
+        4.46271
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 2 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        1.9825,
+        2.87071
+      ],
+      "max": [
+        4.55055,
+        2.0055,
+        2.99271
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 8 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.46155,
+        0.6995,
+        4.34071
+      ],
+      "max": [
+        4.58355,
+        0.7225,
+        4.46271
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 5 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.46155,
+        1.9825,
+        3.60571
+      ],
+      "max": [
+        4.58355,
+        2.0055,
+        3.72771
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 0 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.46155,
+        2.4015,
+        2.38071
+      ],
+      "max": [
+        4.58355,
+        2.4245,
+        2.50271
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 3 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        2.4015,
+        3.11571
+      ],
+      "max": [
+        4.55055,
+        2.4245,
+        3.23771
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 2 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.46155,
+        0.6995,
+        2.87071
+      ],
+      "max": [
+        4.58355,
+        0.7225,
+        2.99271
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 5 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        0.6995,
+        3.60571
+      ],
+      "max": [
+        4.55055,
+        0.7225,
+        3.72771
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 6 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        1.1165,
+        3.85071
+      ],
+      "max": [
+        4.55055,
+        1.1395,
+        3.97271
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 0 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        1.1165,
+        2.38071
+      ],
+      "max": [
+        4.55055,
+        1.1395,
+        2.50271
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 3 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.46155,
+        1.1165,
+        3.11571
+      ],
+      "max": [
+        4.58355,
+        1.1395,
+        3.23771
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 1 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        1.5495,
+        2.62571
+      ],
+      "max": [
+        4.55055,
+        1.5725,
+        2.74771
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 4 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.46155,
+        1.5495,
+        3.36071
+      ],
+      "max": [
+        4.58355,
+        1.5725,
+        3.48271
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 7 lacquer pot lid",
+      "type": "box",
+      "min": [
+        4.42855,
+        1.5495,
+        4.09571
+      ],
+      "max": [
+        4.55055,
+        1.5725,
+        4.21771
+      ]
+    },
+    {
+      "id": "Vanity 01 mirror lip trim",
+      "type": "box",
+      "min": [
+        -4.753,
+        1.347,
+        0.25797
+      ],
+      "max": [
+        -4.737,
+        2.557,
+        0.27397
+      ]
+    },
+    {
+      "id": "Vanity 01 mirror lip trim.001",
+      "type": "box",
+      "min": [
+        -4.753,
+        1.347,
+        -1.11396
+      ],
+      "max": [
+        -4.737,
+        2.557,
+        -1.09796
+      ]
+    },
+    {
+      "id": "Vanity 02 mirror lip trim",
+      "type": "box",
+      "min": [
+        -4.753,
+        1.347,
+        -1.50203
+      ],
+      "max": [
+        -4.737,
+        2.557,
+        -1.48603
+      ]
+    },
+    {
+      "id": "Vanity 02 mirror lip trim.001",
+      "type": "box",
+      "min": [
+        -4.753,
+        1.347,
+        -2.87396
+      ],
+      "max": [
+        -4.737,
+        2.557,
+        -2.85796
+      ]
+    },
+    {
+      "id": "Vanity 02 brush or hand tool.002",
+      "type": "box",
+      "min": [
+        -4.61265,
+        1.13102,
+        -2.61967
+      ],
+      "max": [
+        -4.54735,
+        1.30698,
+        -2.59433
+      ]
+    },
+    {
+      "id": "Vanity 01 brush or hand tool.002",
+      "type": "box",
+      "min": [
+        -4.61265,
+        1.13102,
+        -0.85967
+      ],
+      "max": [
+        -4.54735,
+        1.30698,
+        -0.83433
+      ]
+    },
+    {
+      "id": "Vanity 01 hairdresser comb",
+      "type": "box",
+      "min": [
+        -4.43887,
+        1.0095,
+        -0.22324
+      ],
+      "max": [
+        -4.25113,
+        1.0225,
+        -0.10676
+      ]
+    },
+    {
+      "id": "Vanity 02 hairdresser comb",
+      "type": "box",
+      "min": [
+        -4.43887,
+        1.0095,
+        -1.98324
+      ],
+      "max": [
+        -4.25113,
+        1.0225,
+        -1.86676
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.006",
+      "type": "box",
+      "min": [
+        -3.61938,
+        0.364,
+        4.03161
+      ],
+      "max": [
+        -3.40739,
+        0.386,
+        4.08782
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.007",
+      "type": "box",
+      "min": [
+        -3.61938,
+        0.564,
+        4.03161
+      ],
+      "max": [
+        -3.40739,
+        0.586,
+        4.08782
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.008",
+      "type": "box",
+      "min": [
+        -3.61938,
+        0.764,
+        4.03161
+      ],
+      "max": [
+        -3.40739,
+        0.786,
+        4.08782
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.009",
+      "type": "box",
+      "min": [
+        -4.57938,
+        0.364,
+        4.82039
+      ],
+      "max": [
+        -4.36739,
+        0.386,
+        4.8766
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.010",
+      "type": "box",
+      "min": [
+        -4.57938,
+        0.564,
+        4.82039
+      ],
+      "max": [
+        -4.36739,
+        0.586,
+        4.8766
+      ]
+    },
+    {
+      "id": "Counter cabinet \u2022 drawer handles.011",
+      "type": "box",
+      "min": [
+        -4.57938,
+        0.764,
+        4.82039
+      ],
+      "max": [
+        -4.36739,
+        0.786,
+        4.8766
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 3 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.63959,
+        0.66775,
+        0.79674
+      ],
+      "max": [
+        4.71312,
+        0.71149,
+        0.87027
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 5 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.63959,
+        1.21666,
+        1.10732
+      ],
+      "max": [
+        4.71312,
+        1.2604,
+        1.18085
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 2 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.63959,
+        0.40344,
+        0.64145
+      ],
+      "max": [
+        4.71312,
+        0.44718,
+        0.71497
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 8 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.63959,
+        0.40344,
+        1.5732
+      ],
+      "max": [
+        4.71312,
+        0.44718,
+        1.64672
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 0 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.63959,
+        1.48224,
+        0.33087
+      ],
+      "max": [
+        4.71312,
+        1.52598,
+        0.40439
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 6 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        0.66775,
+        1.26261
+      ],
+      "max": [
+        4.6922,
+        0.71149,
+        1.33614
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 5 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        0.40344,
+        1.10732
+      ],
+      "max": [
+        4.6922,
+        0.44718,
+        1.18085
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 3 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        1.48224,
+        0.79674
+      ],
+      "max": [
+        4.6922,
+        1.52598,
+        0.87027
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 4 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.63959,
+        0.94221,
+        0.95203
+      ],
+      "max": [
+        4.71312,
+        0.98594,
+        1.02556
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 0 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        0.66775,
+        0.33087
+      ],
+      "max": [
+        4.6922,
+        0.71149,
+        0.40439
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 2 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        1.21666,
+        0.64145
+      ],
+      "max": [
+        4.6922,
+        1.2604,
+        0.71497
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 8 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        1.21666,
+        1.5732
+      ],
+      "max": [
+        4.6922,
+        1.2604,
+        1.64672
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 7 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        0.94221,
+        1.41791
+      ],
+      "max": [
+        4.6922,
+        0.98594,
+        1.49143
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 1 hair lacquer pot.002",
+      "type": "box",
+      "min": [
+        4.61868,
+        0.94221,
+        0.48616
+      ],
+      "max": [
+        4.6922,
+        0.98594,
+        0.55968
+      ]
+    },
+    {
+      "id": "Chrome mixer handle",
+      "type": "box",
+      "min": [
+        -4.78301,
+        1.31765,
+        -4.19734
+      ],
+      "max": [
+        -4.72099,
+        1.37435,
+        -4.13366
+      ]
+    },
+    {
+      "id": "Backwash light arch mirror lip trim",
+      "type": "box",
+      "min": [
+        -4.775,
+        1.677,
+        -3.32593
+      ],
+      "max": [
+        -4.759,
+        2.487,
+        -3.30993
+      ]
+    },
+    {
+      "id": "Backwash light arch mirror lip trim.001",
+      "type": "box",
+      "min": [
+        -4.775,
+        1.677,
+        -4.53007
+      ],
+      "max": [
+        -4.759,
+        2.487,
+        -4.51407
+      ]
+    },
+    {
+      "id": "Vanity 02 brush or hand tool",
+      "type": "box",
+      "min": [
+        -4.57298,
+        1.13327,
+        -2.55867
+      ],
+      "max": [
+        -4.53502,
+        1.34873,
+        -2.53333
+      ]
+    },
+    {
+      "id": "Vanity 01 brush or hand tool",
+      "type": "box",
+      "min": [
+        -4.57298,
+        1.13327,
+        -0.79867
+      ],
+      "max": [
+        -4.53502,
+        1.34873,
+        -0.77333
+      ]
+    },
+    {
+      "id": "Vanity 01 brush or hand tool.001",
+      "type": "box",
+      "min": [
+        -4.58697,
+        1.13305,
+        -0.87667
+      ],
+      "max": [
+        -4.54703,
+        1.32695,
+        -0.85133
+      ]
+    },
+    {
+      "id": "Vanity 02 brush or hand tool.001",
+      "type": "box",
+      "min": [
+        -4.58697,
+        1.13305,
+        -2.63667
+      ],
+      "max": [
+        -4.54703,
+        1.32695,
+        -2.61133
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 0 salon closure",
+      "type": "box",
+      "min": [
+        4.45755,
+        2.1485,
+        2.40971
+      ],
+      "max": [
+        4.52155,
+        2.1955,
+        2.47371
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 3 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        2.1485,
+        3.14471
+      ],
+      "max": [
+        4.55455,
+        2.1955,
+        3.20871
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 1 salon closure",
+      "type": "box",
+      "min": [
+        4.45755,
+        2.5675,
+        2.65471
+      ],
+      "max": [
+        4.52155,
+        2.6145,
+        2.71871
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 4 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        2.5675,
+        3.38971
+      ],
+      "max": [
+        4.55455,
+        2.6145,
+        3.45371
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 0 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        0.8655,
+        2.40971
+      ],
+      "max": [
+        4.55455,
+        0.9125,
+        2.47371
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 3 salon closure",
+      "type": "box",
+      "min": [
+        4.45755,
+        0.8655,
+        3.14471
+      ],
+      "max": [
+        4.52155,
+        0.9125,
+        3.20871
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 1 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        1.2825,
+        2.65471
+      ],
+      "max": [
+        4.55455,
+        1.3295,
+        2.71871
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 4 salon closure",
+      "type": "box",
+      "min": [
+        4.45755,
+        1.2825,
+        3.38971
+      ],
+      "max": [
+        4.52155,
+        1.3295,
+        3.45371
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 7 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        1.2825,
+        4.12471
+      ],
+      "max": [
+        4.55455,
+        1.3295,
+        4.18871
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 2 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        1.7155,
+        2.89971
+      ],
+      "max": [
+        4.55455,
+        1.7625,
+        2.96371
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 5 salon closure",
+      "type": "box",
+      "min": [
+        4.45755,
+        1.7155,
+        3.63471
+      ],
+      "max": [
+        4.52155,
+        1.7625,
+        3.69871
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 6 salon closure",
+      "type": "box",
+      "min": [
+        4.45755,
+        2.1485,
+        3.87971
+      ],
+      "max": [
+        4.52155,
+        2.1955,
+        3.94371
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 6 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        0.8655,
+        3.87971
+      ],
+      "max": [
+        4.55455,
+        0.9125,
+        3.94371
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 8 salon closure",
+      "type": "box",
+      "min": [
+        4.49055,
+        1.7155,
+        4.36971
+      ],
+      "max": [
+        4.55455,
+        1.7625,
+        4.43371
+      ]
+    },
+    {
+      "id": "Vanity 01 brass drawer pull",
+      "type": "box",
+      "min": [
+        -4.28218,
+        0.372,
+        0.04332
+      ],
+      "max": [
+        -4.22186,
+        0.394,
+        0.16834
+      ]
+    },
+    {
+      "id": "Vanity 01 brass drawer pull.001",
+      "type": "box",
+      "min": [
+        -4.28218,
+        0.58,
+        0.04332
+      ],
+      "max": [
+        -4.22186,
+        0.602,
+        0.16834
+      ]
+    },
+    {
+      "id": "Vanity 01 brass drawer pull.002",
+      "type": "box",
+      "min": [
+        -4.28218,
+        0.788,
+        0.04332
+      ],
+      "max": [
+        -4.22186,
+        0.81,
+        0.16834
+      ]
+    },
+    {
+      "id": "Vanity 02 brass drawer pull",
+      "type": "box",
+      "min": [
+        -4.28218,
+        0.372,
+        -1.71668
+      ],
+      "max": [
+        -4.22186,
+        0.394,
+        -1.59166
+      ]
+    },
+    {
+      "id": "Vanity 02 brass drawer pull.001",
+      "type": "box",
+      "min": [
+        -4.28218,
+        0.58,
+        -1.71668
+      ],
+      "max": [
+        -4.22186,
+        0.602,
+        -1.59166
+      ]
+    },
+    {
+      "id": "Vanity 02 brass drawer pull.002",
+      "type": "box",
+      "min": [
+        -4.28218,
+        0.788,
+        -1.71668
+      ],
+      "max": [
+        -4.22186,
+        0.81,
+        -1.59166
+      ]
+    },
+    {
+      "id": "Magazine editorial block.001",
+      "type": "box",
+      "min": [
+        -2.88096,
+        0.579,
+        2.37304
+      ],
+      "max": [
+        -2.683,
+        0.583,
+        2.54617
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        1.9765,
+        2.64671
+      ],
+      "max": [
+        4.56255,
+        1.9975,
+        2.72671
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        1.9765,
+        3.38171
+      ],
+      "max": [
+        4.52955,
+        1.9975,
+        3.46171
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        1.9765,
+        4.11671
+      ],
+      "max": [
+        4.56255,
+        1.9975,
+        4.19671
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        0.6935,
+        2.64671
+      ],
+      "max": [
+        4.52955,
+        0.7145,
+        2.72671
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        0.6935,
+        3.38171
+      ],
+      "max": [
+        4.56255,
+        0.7145,
+        3.46171
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        0.6935,
+        4.11671
+      ],
+      "max": [
+        4.52955,
+        0.7145,
+        4.19671
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        1.1105,
+        2.89171
+      ],
+      "max": [
+        4.52955,
+        1.1315,
+        2.97171
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        1.1105,
+        3.62671
+      ],
+      "max": [
+        4.56255,
+        1.1315,
+        3.70671
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        1.5435,
+        2.40171
+      ],
+      "max": [
+        4.56255,
+        1.5645,
+        2.48171
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        1.5435,
+        3.13671
+      ],
+      "max": [
+        4.52955,
+        1.5645,
+        3.21671
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        2.3955,
+        2.89171
+      ],
+      "max": [
+        4.56255,
+        2.4165,
+        2.97171
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        2.3955,
+        3.62671
+      ],
+      "max": [
+        4.52955,
+        2.4165,
+        3.70671
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 gold stripe",
+      "type": "box",
+      "min": [
+        4.48255,
+        1.5435,
+        3.87171
+      ],
+      "max": [
+        4.56255,
+        1.5645,
+        3.95171
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 gold stripe",
+      "type": "box",
+      "min": [
+        4.44955,
+        1.1105,
+        4.36171
+      ],
+      "max": [
+        4.52955,
+        1.1315,
+        4.44171
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button",
+      "type": "box",
+      "min": [
+        4.27855,
+        0.38,
+        2.44371
+      ],
+      "max": [
+        4.32055,
+        0.436,
+        2.49971
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.001",
+      "type": "box",
+      "min": [
+        4.27855,
+        0.38,
+        2.93571
+      ],
+      "max": [
+        4.32055,
+        0.436,
+        2.99171
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.002",
+      "type": "box",
+      "min": [
+        4.27855,
+        0.38,
+        3.42771
+      ],
+      "max": [
+        4.32055,
+        0.436,
+        3.48371
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.003",
+      "type": "box",
+      "min": [
+        4.27855,
+        0.38,
+        3.91971
+      ],
+      "max": [
+        4.32055,
+        0.436,
+        3.97571
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.004",
+      "type": "box",
+      "min": [
+        4.27855,
+        0.38,
+        4.41171
+      ],
+      "max": [
+        4.32055,
+        0.436,
+        4.46771
+      ]
+    },
+    {
+      "id": "Magazine editorial block",
+      "type": "box",
+      "min": [
+        -3.09824,
+        0.568,
+        2.54786
+      ],
+      "max": [
+        -2.90853,
+        0.572,
+        2.709
+      ]
+    },
+    {
+      "id": "Magazine editorial block.002",
+      "type": "box",
+      "min": [
+        -3.0511,
+        0.59,
+        2.6248
+      ],
+      "max": [
+        -2.86887,
+        0.594,
+        2.7757
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        0.56158,
+        0.96217
+      ],
+      "max": [
+        4.70298,
+        0.59835,
+        1.01542
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        1.3748,
+        0.4963
+      ],
+      "max": [
+        4.70298,
+        1.41157,
+        0.54954
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        1.3748,
+        1.42805
+      ],
+      "max": [
+        4.70298,
+        1.41157,
+        1.48129
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        1.64038,
+        0.65159
+      ],
+      "max": [
+        4.70298,
+        1.67715,
+        0.70483
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        1.3748,
+        0.96217
+      ],
+      "max": [
+        4.68206,
+        1.41157,
+        1.01542
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        1.64038,
+        1.11746
+      ],
+      "max": [
+        4.68206,
+        1.67715,
+        1.17071
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        0.8259,
+        1.11746
+      ],
+      "max": [
+        4.70298,
+        0.86266,
+        1.17071
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        0.56158,
+        0.4963
+      ],
+      "max": [
+        4.68206,
+        0.59835,
+        0.54954
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        0.56158,
+        1.42805
+      ],
+      "max": [
+        4.68206,
+        0.59835,
+        1.48129
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        1.10035,
+        1.27276
+      ],
+      "max": [
+        4.70298,
+        1.13711,
+        1.326
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.64973,
+        1.10035,
+        0.34101
+      ],
+      "max": [
+        4.70298,
+        1.13711,
+        0.39425
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        1.10035,
+        0.80688
+      ],
+      "max": [
+        4.68206,
+        1.13711,
+        0.86012
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        0.8259,
+        0.65159
+      ],
+      "max": [
+        4.68206,
+        0.86266,
+        0.70483
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 ivory cap.002",
+      "type": "box",
+      "min": [
+        4.62882,
+        0.8259,
+        1.58334
+      ],
+      "max": [
+        4.68206,
+        0.86266,
+        1.63658
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 7 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        0.98214,
+        1.416
+      ],
+      "max": [
+        4.6941,
+        0.99672,
+        1.49333
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 2 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.63769,
+        0.44337,
+        0.63955
+      ],
+      "max": [
+        4.71502,
+        0.45795,
+        0.71688
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 4 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.63769,
+        0.98214,
+        0.95013
+      ],
+      "max": [
+        4.71502,
+        0.99672,
+        1.02746
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 0 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.63769,
+        1.52217,
+        0.32896
+      ],
+      "max": [
+        4.71502,
+        1.53675,
+        0.40629
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 3 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        1.52217,
+        0.79484
+      ],
+      "max": [
+        4.6941,
+        1.53675,
+        0.87217
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 5 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        0.44337,
+        1.10542
+      ],
+      "max": [
+        4.6941,
+        0.45795,
+        1.18275
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 2 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        1.25659,
+        0.63955
+      ],
+      "max": [
+        4.6941,
+        1.27117,
+        0.71688
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 5 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.63769,
+        1.25659,
+        1.10542
+      ],
+      "max": [
+        4.71502,
+        1.27117,
+        1.18275
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 8 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.63769,
+        0.44337,
+        1.5713
+      ],
+      "max": [
+        4.71502,
+        0.45795,
+        1.64862
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 1 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        0.98214,
+        0.48426
+      ],
+      "max": [
+        4.6941,
+        0.99672,
+        0.56158
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 8 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        1.25659,
+        1.5713
+      ],
+      "max": [
+        4.6941,
+        1.27117,
+        1.64862
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 0 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        0.70769,
+        0.32896
+      ],
+      "max": [
+        4.6941,
+        0.72226,
+        0.40629
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 3 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.63769,
+        0.70769,
+        0.79484
+      ],
+      "max": [
+        4.71502,
+        0.72226,
+        0.87217
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 6 lacquer pot lid.002",
+      "type": "box",
+      "min": [
+        4.61677,
+        0.70769,
+        1.26071
+      ],
+      "max": [
+        4.6941,
+        0.72226,
+        1.33804
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 0 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        0.6675,
+        2.39371
+      ],
+      "max": [
+        4.48705,
+        0.8125,
+        2.48971
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 3 paper front label",
+      "type": "box",
+      "min": [
+        4.44905,
+        0.6675,
+        3.12871
+      ],
+      "max": [
+        4.45405,
+        0.8125,
+        3.22471
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 1 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        1.0845,
+        2.63871
+      ],
+      "max": [
+        4.48705,
+        1.2295,
+        2.73471
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 4 paper front label",
+      "type": "box",
+      "min": [
+        4.44905,
+        1.0845,
+        3.37371
+      ],
+      "max": [
+        4.45405,
+        1.2295,
+        3.46971
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 7 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        1.0845,
+        4.10871
+      ],
+      "max": [
+        4.48705,
+        1.2295,
+        4.20471
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 5 paper front label",
+      "type": "box",
+      "min": [
+        4.44905,
+        1.5175,
+        3.61871
+      ],
+      "max": [
+        4.45405,
+        1.6625,
+        3.71471
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 0 paper front label",
+      "type": "box",
+      "min": [
+        4.44905,
+        1.9505,
+        2.39371
+      ],
+      "max": [
+        4.45405,
+        2.0955,
+        2.48971
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 3 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        1.9505,
+        3.12871
+      ],
+      "max": [
+        4.48705,
+        2.0955,
+        3.22471
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 1 paper front label",
+      "type": "box",
+      "min": [
+        4.44905,
+        2.3695,
+        2.63871
+      ],
+      "max": [
+        4.45405,
+        2.5145,
+        2.73471
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 4 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        2.3695,
+        3.37371
+      ],
+      "max": [
+        4.48705,
+        2.5145,
+        3.46971
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 6 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        0.6675,
+        3.86371
+      ],
+      "max": [
+        4.48705,
+        0.8125,
+        3.95971
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 2 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        1.5175,
+        2.88371
+      ],
+      "max": [
+        4.48705,
+        1.6625,
+        2.97971
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 6 paper front label",
+      "type": "box",
+      "min": [
+        4.44905,
+        1.9505,
+        3.86371
+      ],
+      "max": [
+        4.45405,
+        2.0955,
+        3.95971
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 8 paper front label",
+      "type": "box",
+      "min": [
+        4.48205,
+        1.5175,
+        4.35371
+      ],
+      "max": [
+        4.48705,
+        1.6625,
+        4.44971
+      ]
+    },
+    {
+      "id": "Vanity 01 towel fold",
+      "type": "box",
+      "min": [
+        -4.461,
+        1.005,
+        -0.2
+      ],
+      "max": [
+        -4.445,
+        1.017,
+        0.08
+      ]
+    },
+    {
+      "id": "Vanity 01 towel fold.001",
+      "type": "box",
+      "min": [
+        -4.461,
+        1.03,
+        -0.2
+      ],
+      "max": [
+        -4.445,
+        1.042,
+        0.08
+      ]
+    },
+    {
+      "id": "Vanity 02 towel fold",
+      "type": "box",
+      "min": [
+        -4.461,
+        1.005,
+        -1.96
+      ],
+      "max": [
+        -4.445,
+        1.017,
+        -1.68
+      ]
+    },
+    {
+      "id": "Vanity 02 towel fold.001",
+      "type": "box",
+      "min": [
+        -4.461,
+        1.03,
+        -1.96
+      ],
+      "max": [
+        -4.445,
+        1.042,
+        -1.68
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 4 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        1.62739,
+        0.96851
+      ],
+      "max": [
+        4.69664,
+        1.65718,
+        1.00908
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 6 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        0.54859,
+        1.27909
+      ],
+      "max": [
+        4.69664,
+        0.57838,
+        1.31966
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 3 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        1.36181,
+        0.81322
+      ],
+      "max": [
+        4.69664,
+        1.3916,
+        0.85379
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 1 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        0.8129,
+        0.50264
+      ],
+      "max": [
+        4.69664,
+        0.84269,
+        0.5432
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 7 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        0.8129,
+        1.43439
+      ],
+      "max": [
+        4.69664,
+        0.84269,
+        1.47495
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 2 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        1.08736,
+        0.65793
+      ],
+      "max": [
+        4.69664,
+        1.11715,
+        0.69849
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 0 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        0.54859,
+        0.34735
+      ],
+      "max": [
+        4.69664,
+        0.57838,
+        0.38791
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 8 salon closure.002",
+      "type": "box",
+      "min": [
+        4.65607,
+        1.08736,
+        1.58968
+      ],
+      "max": [
+        4.69664,
+        1.11715,
+        1.63024
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 4 salon closure.002",
+      "type": "box",
+      "min": [
+        4.63516,
+        0.8129,
+        0.96851
+      ],
+      "max": [
+        4.67572,
+        0.84269,
+        1.00908
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 3 salon closure.002",
+      "type": "box",
+      "min": [
+        4.63516,
+        0.54859,
+        0.81322
+      ],
+      "max": [
+        4.67572,
+        0.57838,
+        0.85379
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 5 salon closure.002",
+      "type": "box",
+      "min": [
+        4.63516,
+        1.08736,
+        1.1238
+      ],
+      "max": [
+        4.67572,
+        1.11715,
+        1.16437
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 6 salon closure.002",
+      "type": "box",
+      "min": [
+        4.63516,
+        1.36181,
+        1.27909
+      ],
+      "max": [
+        4.67572,
+        1.3916,
+        1.31966
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 1 salon closure.002",
+      "type": "box",
+      "min": [
+        4.63516,
+        1.62739,
+        0.50264
+      ],
+      "max": [
+        4.67572,
+        1.65718,
+        0.5432
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 0 salon closure.002",
+      "type": "box",
+      "min": [
+        4.63516,
+        1.36181,
+        0.34735
+      ],
+      "max": [
+        4.67572,
+        1.3916,
+        0.38791
+      ]
+    },
+    {
+      "id": "Brass-backed tuft button.002",
+      "type": "box",
+      "min": [
+        -4.274,
+        0.808,
+        2.295
+      ],
+      "max": [
+        -4.242,
+        0.84,
+        2.341
+      ]
+    },
+    {
+      "id": "Brass-backed tuft button.003",
+      "type": "box",
+      "min": [
+        -4.274,
+        0.808,
+        2.582
+      ],
+      "max": [
+        -4.242,
+        0.84,
+        2.628
+      ]
+    },
+    {
+      "id": "Brass-backed tuft button.005",
+      "type": "box",
+      "min": [
+        -4.274,
+        0.808,
+        3.315
+      ],
+      "max": [
+        -4.242,
+        0.84,
+        3.361
+      ]
+    },
+    {
+      "id": "Brass-backed tuft button",
+      "type": "box",
+      "min": [
+        -4.274,
+        0.808,
+        1.562
+      ],
+      "max": [
+        -4.242,
+        0.84,
+        1.608
+      ]
+    },
+    {
+      "id": "Brass-backed tuft button.001",
+      "type": "box",
+      "min": [
+        -4.274,
+        0.808,
+        1.849
+      ],
+      "max": [
+        -4.242,
+        0.84,
+        1.895
+      ]
+    },
+    {
+      "id": "Brass-backed tuft button.004",
+      "type": "box",
+      "min": [
+        -4.274,
+        0.808,
+        3.028
+      ],
+      "max": [
+        -4.242,
+        0.84,
+        3.074
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        1.156,
+        3.63871
+      ],
+      "max": [
+        4.48805,
+        1.248,
+        3.69471
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        1.589,
+        2.41371
+      ],
+      "max": [
+        4.48805,
+        1.681,
+        2.46971
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        2.022,
+        2.65871
+      ],
+      "max": [
+        4.48805,
+        2.114,
+        2.71471
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        2.022,
+        4.12871
+      ],
+      "max": [
+        4.48805,
+        2.114,
+        4.18471
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        2.441,
+        2.90371
+      ],
+      "max": [
+        4.48805,
+        2.533,
+        2.95971
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        0.739,
+        3.39371
+      ],
+      "max": [
+        4.48805,
+        0.831,
+        3.44971
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 front can label",
+      "type": "box",
+      "min": [
+        4.48105,
+        1.589,
+        3.88371
+      ],
+      "max": [
+        4.48805,
+        1.681,
+        3.93971
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        1.156,
+        2.90371
+      ],
+      "max": [
+        4.45505,
+        1.248,
+        2.95971
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        1.156,
+        4.37371
+      ],
+      "max": [
+        4.45505,
+        1.248,
+        4.42971
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        1.589,
+        3.14871
+      ],
+      "max": [
+        4.45505,
+        1.681,
+        3.20471
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        2.022,
+        3.39371
+      ],
+      "max": [
+        4.45505,
+        2.114,
+        3.44971
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        2.441,
+        3.63871
+      ],
+      "max": [
+        4.45505,
+        2.533,
+        3.69471
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        0.739,
+        2.65871
+      ],
+      "max": [
+        4.45505,
+        0.831,
+        2.71471
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 front can label",
+      "type": "box",
+      "min": [
+        4.44805,
+        0.739,
+        4.12871
+      ],
+      "max": [
+        4.45505,
+        0.831,
+        4.18471
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        0.70388,
+        1.11873
+      ],
+      "max": [
+        4.70171,
+        0.71719,
+        1.16944
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        0.97834,
+        1.27402
+      ],
+      "max": [
+        4.70171,
+        0.99165,
+        1.32473
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        0.97834,
+        0.34227
+      ],
+      "max": [
+        4.70171,
+        0.99165,
+        0.39298
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        0.43957,
+        0.96344
+      ],
+      "max": [
+        4.70171,
+        0.45288,
+        1.01415
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        1.25279,
+        1.42931
+      ],
+      "max": [
+        4.70171,
+        1.2661,
+        1.48002
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        0.97834,
+        0.80815
+      ],
+      "max": [
+        4.68079,
+        0.99165,
+        0.85886
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        1.25279,
+        0.96344
+      ],
+      "max": [
+        4.68079,
+        1.2661,
+        1.01415
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        1.51837,
+        1.11873
+      ],
+      "max": [
+        4.68079,
+        1.53168,
+        1.16944
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        0.43957,
+        1.42931
+      ],
+      "max": [
+        4.68079,
+        0.45288,
+        1.48002
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        1.25279,
+        0.49757
+      ],
+      "max": [
+        4.70171,
+        1.2661,
+        0.54827
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.651,
+        1.51837,
+        0.65286
+      ],
+      "max": [
+        4.70171,
+        1.53168,
+        0.70356
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        0.70388,
+        0.65286
+      ],
+      "max": [
+        4.68079,
+        0.71719,
+        0.70356
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        0.70388,
+        1.58461
+      ],
+      "max": [
+        4.68079,
+        0.71719,
+        1.63531
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 gold stripe.002",
+      "type": "box",
+      "min": [
+        4.63008,
+        0.43957,
+        0.49757
+      ],
+      "max": [
+        4.68079,
+        0.45288,
+        0.54827
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.010",
+      "type": "box",
+      "min": [
+        4.5217,
+        0.24086,
+        0.3689
+      ],
+      "max": [
+        4.54832,
+        0.27636,
+        0.40439
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.011",
+      "type": "box",
+      "min": [
+        4.5217,
+        0.24086,
+        0.68075
+      ],
+      "max": [
+        4.54832,
+        0.27636,
+        0.71624
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.014",
+      "type": "box",
+      "min": [
+        4.5217,
+        0.24086,
+        1.6163
+      ],
+      "max": [
+        4.54832,
+        0.27636,
+        1.65179
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.012",
+      "type": "box",
+      "min": [
+        4.5217,
+        0.24086,
+        0.9926
+      ],
+      "max": [
+        4.54832,
+        0.27636,
+        1.02809
+      ]
+    },
+    {
+      "id": "Supply cupboard round brass button.013",
+      "type": "box",
+      "min": [
+        4.5217,
+        0.24086,
+        1.30445
+      ],
+      "max": [
+        4.54832,
+        0.27636,
+        1.33994
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 6 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        0.42309,
+        1.26895
+      ],
+      "max": [
+        4.65385,
+        0.515,
+        1.3298
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 4 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        1.50189,
+        0.95837
+      ],
+      "max": [
+        4.65385,
+        1.5938,
+        1.01922
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 7 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        0.6874,
+        1.42424
+      ],
+      "max": [
+        4.65385,
+        0.77931,
+        1.48509
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 6 paper front label.002",
+      "type": "box",
+      "min": [
+        4.62977,
+        1.23631,
+        1.26895
+      ],
+      "max": [
+        4.63294,
+        1.32822,
+        1.3298
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 0 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        0.42309,
+        0.3372
+      ],
+      "max": [
+        4.65385,
+        0.515,
+        0.39805
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 0 paper front label.002",
+      "type": "box",
+      "min": [
+        4.62977,
+        1.23631,
+        0.3372
+      ],
+      "max": [
+        4.63294,
+        1.32822,
+        0.39805
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 3 paper front label.002",
+      "type": "box",
+      "min": [
+        4.62977,
+        0.42309,
+        0.80308
+      ],
+      "max": [
+        4.63294,
+        0.515,
+        0.86393
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 4 paper front label.002",
+      "type": "box",
+      "min": [
+        4.62977,
+        0.6874,
+        0.95837
+      ],
+      "max": [
+        4.63294,
+        0.77931,
+        1.01922
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 3 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        1.23631,
+        0.80308
+      ],
+      "max": [
+        4.65385,
+        1.32822,
+        0.86393
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 2 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        0.96186,
+        0.64779
+      ],
+      "max": [
+        4.65385,
+        1.05376,
+        0.70864
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 5 paper front label.002",
+      "type": "box",
+      "min": [
+        4.62977,
+        0.96186,
+        1.11366
+      ],
+      "max": [
+        4.63294,
+        1.05376,
+        1.17451
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 1 paper front label.002",
+      "type": "box",
+      "min": [
+        4.62977,
+        1.50189,
+        0.4925
+      ],
+      "max": [
+        4.63294,
+        1.5938,
+        0.55334
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 1 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        0.6874,
+        0.4925
+      ],
+      "max": [
+        4.65385,
+        0.77931,
+        0.55334
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 8 paper front label.002",
+      "type": "box",
+      "min": [
+        4.65068,
+        0.96186,
+        1.57954
+      ],
+      "max": [
+        4.65385,
+        1.05376,
+        1.64038
+      ]
+    },
+    {
+      "id": "Backwash grille slots",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.237,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.247,
+        -3.784
+      ]
+    },
+    {
+      "id": "Backwash grille slots.001",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.269,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.279,
+        -3.784
+      ]
+    },
+    {
+      "id": "Backwash grille slots.002",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.301,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.311,
+        -3.784
+      ]
+    },
+    {
+      "id": "Backwash grille slots.003",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.333,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.343,
+        -3.784
+      ]
+    },
+    {
+      "id": "Backwash grille slots.004",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.365,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.375,
+        -3.784
+      ]
+    },
+    {
+      "id": "Backwash grille slots.006",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.429,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.439,
+        -3.784
+      ]
+    },
+    {
+      "id": "Backwash grille slots.005",
+      "type": "box",
+      "min": [
+        -4.1915,
+        0.397,
+        -4.056
+      ],
+      "max": [
+        -4.1865,
+        0.407,
+        -3.784
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 8 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        0.73272,
+        1.59221
+      ],
+      "max": [
+        4.63357,
+        0.79104,
+        1.62771
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 2 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        0.73272,
+        0.66046
+      ],
+      "max": [
+        4.63357,
+        0.79104,
+        0.69596
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 7 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        0.46841,
+        1.43692
+      ],
+      "max": [
+        4.63357,
+        0.52672,
+        1.47242
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 0 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        1.00718,
+        0.34988
+      ],
+      "max": [
+        4.65449,
+        1.06549,
+        0.38538
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 3 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        1.00718,
+        0.81575
+      ],
+      "max": [
+        4.63357,
+        1.06549,
+        0.85125
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 2 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        1.54721,
+        0.66046
+      ],
+      "max": [
+        4.65449,
+        1.60552,
+        0.69596
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 7 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        1.28163,
+        1.43692
+      ],
+      "max": [
+        4.65449,
+        1.33994,
+        1.47242
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 1 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        0.46841,
+        0.50517
+      ],
+      "max": [
+        4.63357,
+        0.52672,
+        0.54067
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 1 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        1.28163,
+        0.50517
+      ],
+      "max": [
+        4.65449,
+        1.33994,
+        0.54067
+      ]
+    },
+    {
+      "id": "Shelf row 1 display 5 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        0.73272,
+        1.12634
+      ],
+      "max": [
+        4.65449,
+        0.79104,
+        1.16183
+      ]
+    },
+    {
+      "id": "Shelf row 2 display 6 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        1.00718,
+        1.28163
+      ],
+      "max": [
+        4.65449,
+        1.06549,
+        1.31712
+      ]
+    },
+    {
+      "id": "Shelf row 4 display 5 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        1.54721,
+        1.12634
+      ],
+      "max": [
+        4.63357,
+        1.60552,
+        1.16183
+      ]
+    },
+    {
+      "id": "Shelf row 0 display 4 front can label.002",
+      "type": "box",
+      "min": [
+        4.65005,
+        0.46841,
+        0.97105
+      ],
+      "max": [
+        4.65449,
+        0.52672,
+        1.00654
+      ]
+    },
+    {
+      "id": "Shelf row 3 display 4 front can label.002",
+      "type": "box",
+      "min": [
+        4.62913,
+        1.28163,
+        0.97105
+      ],
+      "max": [
+        4.63357,
+        1.33994,
+        1.00654
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth",
+      "type": "box",
+      "min": [
+        -4.27604,
+        1.0085,
+        -1.94558
+      ],
+      "max": [
+        -4.26396,
+        1.0175,
+        -1.92642
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.001",
+      "type": "box",
+      "min": [
+        -4.29104,
+        1.0085,
+        -1.94858
+      ],
+      "max": [
+        -4.27896,
+        1.0175,
+        -1.92942
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.002",
+      "type": "box",
+      "min": [
+        -4.30604,
+        1.0085,
+        -1.95158
+      ],
+      "max": [
+        -4.29396,
+        1.0175,
+        -1.93242
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.003",
+      "type": "box",
+      "min": [
+        -4.32104,
+        1.0085,
+        -1.95458
+      ],
+      "max": [
+        -4.30896,
+        1.0175,
+        -1.93542
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.004",
+      "type": "box",
+      "min": [
+        -4.33604,
+        1.0085,
+        -1.95758
+      ],
+      "max": [
+        -4.32396,
+        1.0175,
+        -1.93842
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.005",
+      "type": "box",
+      "min": [
+        -4.35104,
+        1.0085,
+        -1.96058
+      ],
+      "max": [
+        -4.33896,
+        1.0175,
+        -1.94142
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.006",
+      "type": "box",
+      "min": [
+        -4.36604,
+        1.0085,
+        -1.96358
+      ],
+      "max": [
+        -4.35396,
+        1.0175,
+        -1.94442
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.008",
+      "type": "box",
+      "min": [
+        -4.39604,
+        1.0085,
+        -1.96958
+      ],
+      "max": [
+        -4.38396,
+        1.0175,
+        -1.95042
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.009",
+      "type": "box",
+      "min": [
+        -4.41104,
+        1.0085,
+        -1.97258
+      ],
+      "max": [
+        -4.39896,
+        1.0175,
+        -1.95342
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.001",
+      "type": "box",
+      "min": [
+        -4.29104,
+        1.0085,
+        -0.18858
+      ],
+      "max": [
+        -4.27896,
+        1.0175,
+        -0.16942
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.002",
+      "type": "box",
+      "min": [
+        -4.30604,
+        1.0085,
+        -0.19158
+      ],
+      "max": [
+        -4.29396,
+        1.0175,
+        -0.17242
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.003",
+      "type": "box",
+      "min": [
+        -4.32104,
+        1.0085,
+        -0.19458
+      ],
+      "max": [
+        -4.30896,
+        1.0175,
+        -0.17542
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.004",
+      "type": "box",
+      "min": [
+        -4.33604,
+        1.0085,
+        -0.19758
+      ],
+      "max": [
+        -4.32396,
+        1.0175,
+        -0.17842
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.005",
+      "type": "box",
+      "min": [
+        -4.35104,
+        1.0085,
+        -0.20058
+      ],
+      "max": [
+        -4.33896,
+        1.0175,
+        -0.18142
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.006",
+      "type": "box",
+      "min": [
+        -4.36604,
+        1.0085,
+        -0.20358
+      ],
+      "max": [
+        -4.35396,
+        1.0175,
+        -0.18442
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth",
+      "type": "box",
+      "min": [
+        -4.27604,
+        1.0085,
+        -0.18558
+      ],
+      "max": [
+        -4.26396,
+        1.0175,
+        -0.16642
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.008",
+      "type": "box",
+      "min": [
+        -4.39604,
+        1.0085,
+        -0.20958
+      ],
+      "max": [
+        -4.38396,
+        1.0175,
+        -0.19042
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.009",
+      "type": "box",
+      "min": [
+        -4.41104,
+        1.0085,
+        -0.21258
+      ],
+      "max": [
+        -4.39896,
+        1.0175,
+        -0.19342
+      ]
+    },
+    {
+      "id": "Vanity 02 comb tooth.007",
+      "type": "box",
+      "min": [
+        -4.38104,
+        1.0085,
+        -1.96658
+      ],
+      "max": [
+        -4.36896,
+        1.0175,
+        -1.94742
+      ]
+    },
+    {
+      "id": "Vanity 01 comb tooth.007",
+      "type": "box",
+      "min": [
+        -4.38104,
+        1.0085,
+        -0.20658
+      ],
+      "max": [
+        -4.36896,
+        1.0175,
+        -0.18742
       ]
     }
   ]
