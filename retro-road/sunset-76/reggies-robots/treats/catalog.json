@@ -1,0 +1,190 @@
+{
+  "collection": "Reggie’s Robotics · Delyria Sweets Co. Treats",
+  "width": 922,
+  "height": 1152,
+  "format": "PNG RGBA",
+  "items": [
+    {
+      "letter": "A",
+      "name": "Anodised Aniseed",
+      "tagline": "Licorice, electroplated.",
+      "png": "a-anodised-aniseed.png",
+      "thumbnail": "thumbs/a.webp"
+    },
+    {
+      "letter": "B",
+      "name": "Bolted Balls",
+      "tagline": "Torque ’em. Don’t talk ’em.",
+      "png": "b-bolted-balls.png",
+      "thumbnail": "thumbs/b.webp"
+    },
+    {
+      "letter": "C",
+      "name": "Crunchy CPUs",
+      "tagline": "Overclock your jaw.",
+      "png": "c-crunchy-cpus.png",
+      "thumbnail": "thumbs/c.webp"
+    },
+    {
+      "letter": "D",
+      "name": "Debug Drops",
+      "tagline": "Found the bug. Ate it.",
+      "png": "d-debug-drops.png",
+      "thumbnail": "thumbs/d.webp"
+    },
+    {
+      "letter": "E",
+      "name": "Electric Eels",
+      "tagline": "The jolt is mostly sugar.",
+      "png": "e-electric-eels.png",
+      "thumbnail": "thumbs/e.webp"
+    },
+    {
+      "letter": "F",
+      "name": "Fuse Fizz",
+      "tagline": "Blows at three chews.",
+      "png": "f-fuse-fizz.png",
+      "thumbnail": "thumbs/f.webp"
+    },
+    {
+      "letter": "G",
+      "name": "Gummy Gates",
+      "tagline": "AND. OR. MORE.",
+      "png": "g-gummy-gates.png",
+      "thumbnail": "thumbs/g.webp"
+    },
+    {
+      "letter": "H",
+      "name": "Heatsink Humbugs",
+      "tagline": "Keeps its cool. Barely.",
+      "png": "h-heatsink-humbugs.png",
+      "thumbnail": "thumbs/h.webp"
+    },
+    {
+      "letter": "I",
+      "name": "Inductor Ices",
+      "tagline": "Coil down, will you?",
+      "png": "i-inductor-ices.png",
+      "thumbnail": "thumbs/i.webp"
+    },
+    {
+      "letter": "J",
+      "name": "Jumper Jellies",
+      "tagline": "Bridge the snack gap.",
+      "png": "j-jumper-jellies.png",
+      "thumbnail": "thumbs/j.webp"
+    },
+    {
+      "letter": "K",
+      "name": "Keycap Krunch",
+      "tagline": "Control. Alt. De-crunch.",
+      "png": "k-keycap-krunch.png",
+      "thumbnail": "thumbs/k.webp"
+    },
+    {
+      "letter": "L",
+      "name": "Logic Laces",
+      "tagline": "Ties your tongue in IFs.",
+      "png": "l-logic-laces.png",
+      "thumbnail": "thumbs/l.webp"
+    },
+    {
+      "letter": "M",
+      "name": "Motherboard Mints",
+      "tagline": "Fresh breath. Full bus.",
+      "png": "m-motherboard-mints.png",
+      "thumbnail": "thumbs/m.webp"
+    },
+    {
+      "letter": "N",
+      "name": "NAND Nuggets",
+      "tagline": "NOT for sharing.",
+      "png": "n-nand-nuggets.png",
+      "thumbnail": "thumbs/n.webp"
+    },
+    {
+      "letter": "O",
+      "name": "Ohm Orbs",
+      "tagline": "Resistance is delicious.",
+      "png": "o-ohm-orbs.png",
+      "thumbnail": "thumbs/o.webp"
+    },
+    {
+      "letter": "P",
+      "name": "Pixel Pips",
+      "tagline": "Eight bits. One bite.",
+      "png": "p-pixel-pips.png",
+      "thumbnail": "thumbs/p.webp"
+    },
+    {
+      "letter": "Q",
+      "name": "Quantum Quakes",
+      "tagline": "May contain multiple crunches.",
+      "png": "q-quantum-quakes.png",
+      "thumbnail": "thumbs/q.webp"
+    },
+    {
+      "letter": "R",
+      "name": "Resistor Ropes",
+      "tagline": "A pull with a little give.",
+      "png": "r-resistor-ropes.png",
+      "thumbnail": "thumbs/r.webp"
+    },
+    {
+      "letter": "S",
+      "name": "Solder Sherbet",
+      "tagline": "A dry joint with fizz.",
+      "png": "s-solder-sherbet.png",
+      "thumbnail": "thumbs/s.webp"
+    },
+    {
+      "letter": "T",
+      "name": "Transistor Toffees",
+      "tagline": "Three legs. Zero restraint.",
+      "png": "t-transistor-toffees.png",
+      "thumbnail": "thumbs/t.webp"
+    },
+    {
+      "letter": "U",
+      "name": "USB UFOs",
+      "tagline": "It only plugs in third time.",
+      "png": "u-usb-ufos.png",
+      "thumbnail": "thumbs/u.webp"
+    },
+    {
+      "letter": "V",
+      "name": "Voltage Violets",
+      "tagline": "Floral. Feral. Fully charged.",
+      "png": "v-voltage-violets.png",
+      "thumbnail": "thumbs/v.webp"
+    },
+    {
+      "letter": "W",
+      "name": "WiFi Wafers",
+      "tagline": "Full bars. No broadband.",
+      "png": "w-wifi-wafers.png",
+      "thumbnail": "thumbs/w.webp"
+    },
+    {
+      "letter": "X",
+      "name": "Xylitol Xylophones",
+      "tagline": "Chew the chorus.",
+      "png": "x-xylitol-xylophones.png",
+      "thumbnail": "thumbs/x.webp"
+    },
+    {
+      "letter": "Y",
+      "name": "Yottabyte Yoyos",
+      "tagline": "A whole lot of loop.",
+      "png": "y-yottabyte-yoyos.png",
+      "thumbnail": "thumbs/y.webp"
+    },
+    {
+      "letter": "Z",
+      "name": "Zener Zingers",
+      "tagline": "A breakdown worth having.",
+      "png": "z-zener-zingers.png",
+      "thumbnail": "thumbs/z.webp"
+    }
+  ]
+}
