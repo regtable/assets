@@ -1,0 +1,684 @@
+{
+  "asset_name": "plushie_palace",
+  "version": "1.0.0",
+  "units": "meters",
+  "coordinate_system": "Y-up, right-handed (glTF/Three.js standard)",
+  "description": "Universal collision boundary volumes for plushie_palace",
+  "glb_normalization_offset": {
+    "offset_x": 0,
+    "offset_y": 0.005,
+    "offset_z": 0,
+    "description": "local_position = world_position - offset"
+  },
+  "room_bounds": {
+    "min": [
+      -4.99,
+      0,
+      -4.8877
+    ],
+    "max": [
+      4.99,
+      2.47,
+      4.99
+    ],
+    "size": [
+      9.98,
+      2.47,
+      9.8777
+    ]
+  },
+  "colliders_count": 21,
+  "colliders": [
+    {
+      "id": "plushie_palace_obstacle_1",
+      "name": "L_Cabinet_East_Wing",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.6864,
+        1.235,
+        2.2373
+      ],
+      "size": [
+        0.6073,
+        2.47,
+        4.3604
+      ],
+      "min": [
+        4.3828,
+        0,
+        0.0571
+      ],
+      "max": [
+        4.99,
+        2.47,
+        4.4175
+      ],
+      "worldPosition": [
+        4.6864,
+        1.24,
+        2.2373
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_2",
+      "name": "L_Cabinet_South_Wing",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        2.2283,
+        1.235,
+        4.6864
+      ],
+      "size": [
+        4.3424,
+        2.47,
+        0.6073
+      ],
+      "min": [
+        0.0571,
+        0,
+        4.3828
+      ],
+      "max": [
+        4.3995,
+        2.47,
+        4.99
+      ],
+      "worldPosition": [
+        2.2283,
+        1.24,
+        4.6864
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_3",
+      "name": "L_Cabinet_Corner_Tower",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.6874,
+        1.235,
+        4.6874
+      ],
+      "size": [
+        0.6053,
+        2.47,
+        0.6053
+      ],
+      "min": [
+        4.3848,
+        0,
+        4.3848
+      ],
+      "max": [
+        4.99,
+        2.47,
+        4.99
+      ],
+      "worldPosition": [
+        4.6874,
+        1.24,
+        4.6874
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_4",
+      "name": "Curved_Checkout_Counter_Seg_1",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -2.9484,
+        0.5,
+        4.6697
+      ],
+      "size": [
+        0.8667,
+        1,
+        0.6406
+      ],
+      "min": [
+        -3.3818,
+        0,
+        4.3494
+      ],
+      "max": [
+        -2.515,
+        1,
+        4.99
+      ],
+      "worldPosition": [
+        -2.9484,
+        0.505,
+        4.6697
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_5",
+      "name": "Curved_Checkout_Counter_Seg_2",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.0737,
+        0.5,
+        4.1558
+      ],
+      "size": [
+        0.9487,
+        1,
+        0.8066
+      ],
+      "min": [
+        -3.5481,
+        0,
+        3.7525
+      ],
+      "max": [
+        -2.5993,
+        1,
+        4.5591
+      ],
+      "worldPosition": [
+        -3.0737,
+        0.505,
+        4.1558
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_6",
+      "name": "Curved_Checkout_Counter_Seg_3",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.3296,
+        0.5,
+        3.6987
+      ],
+      "size": [
+        0.9661,
+        1,
+        0.9176
+      ],
+      "min": [
+        -3.8126,
+        0,
+        3.2399
+      ],
+      "max": [
+        -2.8466,
+        1,
+        4.1575
+      ],
+      "worldPosition": [
+        -3.3296,
+        0.505,
+        3.6987
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_7",
+      "name": "Curved_Checkout_Counter_Seg_4",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.6987,
+        0.5,
+        3.3296
+      ],
+      "size": [
+        0.9176,
+        1,
+        0.9661
+      ],
+      "min": [
+        -4.1575,
+        0,
+        2.8466
+      ],
+      "max": [
+        -3.2399,
+        1,
+        3.8126
+      ],
+      "worldPosition": [
+        -3.6987,
+        0.505,
+        3.3296
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_8",
+      "name": "Curved_Checkout_Counter_Seg_5",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.1558,
+        0.5,
+        3.0737
+      ],
+      "size": [
+        0.8066,
+        1,
+        0.9487
+      ],
+      "min": [
+        -4.5591,
+        0,
+        2.5993
+      ],
+      "max": [
+        -3.7525,
+        1,
+        3.5481
+      ],
+      "worldPosition": [
+        -4.1558,
+        0.505,
+        3.0737
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_9",
+      "name": "Curved_Checkout_Counter_Seg_6",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.6697,
+        0.5,
+        2.9484
+      ],
+      "size": [
+        0.6406,
+        1,
+        0.8667
+      ],
+      "min": [
+        -4.99,
+        0,
+        2.515
+      ],
+      "max": [
+        -4.3494,
+        1,
+        3.3818
+      ],
+      "worldPosition": [
+        -4.6697,
+        0.505,
+        2.9484
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_10",
+      "name": "Plushie_Palace_Cashier_Chair",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.3284,
+        0.439,
+        4.3284
+      ],
+      "size": [
+        0.6991,
+        0.878,
+        0.6991
+      ],
+      "min": [
+        -4.6779,
+        0,
+        3.9789
+      ],
+      "max": [
+        -3.9789,
+        0.878,
+        4.6779
+      ],
+      "worldPosition": [
+        -4.3284,
+        0.444,
+        4.3284
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_11",
+      "name": "Plushie_Palace_Loveseat_East",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        4.535,
+        0.4177,
+        -1.1515
+      ],
+      "size": [
+        0.87,
+        0.8355,
+        2.22
+      ],
+      "min": [
+        4.1,
+        0,
+        -2.2615
+      ],
+      "max": [
+        4.97,
+        0.8354,
+        -0.0415
+      ],
+      "worldPosition": [
+        4.535,
+        0.4227,
+        -1.1515
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_12",
+      "name": "Plushie_Palace_Loveseat_South",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -1.2315,
+        0.4177,
+        4.535
+      ],
+      "size": [
+        2.22,
+        0.8355,
+        0.87
+      ],
+      "min": [
+        -2.3415,
+        0,
+        4.1
+      ],
+      "max": [
+        -0.1215,
+        0.8354,
+        4.97
+      ],
+      "worldPosition": [
+        -1.2315,
+        0.4227,
+        4.535
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_13",
+      "name": "West_Wall_Taxidermy_Stand",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.675,
+        0.7575,
+        -1.25
+      ],
+      "size": [
+        0.62,
+        1.515,
+        3.84
+      ],
+      "min": [
+        -4.985,
+        0,
+        -3.17
+      ],
+      "max": [
+        -4.365,
+        1.515,
+        0.67
+      ],
+      "worldPosition": [
+        -4.675,
+        0.7625,
+        -1.25
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_14",
+      "name": "Center_Plushie_Signpost",
+      "type": "box",
+      "category": "barrier",
+      "position": [
+        1.8,
+        1.0092,
+        1.8
+      ],
+      "size": [
+        0.88,
+        1.9984,
+        0.4
+      ],
+      "min": [
+        1.36,
+        0.01,
+        1.6
+      ],
+      "max": [
+        2.24,
+        2.0084,
+        2
+      ],
+      "worldPosition": [
+        1.8,
+        1.0142,
+        1.8
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_15",
+      "name": "Bin_Squishy_Stars",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.18,
+        0.294,
+        2.15
+      ],
+      "size": [
+        0.868,
+        0.568,
+        0.868
+      ],
+      "min": [
+        0.746,
+        0.01,
+        1.716
+      ],
+      "max": [
+        1.614,
+        0.578,
+        2.584
+      ],
+      "worldPosition": [
+        1.18,
+        0.299,
+        2.15
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_16",
+      "name": "Bin_Cloud_Bunnies",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        2.42,
+        0.294,
+        2.15
+      ],
+      "size": [
+        0.868,
+        0.568,
+        0.868
+      ],
+      "min": [
+        1.986,
+        0.01,
+        1.716
+      ],
+      "max": [
+        2.854,
+        0.578,
+        2.584
+      ],
+      "worldPosition": [
+        2.42,
+        0.299,
+        2.15
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_17",
+      "name": "Bin_Dreamy_Pals",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.8,
+        0.294,
+        1.1
+      ],
+      "size": [
+        0.868,
+        0.568,
+        0.868
+      ],
+      "min": [
+        1.366,
+        0.01,
+        0.666
+      ],
+      "max": [
+        2.234,
+        0.578,
+        1.534
+      ],
+      "worldPosition": [
+        1.8,
+        0.299,
+        1.1
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_18",
+      "name": "NW_Corner_Cloud_Lamp",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.6341,
+        1.14,
+        -4.5341
+      ],
+      "size": [
+        0.7071,
+        2.28,
+        0.7071
+      ],
+      "min": [
+        -4.9877,
+        0,
+        -4.8877
+      ],
+      "max": [
+        -4.2805,
+        2.28,
+        -4.1805
+      ],
+      "worldPosition": [
+        -4.6341,
+        1.145,
+        -4.5341
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_19",
+      "name": "SW_Desk_Cloud_Lamp",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.6281,
+        1.14,
+        2.0507
+      ],
+      "size": [
+        0.6787,
+        2.28,
+        0.7456
+      ],
+      "min": [
+        -4.9675,
+        0,
+        1.6779
+      ],
+      "max": [
+        -4.2887,
+        2.28,
+        2.4235
+      ],
+      "worldPosition": [
+        -4.6281,
+        1.145,
+        2.0507
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_20",
+      "name": "NW_Corner_Cloud_Pouf",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -3.45,
+        0.1925,
+        -4.15
+      ],
+      "size": [
+        0.684,
+        0.385,
+        0.684
+      ],
+      "min": [
+        -3.792,
+        0,
+        -4.492
+      ],
+      "max": [
+        -3.108,
+        0.385,
+        -3.808
+      ],
+      "worldPosition": [
+        -3.45,
+        0.1975,
+        -4.15
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_21",
+      "name": "South_Cloud_Pouf",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -1.23,
+        0.1825,
+        3.25
+      ],
+      "size": [
+        0.64,
+        0.365,
+        0.64
+      ],
+      "min": [
+        -1.55,
+        0,
+        2.93
+      ],
+      "max": [
+        -0.91,
+        0.365,
+        3.57
+      ],
+      "worldPosition": [
+        -1.23,
+        0.1875,
+        3.25
+      ]
+    }
+  ]
+}
