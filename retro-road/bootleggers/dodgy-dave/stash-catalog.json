@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "id": "dodgy-dave-stash",
+  "name": "Dodgy Dave’s boot stock",
+  "fictional": true,
+  "artistCue": "Optional sound-direction metadata. No effect is applied automatically.",
+  "items": [
+    {
+      "id": "acetate-acid",
+      "letter": "A",
+      "name": "Acetate Acid",
+      "propType": "blotter",
+      "motif": "hypnotic capstan",
+      "image": "stash/a-acetate-acid.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        61,
+        60,
+        509,
+        510
+      ],
+      "displayHeightM": 0.075,
+      "floorAnchorUV": [
+        0.494792,
+        0.114583
+      ],
+      "artistCue": {
+        "id": "delay",
+        "direction": "Tape loops chase their own tails."
+      }
+    },
+    {
+      "id": "basement-buzz",
+      "letter": "B",
+      "name": "Basement Buzz",
+      "propType": "foil",
+      "motif": "angry fly",
+      "image": "stash/b-basement-buzz.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        67,
+        48,
+        523,
+        537
+      ],
+      "displayHeightM": 0.102,
+      "floorAnchorUV": [
+        0.512153,
+        0.067708
+      ],
+      "artistCue": {
+        "id": "drive",
+        "direction": "Redline the cheap practice amp."
+      }
+    },
+    {
+      "id": "chrome-chasers",
+      "letter": "C",
+      "name": "Chrome Chasers",
+      "propType": "blister",
+      "motif": "double chevron",
+      "image": "stash/c-chrome-chasers.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        44,
+        75,
+        513,
+        509
+      ],
+      "displayHeightM": 0.108,
+      "floorAnchorUV": [
+        0.483507,
+        0.116319
+      ],
+      "artistCue": {
+        "id": "glide",
+        "direction": "Notes bend from one room into another."
+      }
+    },
+    {
+      "id": "deadlight-dust",
+      "letter": "D",
+      "name": "Deadlight Dust",
+      "propType": "fold",
+      "motif": "cracked streetlamp",
+      "image": "stash/d-deadlight-dust.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        62,
+        72,
+        514,
+        484
+      ],
+      "displayHeightM": 0.083,
+      "floorAnchorUV": [
+        0.5,
+        0.159722
+      ],
+      "artistCue": {
+        "id": "shadow",
+        "direction": "Let the low register swallow the room."
+      }
+    },
+    {
+      "id": "echo-eggs",
+      "letter": "E",
+      "name": "Echo Eggs",
+      "propType": "tin",
+      "motif": "concentric eggs",
+      "image": "stash/e-echo-eggs.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        76,
+        94,
+        502,
+        490
+      ],
+      "displayHeightM": 0.082,
+      "floorAnchorUV": [
+        0.501736,
+        0.149306
+      ],
+      "artistCue": {
+        "id": "echo",
+        "direction": "Send the refrain down a long tiled corridor."
+      }
+    },
+    {
+      "id": "feral-fuzz",
+      "letter": "F",
+      "name": "Feral Fuzz",
+      "propType": "pouch",
+      "motif": "rat silhouette",
+      "image": "stash/f-feral-fuzz.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        62,
+        84,
+        518,
+        507
+      ],
+      "displayHeightM": 0.112,
+      "floorAnchorUV": [
+        0.503472,
+        0.119792
+      ],
+      "artistCue": {
+        "id": "fuzz",
+        "direction": "Distort the edges, not the hook."
+      }
+    },
+    {
+      "id": "ghost-glass",
+      "letter": "G",
+      "name": "Ghost Glass",
+      "propType": "vial",
+      "motif": "split spectre",
+      "image": "stash/g-ghost-glass.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        128,
+        72,
+        442,
+        476
+      ],
+      "displayHeightM": 0.113,
+      "floorAnchorUV": [
+        0.494792,
+        0.173611
+      ],
+      "artistCue": {
+        "id": "spectral",
+        "direction": "Leave a second harmony just out of sight."
+      }
+    },
+    {
+      "id": "hush-hash",
+      "letter": "H",
+      "name": "Hush Hash",
+      "propType": "wax",
+      "motif": "shushing mouth",
+      "image": "stash/h-hush-hash.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        51,
+        93,
+        532,
+        502
+      ],
+      "displayHeightM": 0.088,
+      "floorAnchorUV": [
+        0.506076,
+        0.128472
+      ],
+      "artistCue": {
+        "id": "mute",
+        "direction": "Pull the drums back until the room speaks."
+      }
+    },
+    {
+      "id": "idle-ink",
+      "letter": "I",
+      "name": "Idle Ink",
+      "propType": "ampoule",
+      "motif": "ink drop",
+      "image": "stash/i-idle-ink.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        127,
+        52,
+        456,
+        502
+      ],
+      "displayHeightM": 0.127,
+      "floorAnchorUV": [
+        0.506076,
+        0.128472
+      ],
+      "artistCue": {
+        "id": "drone",
+        "direction": "Hold one note until it changes shape."
+      }
+    },
+    {
+      "id": "jitter-jets",
+      "letter": "J",
+      "name": "Jitter Jets",
+      "propType": "blister",
+      "motif": "paper rocket",
+      "image": "stash/j-jitter-jets.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        55,
+        89,
+        500,
+        496
+      ],
+      "displayHeightM": 0.108,
+      "floorAnchorUV": [
+        0.481771,
+        0.138889
+      ],
+      "artistCue": {
+        "id": "stutter",
+        "direction": "Break a steady beat into nervous little jumps."
+      }
+    },
+    {
+      "id": "kettle-kicks",
+      "letter": "K",
+      "name": "Kettle Kicks",
+      "propType": "foil",
+      "motif": "kettle burst",
+      "image": "stash/k-kettle-kicks.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        67,
+        48,
+        523,
+        537
+      ],
+      "displayHeightM": 0.102,
+      "floorAnchorUV": [
+        0.512153,
+        0.067708
+      ],
+      "artistCue": {
+        "id": "attack",
+        "direction": "Make the first beat hit like a kettle lid."
+      }
+    },
+    {
+      "id": "lunar-ludes",
+      "letter": "L",
+      "name": "Lunar Ludes",
+      "propType": "match",
+      "motif": "eclipsed moon",
+      "image": "stash/l-lunar-ludes.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        44,
+        83,
+        526,
+        513
+      ],
+      "displayHeightM": 0.081,
+      "floorAnchorUV": [
+        0.494792,
+        0.109375
+      ],
+      "artistCue": {
+        "id": "slowburn",
+        "direction": "Start slow and let the bass arrive late."
+      }
+    },
+    {
+      "id": "mirror-motes",
+      "letter": "M",
+      "name": "Mirror Motes",
+      "propType": "blotter",
+      "motif": "broken mirror",
+      "image": "stash/m-mirror-motes.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        54,
+        78,
+        524,
+        488
+      ],
+      "displayHeightM": 0.075,
+      "floorAnchorUV": [
+        0.501736,
+        0.152778
+      ],
+      "artistCue": {
+        "id": "reflection",
+        "direction": "Answer each phrase with its stranger twin."
+      }
+    },
+    {
+      "id": "night-nubs",
+      "letter": "N",
+      "name": "Night Nubs",
+      "propType": "vial",
+      "motif": "three moons",
+      "image": "stash/n-night-nubs.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        123,
+        68,
+        449,
+        480
+      ],
+      "displayHeightM": 0.113,
+      "floorAnchorUV": [
+        0.496528,
+        0.166667
+      ],
+      "artistCue": {
+        "id": "subbass",
+        "direction": "Sneak a soft pulse below the kick."
+      }
+    },
+    {
+      "id": "orbit-opiates",
+      "letter": "O",
+      "name": "Orbit Opiates",
+      "propType": "tin",
+      "motif": "tilted orbit",
+      "image": "stash/o-orbit-opiates.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        67,
+        85,
+        513,
+        497
+      ],
+      "displayHeightM": 0.082,
+      "floorAnchorUV": [
+        0.503472,
+        0.137153
+      ],
+      "artistCue": {
+        "id": "orbit",
+        "direction": "Let the strings circle the voice."
+      }
+    },
+    {
+      "id": "pavement-powder",
+      "letter": "P",
+      "name": "Pavement Powder",
+      "propType": "fold",
+      "motif": "shoeprint",
+      "image": "stash/p-pavement-powder.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        51,
+        94,
+        535,
+        505
+      ],
+      "displayHeightM": 0.083,
+      "floorAnchorUV": [
+        0.508681,
+        0.123264
+      ],
+      "artistCue": {
+        "id": "grit",
+        "direction": "Keep the scrape and squeak in the percussion."
+      }
+    },
+    {
+      "id": "quasar-quaffs",
+      "letter": "Q",
+      "name": "Quasar Quaffs",
+      "propType": "ampoule",
+      "motif": "four-point quasar",
+      "image": "stash/q-quasar-quaffs.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        107,
+        52,
+        452,
+        508
+      ],
+      "displayHeightM": 0.127,
+      "floorAnchorUV": [
+        0.485243,
+        0.118056
+      ],
+      "artistCue": {
+        "id": "flare",
+        "direction": "Blow one chord out into a bright wash."
+      }
+    },
+    {
+      "id": "rattle-rocks",
+      "letter": "R",
+      "name": "Rattle Rocks",
+      "propType": "pouch",
+      "motif": "three shards",
+      "image": "stash/r-rattle-rocks.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        68,
+        92,
+        513,
+        500
+      ],
+      "displayHeightM": 0.112,
+      "floorAnchorUV": [
+        0.50434,
+        0.131944
+      ],
+      "artistCue": {
+        "id": "rattle",
+        "direction": "Build a rhythm from loose metal and stones."
+      }
+    },
+    {
+      "id": "static-smack",
+      "letter": "S",
+      "name": "Static Smack",
+      "propType": "wax",
+      "motif": "broken aerial",
+      "image": "stash/s-static-smack.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        55,
+        102,
+        528,
+        493
+      ],
+      "displayHeightM": 0.088,
+      "floorAnchorUV": [
+        0.506076,
+        0.144097
+      ],
+      "artistCue": {
+        "id": "static",
+        "direction": "Put the melody on a radio between stations."
+      }
+    },
+    {
+      "id": "tunnel-tabs",
+      "letter": "T",
+      "name": "Tunnel Tabs",
+      "propType": "blotter",
+      "motif": "nested arch",
+      "image": "stash/t-tunnel-tabs.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        49,
+        48,
+        523,
+        524
+      ],
+      "displayHeightM": 0.075,
+      "floorAnchorUV": [
+        0.496528,
+        0.090278
+      ],
+      "artistCue": {
+        "id": "tunnel",
+        "direction": "Run the backing vocal through a dark tunnel."
+      }
+    },
+    {
+      "id": "ultraviolet-uppers",
+      "letter": "U",
+      "name": "Ultraviolet Uppers",
+      "propType": "blister",
+      "motif": "ultraviolet hand",
+      "image": "stash/u-ultraviolet-uppers.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        51,
+        65,
+        513,
+        504
+      ],
+      "displayHeightM": 0.108,
+      "floorAnchorUV": [
+        0.489583,
+        0.125
+      ],
+      "artistCue": {
+        "id": "surge",
+        "direction": "Send one bright arpeggio up through the mix."
+      }
+    },
+    {
+      "id": "velvet-vapour",
+      "letter": "V",
+      "name": "Velvet Vapour",
+      "propType": "vial",
+      "motif": "smoke curl",
+      "image": "stash/v-velvet-vapour.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        126,
+        70,
+        443,
+        478
+      ],
+      "displayHeightM": 0.113,
+      "floorAnchorUV": [
+        0.493924,
+        0.170139
+      ],
+      "artistCue": {
+        "id": "haze",
+        "direction": "Soft-focus everything except the lead."
+      }
+    },
+    {
+      "id": "warp-wafers",
+      "letter": "W",
+      "name": "Warp Wafers",
+      "propType": "wax",
+      "motif": "drooping record",
+      "image": "stash/w-warp-wafers.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        57,
+        107,
+        525,
+        487
+      ],
+      "displayHeightM": 0.088,
+      "floorAnchorUV": [
+        0.505208,
+        0.154514
+      ],
+      "artistCue": {
+        "id": "wow",
+        "direction": "Let the tape pitch sag at the end of lines."
+      }
+    },
+    {
+      "id": "xerox-xanthins",
+      "letter": "X",
+      "name": "Xerox Xanthins",
+      "propType": "fold",
+      "motif": "offset duplicate",
+      "image": "stash/x-xerox-xanthins.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        57,
+        64,
+        520,
+        490
+      ],
+      "displayHeightM": 0.083,
+      "floorAnchorUV": [
+        0.500868,
+        0.149306
+      ],
+      "artistCue": {
+        "id": "double",
+        "direction": "Print an imperfect copy of the drum part."
+      }
+    },
+    {
+      "id": "yellow-yips",
+      "letter": "Y",
+      "name": "Yellow Yips",
+      "propType": "match",
+      "motif": "howling dog",
+      "image": "stash/y-yellow-yips.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        47,
+        89,
+        523,
+        509
+      ],
+      "displayHeightM": 0.081,
+      "floorAnchorUV": [
+        0.494792,
+        0.116319
+      ],
+      "artistCue": {
+        "id": "yip",
+        "direction": "Slice a shout into odd little offbeats."
+      }
+    },
+    {
+      "id": "zonk-zaps",
+      "letter": "Z",
+      "name": "Zonk Zaps",
+      "propType": "foil",
+      "motif": "forked lightning",
+      "image": "stash/z-zonk-zaps.png",
+      "widthPx": 576,
+      "heightPx": 576,
+      "alphaBoundsPx": [
+        75,
+        54,
+        513,
+        530
+      ],
+      "displayHeightM": 0.102,
+      "floorAnchorUV": [
+        0.510417,
+        0.079861
+      ],
+      "artistCue": {
+        "id": "zap",
+        "direction": "Cut the tail so hard the silence becomes a beat."
+      }
+    }
+  ]
+}

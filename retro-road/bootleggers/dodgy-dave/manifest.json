@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "dodgy-dave",
+  "name": "Dodgy Dave",
+  "units": "metres",
+  "axes": {"up": "+Y", "vehicleFront": "+Z", "wheelSpin": "X"},
+  "module": "dodgy-dave.mjs",
+  "car": {
+    "url": "dodgy-dave-cortina.glb",
+    "bounds": {"min": [-0.97446, -0.0002, -2.29230], "max": [0.97446, 1.368, 2.29230]},
+    "wheels": ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"],
+    "bootPivot": "Boot_Lid",
+    "animation": {"clip": "BootReveal", "durationSeconds": 6, "openPoseSeconds": 3.2916666666666665}
+  },
+  "dave": {
+    "url": "dodgy-dave.glb",
+    "jointCount": 8,
+    "clips": {"Idle": 4, "Pitch": 3},
+    "offset": [1.32, 0, -1.68],
+    "yaw": 2.8415926535897933
+  },
+  "stock": {
+    "url": "dodgy-dave-boot-stock.glb",
+    "catalog": "stash-catalog.json",
+    "anchor": "Boot_Contents",
+    "anchorInCar": [0, 0.595, -1.85],
+    "itemCount": 26,
+    "pickNames": "Stock_A–Stock_Z",
+    "bounds": {"min": [-0.5885, 0, -0.2615], "max": [0.5885, 0.1945, 0.2615]}
+  },
+  "previews": {
+    "assembly": "dodgy-dave-preview.jpg",
+    "openBoot": "dodgy-dave-boot-open.jpg",
+    "carFront": "cortina-front.jpg",
+    "stockGallery": "dodgy-dave-stash.jpg"
+  }
+}
