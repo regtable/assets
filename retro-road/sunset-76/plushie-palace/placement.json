@@ -42,42 +42,42 @@
     "SHY": {
       "name": "Shy Cosmic",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/pshy.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/pshy.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/pshy.glb"
     },
     "REG": {
       "name": "Veg Agent Reg",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/preg.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/preg.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/preg.glb"
     },
     "PICKLE": {
       "name": "Peter the Pickle",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/ppik.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/ppik.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/ppik.glb"
     },
     "BANANA": {
       "name": "Bob the Banana",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/pban.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/pban.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/pban.glb"
     },
     "CARROT": {
       "name": "Carl the Carrot",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/pcar.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/pcar.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/pcar.glb"
     },
     "CABBAGE": {
       "name": "Chad the Cabbage",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/pcab.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/pcab.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/pcab.glb"
     },
     "DINGLE": {
       "name": "Dinglehopper",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/pdingle.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/pdingle.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/pdingle.glb"
     },
     "FOOTBALL": {
       "name": "Football",
       "modelUrl": "https://raw.githubusercontent.com/regtable/assets/c5859986132454d42b686d1cf76736c680a15b4a/retro-road/pfball.glb",
-      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/sunset-76/plushie-palace/plushies/pfball.glb"
+      "sourceModelUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/pfball.glb"
     }
   },
   "placements": [
