@@ -141,7 +141,7 @@
         "brush swing"
       ],
       "crateIndex": 44,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/44.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/44.jpg"
     },
     {
       "id": "gear_kick",
@@ -161,7 +161,7 @@
         "sparse half-time kicks"
       ],
       "crateIndex": 45,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/45.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/45.jpg"
     },
     {
       "id": "gear_snare",
@@ -181,7 +181,7 @@
         "marching rudiments"
       ],
       "crateIndex": 46,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/46.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/46.jpg"
     },
     {
       "id": "gear_hihat",
@@ -201,7 +201,7 @@
         "sixteenth-note shuffle"
       ],
       "crateIndex": 47,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/47.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/47.jpg"
     },
     {
       "id": "gear_percussion",
@@ -221,7 +221,7 @@
         "shaker ostinato"
       ],
       "crateIndex": 48,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/48.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/48.jpg"
     },
     {
       "id": "gear_electric_bass",
@@ -241,7 +241,7 @@
         "slap-and-pop riff"
       ],
       "crateIndex": 49,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/49.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/49.jpg"
     },
     {
       "id": "gear_upright_bass",
@@ -261,7 +261,7 @@
         "bowed sustained phrase"
       ],
       "crateIndex": 50,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/50.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/50.jpg"
     },
     {
       "id": "gear_electric_guitar",
@@ -281,7 +281,7 @@
         "expressive lead phrase"
       ],
       "crateIndex": 51,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/51.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/51.jpg"
     },
     {
       "id": "gear_acoustic_guitar",
@@ -301,7 +301,7 @@
         "gentle strummed chords"
       ],
       "crateIndex": 52,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/52.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/52.jpg"
     },
     {
       "id": "gear_piano",
@@ -321,7 +321,7 @@
         "minimal repeating motif"
       ],
       "crateIndex": 53,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/53.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/53.jpg"
     },
     {
       "id": "gear_electric_piano",
@@ -341,7 +341,7 @@
         "gentle melodic fills"
       ],
       "crateIndex": 54,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/54.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/54.jpg"
     },
     {
       "id": "gear_organ",
@@ -361,7 +361,7 @@
         "sustained rotary chords"
       ],
       "crateIndex": 55,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/55.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/55.jpg"
     },
     {
       "id": "gear_synth_bass",
@@ -381,7 +381,7 @@
         "deep sustained sub bass"
       ],
       "crateIndex": 56,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/56.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/56.jpg"
     },
     {
       "id": "gear_synth_lead",
@@ -401,7 +401,7 @@
         "portamento melody"
       ],
       "crateIndex": 57,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/57.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/57.jpg"
     },
     {
       "id": "gear_synth_pads",
@@ -421,7 +421,7 @@
         "warm analog swell"
       ],
       "crateIndex": 58,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/58.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/58.jpg"
     },
     {
       "id": "gear_strings",
@@ -441,7 +441,7 @@
         "pizzicato pattern"
       ],
       "crateIndex": 59,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/59.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/59.jpg"
     },
     {
       "id": "gear_brass",
@@ -461,7 +461,7 @@
         "fanfare phrases"
       ],
       "crateIndex": 60,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/60.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/60.jpg"
     },
     {
       "id": "gear_saxophone",
@@ -481,7 +481,7 @@
         "soulful sustained notes"
       ],
       "crateIndex": 61,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/61.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/61.jpg"
     },
     {
       "id": "gear_flute",
@@ -501,7 +501,7 @@
         "soft sustained melody"
       ],
       "crateIndex": 62,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/62.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/62.jpg"
     },
     {
       "id": "gear_vibraphone",
@@ -521,7 +521,7 @@
         "single-note melody"
       ],
       "crateIndex": 63,
-      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/retro-road/musicshop/record-store/crates/63.jpg"
+      "bannerImageUrl": "https://raw.githubusercontent.com/regtable/assets/main/vintage%20vinyls/crates/63.jpg"
     }
   ],
   "instrumentByGear": {
