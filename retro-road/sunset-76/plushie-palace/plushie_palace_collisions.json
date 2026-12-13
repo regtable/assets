@@ -12,22 +12,22 @@
   },
   "room_bounds": {
     "min": [
-      -4.99,
+      -5.0176,
       0,
-      -4.8877
+      -4.7341
     ],
     "max": [
       4.99,
       2.47,
-      4.99
+      5.0176
     ],
     "size": [
-      9.98,
+      10.0076,
       2.47,
-      9.8777
+      9.7517
     ]
   },
-  "colliders_count": 21,
+  "colliders_count": 60,
   "colliders": [
     {
       "id": "plushie_palace_obstacle_1",
@@ -128,29 +128,29 @@
       "type": "box",
       "category": "counter",
       "position": [
-        -2.9484,
+        -2.6155,
         0.5,
-        4.6697
+        4.8967
       ],
       "size": [
-        0.8667,
+        0.19,
         1,
-        0.6406
+        0.19
       ],
       "min": [
-        -3.3818,
+        -2.7105,
         0,
-        4.3494
+        4.8017
       ],
       "max": [
-        -2.515,
+        -2.5205,
         1,
-        4.99
+        4.9917
       ],
       "worldPosition": [
-        -2.9484,
+        -2.6155,
         0.505,
-        4.6697
+        4.8967
       ]
     },
     {
@@ -159,29 +159,29 @@
       "type": "box",
       "category": "counter",
       "position": [
-        -3.0737,
+        -2.6369,
         0.5,
-        4.1558
+        4.7115
       ],
       "size": [
-        0.9487,
+        0.19,
         1,
-        0.8066
+        0.19
       ],
       "min": [
-        -3.5481,
+        -2.7319,
         0,
-        3.7525
+        4.6165
       ],
       "max": [
-        -2.5993,
+        -2.5419,
         1,
-        4.5591
+        4.8065
       ],
       "worldPosition": [
-        -3.0737,
+        -2.6369,
         0.505,
-        4.1558
+        4.7115
       ]
     },
     {
@@ -190,29 +190,29 @@
       "type": "box",
       "category": "counter",
       "position": [
-        -3.3296,
+        -2.6721,
         0.5,
-        3.6987
+        4.5289
       ],
       "size": [
-        0.9661,
+        0.19,
         1,
-        0.9176
+        0.19
       ],
       "min": [
-        -3.8126,
+        -2.7671,
         0,
-        3.2399
+        4.4339
       ],
       "max": [
-        -2.8466,
+        -2.5771,
         1,
-        4.1575
+        4.6239
       ],
       "worldPosition": [
-        -3.3296,
+        -2.6721,
         0.505,
-        3.6987
+        4.5289
       ]
     },
     {
@@ -221,29 +221,29 @@
       "type": "box",
       "category": "counter",
       "position": [
-        -3.6987,
+        -2.7207,
         0.5,
-        3.3296
+        4.35
       ],
       "size": [
-        0.9176,
+        0.19,
         1,
-        0.9661
+        0.19
       ],
       "min": [
-        -4.1575,
+        -2.8157,
         0,
-        2.8466
+        4.255
       ],
       "max": [
-        -3.2399,
+        -2.6257,
         1,
-        3.8126
+        4.445
       ],
       "worldPosition": [
-        -3.6987,
+        -2.7207,
         0.505,
-        3.3296
+        4.35
       ]
     },
     {
@@ -252,29 +252,29 @@
       "type": "box",
       "category": "counter",
       "position": [
-        -4.1558,
+        -2.7824,
         0.5,
-        3.0737
+        4.1756
       ],
       "size": [
-        0.8066,
+        0.19,
         1,
-        0.9487
+        0.19
       ],
       "min": [
-        -4.5591,
+        -2.8774,
         0,
-        2.5993
+        4.0806
       ],
       "max": [
-        -3.7525,
+        -2.6874,
         1,
-        3.5481
+        4.2706
       ],
       "worldPosition": [
-        -4.1558,
+        -2.7824,
         0.505,
-        3.0737
+        4.1756
       ]
     },
     {
@@ -283,64 +283,1242 @@
       "type": "box",
       "category": "counter",
       "position": [
-        -4.6697,
+        -2.8568,
         0.5,
-        2.9484
+        4.0066
       ],
       "size": [
-        0.6406,
+        0.19,
         1,
-        0.8667
+        0.19
       ],
       "min": [
-        -4.99,
+        -2.9518,
         0,
-        2.515
+        3.9116
       ],
       "max": [
-        -4.3494,
+        -2.7618,
         1,
-        3.3818
+        4.1016
       ],
       "worldPosition": [
-        -4.6697,
+        -2.8568,
         0.505,
-        2.9484
+        4.0066
       ]
     },
     {
       "id": "plushie_palace_obstacle_10",
+      "name": "Curved_Checkout_Counter_Seg_7",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -2.9434,
+        0.5,
+        3.8438
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.0384,
+        0,
+        3.7488
+      ],
+      "max": [
+        -2.8484,
+        1,
+        3.9388
+      ],
+      "worldPosition": [
+        -2.9434,
+        0.505,
+        3.8438
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_11",
+      "name": "Curved_Checkout_Counter_Seg_8",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.0417,
+        0.5,
+        3.6882
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.1367,
+        0,
+        3.5932
+      ],
+      "max": [
+        -2.9467,
+        1,
+        3.7832
+      ],
+      "worldPosition": [
+        -3.0417,
+        0.505,
+        3.6882
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_12",
+      "name": "Curved_Checkout_Counter_Seg_9",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.1511,
+        0.5,
+        3.5403
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.2461,
+        0,
+        3.4453
+      ],
+      "max": [
+        -3.0561,
+        1,
+        3.6353
+      ],
+      "worldPosition": [
+        -3.1511,
+        0.505,
+        3.5403
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_13",
+      "name": "Curved_Checkout_Counter_Seg_10",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.2711,
+        0.5,
+        3.4011
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.3661,
+        0,
+        3.3061
+      ],
+      "max": [
+        -3.1761,
+        1,
+        3.4961
+      ],
+      "worldPosition": [
+        -3.2711,
+        0.505,
+        3.4011
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_14",
+      "name": "Curved_Checkout_Counter_Seg_11",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.4011,
+        0.5,
+        3.2711
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.4961,
+        0,
+        3.1761
+      ],
+      "max": [
+        -3.3061,
+        1,
+        3.3661
+      ],
+      "worldPosition": [
+        -3.4011,
+        0.505,
+        3.2711
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_15",
+      "name": "Curved_Checkout_Counter_Seg_12",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.5403,
+        0.5,
+        3.1511
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.6353,
+        0,
+        3.0561
+      ],
+      "max": [
+        -3.4453,
+        1,
+        3.2461
+      ],
+      "worldPosition": [
+        -3.5403,
+        0.505,
+        3.1511
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_16",
+      "name": "Curved_Checkout_Counter_Seg_13",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.6882,
+        0.5,
+        3.0417
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.7832,
+        0,
+        2.9467
+      ],
+      "max": [
+        -3.5932,
+        1,
+        3.1367
+      ],
+      "worldPosition": [
+        -3.6882,
+        0.505,
+        3.0417
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_17",
+      "name": "Curved_Checkout_Counter_Seg_14",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.8438,
+        0.5,
+        2.9434
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.9388,
+        0,
+        2.8484
+      ],
+      "max": [
+        -3.7488,
+        1,
+        3.0384
+      ],
+      "worldPosition": [
+        -3.8438,
+        0.505,
+        2.9434
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_18",
+      "name": "Curved_Checkout_Counter_Seg_15",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.0066,
+        0.5,
+        2.8568
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.1016,
+        0,
+        2.7618
+      ],
+      "max": [
+        -3.9116,
+        1,
+        2.9518
+      ],
+      "worldPosition": [
+        -4.0066,
+        0.505,
+        2.8568
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_19",
+      "name": "Curved_Checkout_Counter_Seg_16",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.1756,
+        0.5,
+        2.7824
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.2706,
+        0,
+        2.6874
+      ],
+      "max": [
+        -4.0806,
+        1,
+        2.8774
+      ],
+      "worldPosition": [
+        -4.1756,
+        0.505,
+        2.7824
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_20",
+      "name": "Curved_Checkout_Counter_Seg_17",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.35,
+        0.5,
+        2.7207
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.445,
+        0,
+        2.6257
+      ],
+      "max": [
+        -4.255,
+        1,
+        2.8157
+      ],
+      "worldPosition": [
+        -4.35,
+        0.505,
+        2.7207
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_21",
+      "name": "Curved_Checkout_Counter_Seg_18",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.5289,
+        0.5,
+        2.6721
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.6239,
+        0,
+        2.5771
+      ],
+      "max": [
+        -4.4339,
+        1,
+        2.7671
+      ],
+      "worldPosition": [
+        -4.5289,
+        0.505,
+        2.6721
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_22",
+      "name": "Curved_Checkout_Counter_Seg_19",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.7115,
+        0.5,
+        2.6369
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.8065,
+        0,
+        2.5419
+      ],
+      "max": [
+        -4.6165,
+        1,
+        2.7319
+      ],
+      "worldPosition": [
+        -4.7115,
+        0.505,
+        2.6369
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_23",
+      "name": "Curved_Checkout_Counter_Seg_20",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.8967,
+        0.5,
+        2.6155
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.9917,
+        0,
+        2.5205
+      ],
+      "max": [
+        -4.8017,
+        1,
+        2.7105
+      ],
+      "worldPosition": [
+        -4.8967,
+        0.505,
+        2.6155
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_24",
+      "name": "Curved_Checkout_Counter_Seg_21",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.2276,
+        0.5,
+        4.891
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.3226,
+        0,
+        4.796
+      ],
+      "max": [
+        -3.1326,
+        1,
+        4.986
+      ],
+      "worldPosition": [
+        -3.2276,
+        0.505,
+        4.891
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_25",
+      "name": "Curved_Checkout_Counter_Seg_22",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.2405,
+        0.5,
+        4.6927
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.3355,
+        0,
+        4.5977
+      ],
+      "max": [
+        -3.1455,
+        1,
+        4.7877
+      ],
+      "worldPosition": [
+        -3.2405,
+        0.505,
+        4.6927
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_26",
+      "name": "Curved_Checkout_Counter_Seg_23",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.2771,
+        0.5,
+        4.4965
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.3721,
+        0,
+        4.4015
+      ],
+      "max": [
+        -3.1821,
+        1,
+        4.5915
+      ],
+      "worldPosition": [
+        -3.2771,
+        0.505,
+        4.4965
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_27",
+      "name": "Curved_Checkout_Counter_Seg_24",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.3371,
+        0.5,
+        4.3053
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.4321,
+        0,
+        4.2103
+      ],
+      "max": [
+        -3.2421,
+        1,
+        4.4003
+      ],
+      "worldPosition": [
+        -3.3371,
+        0.505,
+        4.3053
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_28",
+      "name": "Curved_Checkout_Counter_Seg_25",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.4198,
+        0.5,
+        4.1222
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.5148,
+        0,
+        4.0272
+      ],
+      "max": [
+        -3.3248,
+        1,
+        4.2172
+      ],
+      "worldPosition": [
+        -3.4198,
+        0.505,
+        4.1222
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_29",
+      "name": "Curved_Checkout_Counter_Seg_26",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.5241,
+        0.5,
+        3.9499
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.6191,
+        0,
+        3.8549
+      ],
+      "max": [
+        -3.4291,
+        1,
+        4.0449
+      ],
+      "worldPosition": [
+        -3.5241,
+        0.505,
+        3.9499
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_30",
+      "name": "Curved_Checkout_Counter_Seg_27",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.6485,
+        0.5,
+        3.7911
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.7435,
+        0,
+        3.6961
+      ],
+      "max": [
+        -3.5535,
+        1,
+        3.8861
+      ],
+      "worldPosition": [
+        -3.6485,
+        0.505,
+        3.7911
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_31",
+      "name": "Curved_Checkout_Counter_Seg_28",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.7911,
+        0.5,
+        3.6485
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -3.8861,
+        0,
+        3.5535
+      ],
+      "max": [
+        -3.6961,
+        1,
+        3.7435
+      ],
+      "worldPosition": [
+        -3.7911,
+        0.505,
+        3.6485
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_32",
+      "name": "Curved_Checkout_Counter_Seg_29",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.9499,
+        0.5,
+        3.5241
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.0449,
+        0,
+        3.4291
+      ],
+      "max": [
+        -3.8549,
+        1,
+        3.6191
+      ],
+      "worldPosition": [
+        -3.9499,
+        0.505,
+        3.5241
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_33",
+      "name": "Curved_Checkout_Counter_Seg_30",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.1222,
+        0.5,
+        3.4198
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.2172,
+        0,
+        3.3248
+      ],
+      "max": [
+        -4.0272,
+        1,
+        3.5148
+      ],
+      "worldPosition": [
+        -4.1222,
+        0.505,
+        3.4198
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_34",
+      "name": "Curved_Checkout_Counter_Seg_31",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.3053,
+        0.5,
+        3.3371
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.4003,
+        0,
+        3.2421
+      ],
+      "max": [
+        -4.2103,
+        1,
+        3.4321
+      ],
+      "worldPosition": [
+        -4.3053,
+        0.505,
+        3.3371
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_35",
+      "name": "Curved_Checkout_Counter_Seg_32",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.4965,
+        0.5,
+        3.2771
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.5915,
+        0,
+        3.1821
+      ],
+      "max": [
+        -4.4015,
+        1,
+        3.3721
+      ],
+      "worldPosition": [
+        -4.4965,
+        0.505,
+        3.2771
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_36",
+      "name": "Curved_Checkout_Counter_Seg_33",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.6927,
+        0.5,
+        3.2405
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.7877,
+        0,
+        3.1455
+      ],
+      "max": [
+        -4.5977,
+        1,
+        3.3355
+      ],
+      "worldPosition": [
+        -4.6927,
+        0.505,
+        3.2405
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_37",
+      "name": "Curved_Checkout_Counter_Seg_34",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.891,
+        0.5,
+        3.2276
+      ],
+      "size": [
+        0.19,
+        1,
+        0.19
+      ],
+      "min": [
+        -4.986,
+        0,
+        3.1326
+      ],
+      "max": [
+        -4.796,
+        1,
+        3.3226
+      ],
+      "worldPosition": [
+        -4.891,
+        0.505,
+        3.2276
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_38",
+      "name": "Curved_Checkout_Counter_Seg_35",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -2.9264,
+        0.5,
+        4.8276
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -3.1164,
+        0,
+        4.6376
+      ],
+      "max": [
+        -2.7364,
+        1,
+        5.0176
+      ],
+      "worldPosition": [
+        -2.9264,
+        0.505,
+        4.8276
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_39",
+      "name": "Curved_Checkout_Counter_Seg_36",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -2.9772,
+        0.5,
+        4.5068
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -3.1672,
+        0,
+        4.3168
+      ],
+      "max": [
+        -2.7872,
+        1,
+        4.6968
+      ],
+      "worldPosition": [
+        -2.9772,
+        0.505,
+        4.5068
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_40",
+      "name": "Curved_Checkout_Counter_Seg_37",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.0776,
+        0.5,
+        4.1978
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -3.2676,
+        0,
+        4.0078
+      ],
+      "max": [
+        -2.8876,
+        1,
+        4.3878
+      ],
+      "worldPosition": [
+        -3.0776,
+        0.505,
+        4.1978
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_41",
+      "name": "Curved_Checkout_Counter_Seg_38",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.225,
+        0.5,
+        3.9084
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -3.415,
+        0,
+        3.7184
+      ],
+      "max": [
+        -3.035,
+        1,
+        4.0984
+      ],
+      "worldPosition": [
+        -3.225,
+        0.505,
+        3.9084
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_42",
+      "name": "Curved_Checkout_Counter_Seg_39",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.416,
+        0.5,
+        3.6456
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -3.606,
+        0,
+        3.4556
+      ],
+      "max": [
+        -3.226,
+        1,
+        3.8356
+      ],
+      "worldPosition": [
+        -3.416,
+        0.505,
+        3.6456
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_43",
+      "name": "Curved_Checkout_Counter_Seg_40",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.6456,
+        0.5,
+        3.416
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -3.8356,
+        0,
+        3.226
+      ],
+      "max": [
+        -3.4556,
+        1,
+        3.606
+      ],
+      "worldPosition": [
+        -3.6456,
+        0.505,
+        3.416
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_44",
+      "name": "Curved_Checkout_Counter_Seg_41",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -3.9084,
+        0.5,
+        3.225
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -4.0984,
+        0,
+        3.035
+      ],
+      "max": [
+        -3.7184,
+        1,
+        3.415
+      ],
+      "worldPosition": [
+        -3.9084,
+        0.505,
+        3.225
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_45",
+      "name": "Curved_Checkout_Counter_Seg_42",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.1978,
+        0.5,
+        3.0776
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -4.3878,
+        0,
+        2.8876
+      ],
+      "max": [
+        -4.0078,
+        1,
+        3.2676
+      ],
+      "worldPosition": [
+        -4.1978,
+        0.505,
+        3.0776
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_46",
+      "name": "Curved_Checkout_Counter_Seg_43",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.5068,
+        0.5,
+        2.9772
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -4.6968,
+        0,
+        2.7872
+      ],
+      "max": [
+        -4.3168,
+        1,
+        3.1672
+      ],
+      "worldPosition": [
+        -4.5068,
+        0.505,
+        2.9772
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_47",
+      "name": "Curved_Checkout_Counter_Seg_44",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.8276,
+        0.5,
+        2.9264
+      ],
+      "size": [
+        0.38,
+        1,
+        0.38
+      ],
+      "min": [
+        -5.0176,
+        0,
+        2.7364
+      ],
+      "max": [
+        -4.6376,
+        1,
+        3.1164
+      ],
+      "worldPosition": [
+        -4.8276,
+        0.505,
+        2.9264
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_48",
       "name": "Plushie_Palace_Cashier_Chair",
       "type": "box",
       "category": "furniture",
       "position": [
         -4.3284,
-        0.439,
+        0.4475,
         4.3284
       ],
       "size": [
-        0.6991,
-        0.878,
-        0.6991
+        0.42,
+        0.895,
+        0.42
       ],
       "min": [
-        -4.6779,
+        -4.5384,
         0,
-        3.9789
+        4.1184
       ],
       "max": [
-        -3.9789,
-        0.878,
-        4.6779
+        -4.1184,
+        0.895,
+        4.5384
       ],
       "worldPosition": [
         -4.3284,
-        0.444,
+        0.4525,
         4.3284
       ]
     },
     {
-      "id": "plushie_palace_obstacle_11",
+      "id": "plushie_palace_obstacle_49",
       "name": "Plushie_Palace_Loveseat_East",
       "type": "box",
       "category": "furniture",
@@ -371,7 +1549,7 @@
       ]
     },
     {
-      "id": "plushie_palace_obstacle_12",
+      "id": "plushie_palace_obstacle_50",
       "name": "Plushie_Palace_Loveseat_South",
       "type": "box",
       "category": "furniture",
@@ -402,224 +1580,255 @@
       ]
     },
     {
-      "id": "plushie_palace_obstacle_13",
+      "id": "plushie_palace_obstacle_51",
       "name": "West_Wall_Taxidermy_Stand",
       "type": "box",
       "category": "counter",
       "position": [
-        -4.675,
+        -4.7,
         0.7575,
         -1.25
       ],
       "size": [
-        0.62,
+        0.6,
         1.515,
         3.84
       ],
       "min": [
-        -4.985,
+        -5,
         0,
         -3.17
       ],
       "max": [
-        -4.365,
+        -4.4,
         1.515,
         0.67
       ],
       "worldPosition": [
-        -4.675,
+        -4.7,
         0.7625,
         -1.25
       ]
     },
     {
-      "id": "plushie_palace_obstacle_14",
+      "id": "plushie_palace_obstacle_52",
+      "name": "West_Wall_Adoption_Side_Table",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -4.685,
+        0.4848,
+        1.225
+      ],
+      "size": [
+        0.56,
+        0.9695,
+        0.72
+      ],
+      "min": [
+        -4.965,
+        0,
+        0.865
+      ],
+      "max": [
+        -4.405,
+        0.9696,
+        1.585
+      ],
+      "worldPosition": [
+        -4.685,
+        0.4898,
+        1.225
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_53",
       "name": "Center_Plushie_Signpost",
       "type": "box",
       "category": "barrier",
       "position": [
         1.8,
-        1.0092,
+        0.9925,
         1.8
       ],
       "size": [
-        0.88,
-        1.9984,
-        0.4
+        0.34,
+        1.965,
+        0.34
       ],
       "min": [
-        1.36,
+        1.63,
         0.01,
-        1.6
+        1.63
       ],
       "max": [
-        2.24,
-        2.0084,
-        2
+        1.97,
+        1.975,
+        1.97
       ],
       "worldPosition": [
         1.8,
-        1.0142,
+        0.9975,
         1.8
       ]
     },
     {
-      "id": "plushie_palace_obstacle_15",
+      "id": "plushie_palace_obstacle_54",
       "name": "Bin_Squishy_Stars",
       "type": "box",
       "category": "furniture",
       "position": [
         1.18,
-        0.294,
+        0.2925,
         2.15
       ],
       "size": [
-        0.868,
-        0.568,
-        0.868
+        0.64,
+        0.565,
+        0.64
       ],
       "min": [
-        0.746,
+        0.86,
         0.01,
-        1.716
+        1.83
       ],
       "max": [
-        1.614,
-        0.578,
-        2.584
+        1.5,
+        0.575,
+        2.47
       ],
       "worldPosition": [
         1.18,
-        0.299,
+        0.2975,
         2.15
       ]
     },
     {
-      "id": "plushie_palace_obstacle_16",
+      "id": "plushie_palace_obstacle_55",
       "name": "Bin_Cloud_Bunnies",
       "type": "box",
       "category": "furniture",
       "position": [
         2.42,
-        0.294,
+        0.2925,
         2.15
       ],
       "size": [
-        0.868,
-        0.568,
-        0.868
+        0.64,
+        0.565,
+        0.64
       ],
       "min": [
-        1.986,
+        2.1,
         0.01,
-        1.716
+        1.83
       ],
       "max": [
-        2.854,
-        0.578,
-        2.584
+        2.74,
+        0.575,
+        2.47
       ],
       "worldPosition": [
         2.42,
-        0.299,
+        0.2975,
         2.15
       ]
     },
     {
-      "id": "plushie_palace_obstacle_17",
+      "id": "plushie_palace_obstacle_56",
       "name": "Bin_Dreamy_Pals",
       "type": "box",
       "category": "furniture",
       "position": [
         1.8,
-        0.294,
+        0.2925,
         1.1
       ],
       "size": [
-        0.868,
-        0.568,
-        0.868
+        0.64,
+        0.565,
+        0.64
       ],
       "min": [
-        1.366,
+        1.48,
         0.01,
-        0.666
+        0.78
       ],
       "max": [
-        2.234,
-        0.578,
-        1.534
+        2.12,
+        0.575,
+        1.42
       ],
       "worldPosition": [
         1.8,
-        0.299,
+        0.2975,
         1.1
       ]
     },
     {
-      "id": "plushie_palace_obstacle_18",
+      "id": "plushie_palace_obstacle_57",
       "name": "NW_Corner_Cloud_Lamp",
       "type": "box",
       "category": "furniture",
       "position": [
         -4.6341,
-        1.14,
+        1.1225,
         -4.5341
       ],
       "size": [
-        0.7071,
-        2.28,
-        0.7071
+        0.4,
+        2.245,
+        0.4
       ],
       "min": [
-        -4.9877,
+        -4.8341,
         0,
-        -4.8877
+        -4.7341
       ],
       "max": [
-        -4.2805,
-        2.28,
-        -4.1805
+        -4.4341,
+        2.245,
+        -4.3341
       ],
       "worldPosition": [
         -4.6341,
-        1.145,
+        1.1275,
         -4.5341
       ]
     },
     {
-      "id": "plushie_palace_obstacle_19",
+      "id": "plushie_palace_obstacle_58",
       "name": "SW_Desk_Cloud_Lamp",
       "type": "box",
       "category": "furniture",
       "position": [
         -4.6281,
-        1.14,
+        1.1225,
         2.0507
       ],
       "size": [
-        0.6787,
-        2.28,
-        0.7456
+        0.4,
+        2.245,
+        0.4
       ],
       "min": [
-        -4.9675,
+        -4.8281,
         0,
-        1.6779
+        1.8507
       ],
       "max": [
-        -4.2887,
-        2.28,
-        2.4235
+        -4.4281,
+        2.245,
+        2.2507
       ],
       "worldPosition": [
         -4.6281,
-        1.145,
+        1.1275,
         2.0507
       ]
     },
     {
-      "id": "plushie_palace_obstacle_20",
+      "id": "plushie_palace_obstacle_59",
       "name": "NW_Corner_Cloud_Pouf",
       "type": "box",
       "category": "furniture",
@@ -629,19 +1838,19 @@
         -4.15
       ],
       "size": [
-        0.684,
+        0.5,
         0.385,
-        0.684
+        0.5
       ],
       "min": [
-        -3.792,
+        -3.7,
         0,
-        -4.492
+        -4.4
       ],
       "max": [
-        -3.108,
+        -3.2,
         0.385,
-        -3.808
+        -3.9
       ],
       "worldPosition": [
         -3.45,
@@ -650,7 +1859,7 @@
       ]
     },
     {
-      "id": "plushie_palace_obstacle_21",
+      "id": "plushie_palace_obstacle_60",
       "name": "South_Cloud_Pouf",
       "type": "box",
       "category": "furniture",
@@ -660,19 +1869,19 @@
         3.25
       ],
       "size": [
-        0.64,
+        0.46,
         0.365,
-        0.64
+        0.46
       ],
       "min": [
-        -1.55,
+        -1.46,
         0,
-        2.93
+        3.02
       ],
       "max": [
-        -0.91,
+        -1,
         0.365,
-        3.57
+        3.48
       ],
       "worldPosition": [
         -1.23,
