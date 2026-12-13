@@ -12,7 +12,7 @@ export interface ScenicWindowOptions {
 }
 
 export const SCENIC_TEXTURE_URLS = {
-  DAY: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-day.jpg",
+  DAY: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-day-original.png",
   NIGHT: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-night.jpg",
 };
 

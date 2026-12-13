@@ -1,7 +1,7 @@
 import * as THREE from "https://esm.sh/three@0.170.0";
 import { mergeGeometries } from "https://esm.sh/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js";
 const SCENIC_TEXTURE_URLS = {
-  DAY: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-day.jpg",
+  DAY: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-day-original.png",
   NIGHT: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-night.jpg"
 };
 function createDarkGoldSilkFabricTexture() {
