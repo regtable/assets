@@ -12,8 +12,8 @@ export interface ScenicWindowOptions {
 }
 
 export const SCENIC_TEXTURE_URLS = {
-  DAY: "https://storage.googleapis.com/producer-app-public/producer/eb2b4c3d-f868-416b-9228-54d41c3557cb",
-  NIGHT: "https://storage.googleapis.com/producer-app-public/producer/41ca698b-b507-4b50-b899-4026f0cffe1e",
+  DAY: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-day.jpg",
+  NIGHT: "https://raw.githubusercontent.com/regtable/assets/main/retro-road/props/textures/scenic-night.jpg",
 };
 
 // 100% EXACT COLOR-MATCHED DARK GOLD SILK-SATIN FABRIC
