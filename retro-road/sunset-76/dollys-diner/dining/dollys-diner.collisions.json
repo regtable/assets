@@ -1,0 +1,1056 @@
+{
+  "asset_name": "dollys_diner_combined",
+  "version": "1.0.0",
+  "units": "meters",
+  "coordinate_system": "Y-up, right-handed (glTF/Three.js standard)",
+  "description": "Combined collision boundary volumes for dollys_diner_combined",
+  "glb_normalization_offset": {
+    "offset_x": -86.865,
+    "offset_y": 0.002,
+    "offset_z": -47.295,
+    "description": "local_position = world_position - offset"
+  },
+  "room_bounds": {
+    "min": [
+      -6.087,
+      -0.002,
+      -11.6915
+    ],
+    "max": [
+      3.765,
+      1.958,
+      9.14
+    ],
+    "size": [
+      9.852,
+      1.96,
+      20.8315
+    ]
+  },
+  "colliders_count": 33,
+  "colliders": [
+    {
+      "id": "dinernook_obstacle_1",
+      "name": "Diner_NE_Nook_Sofa",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.69,
+        0.4455,
+        -11.15
+      ],
+      "size": [
+        2.37,
+        0.851,
+        1.05
+      ],
+      "min": [
+        0.505,
+        0.02,
+        -11.675
+      ],
+      "max": [
+        2.875,
+        0.871,
+        -10.625
+      ],
+      "worldPosition": [
+        -85.175,
+        0.4475,
+        -58.445
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_2",
+      "name": "Diner_NE_Nook_Armchair",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        3.19,
+        0.427,
+        -10.03
+      ],
+      "size": [
+        1.01,
+        0.814,
+        1.15
+      ],
+      "min": [
+        2.685,
+        0.02,
+        -10.605
+      ],
+      "max": [
+        3.695,
+        0.834,
+        -9.455
+      ],
+      "worldPosition": [
+        -83.675,
+        0.429,
+        -57.325
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_3",
+      "name": "Diner_NE_Nook_Coffee_Table",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.715,
+        0.3235,
+        -9.855
+      ],
+      "size": [
+        1.24,
+        0.607,
+        0.66
+      ],
+      "min": [
+        1.095,
+        0.02,
+        -10.185
+      ],
+      "max": [
+        2.335,
+        0.627,
+        -9.525
+      ],
+      "worldPosition": [
+        -85.15,
+        0.3255,
+        -57.15
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_4",
+      "name": "Diner_NE_Nook_End_Table",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        3.31,
+        0.535,
+        -11.08
+      ],
+      "size": [
+        0.782,
+        1.03,
+        0.882
+      ],
+      "min": [
+        2.919,
+        0.02,
+        -11.521
+      ],
+      "max": [
+        3.701,
+        1.05,
+        -10.639
+      ],
+      "worldPosition": [
+        -83.555,
+        0.537,
+        -58.375
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_5",
+      "name": "Diner_Jukebox_Unit",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.84,
+        0.9289,
+        -11.3108
+      ],
+      "size": [
+        1.27,
+        1.8158,
+        0.6798
+      ],
+      "min": [
+        -1.475,
+        0.021,
+        -11.6507
+      ],
+      "max": [
+        -0.205,
+        1.8368,
+        -10.9709
+      ],
+      "worldPosition": [
+        -87.705,
+        0.9309,
+        -58.6058
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_6",
+      "name": "Diner_Souvenirs_Sauces_Shelf",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.245,
+        0.989,
+        -11.334
+      ],
+      "size": [
+        1.54,
+        1.938,
+        0.662
+      ],
+      "min": [
+        -3.015,
+        0.02,
+        -11.665
+      ],
+      "max": [
+        -1.475,
+        1.958,
+        -11.003
+      ],
+      "worldPosition": [
+        -89.11,
+        0.991,
+        -58.629
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_7",
+      "name": "Diner_Nook_Plant_1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -3.2341,
+        0.7122,
+        -11.3425
+      ],
+      "size": [
+        0.4439,
+        1.3844,
+        0.6778
+      ],
+      "min": [
+        -3.456,
+        0.02,
+        -11.6814
+      ],
+      "max": [
+        -3.0121,
+        1.4044,
+        -11.0036
+      ],
+      "worldPosition": [
+        -90.0991,
+        0.7142,
+        -58.6375
+      ]
+    },
+    {
+      "id": "dinernook_obstacle_8",
+      "name": "Diner_Nook_Plant_2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        0.1385,
+        0.7129,
+        -11.3423
+      ],
+      "size": [
+        0.6268,
+        1.3858,
+        0.6984
+      ],
+      "min": [
+        -0.1749,
+        0.02,
+        -11.6915
+      ],
+      "max": [
+        0.4519,
+        1.4058,
+        -10.9931
+      ],
+      "worldPosition": [
+        -86.7265,
+        0.7149,
+        -58.6373
+      ]
+    },
+    {
+      "id": "back_kitchen_retro_fridge",
+      "name": "Diner_Kitchen_Retro_Fridge",
+      "type": "box",
+      "category": "appliance",
+      "position": [
+        -5.75,
+        0.948,
+        7.57
+      ],
+      "size": [
+        0.67,
+        1.9,
+        1.61
+      ],
+      "min": [
+        -6.085,
+        -0.002,
+        6.765
+      ],
+      "max": [
+        -5.415,
+        1.898,
+        8.375
+      ],
+      "worldPosition": [
+        -92.615,
+        0.95,
+        -39.725
+      ]
+    },
+    {
+      "id": "back_kitchen_mop_bucket",
+      "name": "Diner_Kitchen_Mop_Bucket",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.765,
+        0.473,
+        8.7
+      ],
+      "size": [
+        0.64,
+        0.95,
+        0.59
+      ],
+      "min": [
+        -6.085,
+        -0.002,
+        8.405
+      ],
+      "max": [
+        -5.445,
+        0.948,
+        8.995
+      ],
+      "worldPosition": [
+        -92.63,
+        0.475,
+        -38.595
+      ]
+    },
+    {
+      "id": "back_kitchen_prep_sink",
+      "name": "Diner_Kitchen_Prep_Sink_Station",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        -4.485,
+        0.608,
+        8.835
+      ],
+      "size": [
+        1.8,
+        1.22,
+        0.6
+      ],
+      "min": [
+        -5.385,
+        -0.002,
+        8.535
+      ],
+      "max": [
+        -3.585,
+        1.218,
+        9.135
+      ],
+      "worldPosition": [
+        -91.35,
+        0.61,
+        -38.46
+      ]
+    },
+    {
+      "id": "back_kitchen_bakers_rack",
+      "name": "Diner_Kitchen_Pie_Cabinet_Rack",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -2.77,
+        0.738,
+        8.85
+      ],
+      "size": [
+        1.56,
+        1.48,
+        0.57
+      ],
+      "min": [
+        -3.55,
+        -0.002,
+        8.565
+      ],
+      "max": [
+        -1.99,
+        1.478,
+        9.135
+      ],
+      "worldPosition": [
+        -89.635,
+        0.74,
+        -38.445
+      ]
+    },
+    {
+      "id": "cookline_1",
+      "name": "Counter_Apron_Sandwiched_Face",
+      "type": "box",
+      "category": "appliance",
+      "position": [
+        0.8575,
+        0.6378,
+        8.7075
+      ],
+      "size": [
+        5.725,
+        1.1977,
+        0.865
+      ],
+      "min": [
+        -2.005,
+        0.039,
+        8.275
+      ],
+      "max": [
+        3.72,
+        1.2367,
+        9.14
+      ],
+      "worldPosition": [
+        -86.0075,
+        0.6398,
+        -38.5875
+      ]
+    },
+    {
+      "id": "counter-horizontal",
+      "name": "counter-horizontal",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -0.761,
+        0.523,
+        4.32
+      ],
+      "size": [
+        2.312,
+        1.05,
+        0.89
+      ],
+      "min": [
+        -1.917,
+        -0.002,
+        3.875
+      ],
+      "max": [
+        0.395,
+        1.048,
+        4.765
+      ],
+      "worldPosition": [
+        -87.626,
+        0.525,
+        -42.975
+      ]
+    },
+    {
+      "id": "counter-vertical",
+      "name": "counter-vertical",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        1.065,
+        0.523,
+        1.915
+      ],
+      "size": [
+        1.44,
+        1.05,
+        5.7
+      ],
+      "min": [
+        0.345,
+        -0.002,
+        -0.935
+      ],
+      "max": [
+        1.785,
+        1.048,
+        4.765
+      ],
+      "worldPosition": [
+        -85.8,
+        0.525,
+        -45.38
+      ]
+    },
+    {
+      "id": "ice-cream-counter",
+      "name": "ice-cream-counter",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.523,
+        4.32
+      ],
+      "size": [
+        2.17,
+        1.05,
+        0.89
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        3.875
+      ],
+      "max": [
+        -3.917,
+        1.048,
+        4.765
+      ],
+      "worldPosition": [
+        -91.867,
+        0.525,
+        -42.975
+      ]
+    },
+    {
+      "id": "beverage-station",
+      "name": "beverage-station",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.523,
+        6.345
+      ],
+      "size": [
+        2.17,
+        1.05,
+        0.52
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        6.085
+      ],
+      "max": [
+        -3.917,
+        1.048,
+        6.605
+      ],
+      "worldPosition": [
+        -91.867,
+        0.525,
+        -40.95
+      ]
+    },
+    {
+      "id": "booth-double-1",
+      "name": "booth-double-1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        -9.422
+      ],
+      "size": [
+        2.17,
+        1.295,
+        1.38
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        -10.112
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        -8.732
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -56.717
+      ]
+    },
+    {
+      "id": "booth-double-2",
+      "name": "booth-double-2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        -7.212
+      ],
+      "size": [
+        2.17,
+        1.295,
+        1.38
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        -7.902
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        -6.522
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -54.507
+      ]
+    },
+    {
+      "id": "booth-double-3",
+      "name": "booth-double-3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        -5.002
+      ],
+      "size": [
+        2.17,
+        1.295,
+        1.38
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        -5.692
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        -4.312
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -52.297
+      ]
+    },
+    {
+      "id": "booth-double-4",
+      "name": "booth-double-4",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        -2.792
+      ],
+      "size": [
+        2.17,
+        1.295,
+        1.38
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        -3.482
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        -2.102
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -50.087
+      ]
+    },
+    {
+      "id": "booth-double-5",
+      "name": "booth-double-5",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        -0.582
+      ],
+      "size": [
+        2.17,
+        1.295,
+        1.38
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        -1.272
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        0.108
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -47.877
+      ]
+    },
+    {
+      "id": "booth-double-6",
+      "name": "booth-double-6",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        1.628
+      ],
+      "size": [
+        2.17,
+        1.295,
+        1.38
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        0.938
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        2.318
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -45.667
+      ]
+    },
+    {
+      "id": "booth-single-1",
+      "name": "booth-single-1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        -11.302
+      ],
+      "size": [
+        2.17,
+        1.295,
+        0.72
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        -11.662
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        -10.942
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -58.597
+      ]
+    },
+    {
+      "id": "booth-single-2",
+      "name": "booth-single-2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.002,
+        0.6455,
+        3.508
+      ],
+      "size": [
+        2.17,
+        1.295,
+        0.72
+      ],
+      "min": [
+        -6.087,
+        -0.002,
+        3.148
+      ],
+      "max": [
+        -3.917,
+        1.293,
+        3.868
+      ],
+      "worldPosition": [
+        -91.867,
+        0.6475,
+        -43.787
+      ]
+    },
+    {
+      "id": "dining-table-1",
+      "name": "dining-table-1",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        -10.54
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        -10.915
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        -10.165
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -57.835
+      ]
+    },
+    {
+      "id": "dining-table-2",
+      "name": "dining-table-2",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        -8.33
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        -8.705
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        -7.955
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -55.625
+      ]
+    },
+    {
+      "id": "dining-table-3",
+      "name": "dining-table-3",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        -6.12
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        -6.495
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        -5.745
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -53.415
+      ]
+    },
+    {
+      "id": "dining-table-4",
+      "name": "dining-table-4",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        -3.91
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        -4.285
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        -3.535
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -51.205
+      ]
+    },
+    {
+      "id": "dining-table-5",
+      "name": "dining-table-5",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        -1.7
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        -2.075
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        -1.325
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -48.995
+      ]
+    },
+    {
+      "id": "dining-table-6",
+      "name": "dining-table-6",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        0.51
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        0.135
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        0.885
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -46.785
+      ]
+    },
+    {
+      "id": "dining-table-7",
+      "name": "dining-table-7",
+      "type": "box",
+      "category": "furniture",
+      "position": [
+        -5.04,
+        0.718,
+        2.72
+      ],
+      "size": [
+        1.98,
+        0.08,
+        0.75
+      ],
+      "min": [
+        -6.03,
+        0.678,
+        2.345
+      ],
+      "max": [
+        -4.05,
+        0.758,
+        3.095
+      ],
+      "worldPosition": [
+        -91.905,
+        0.72,
+        -44.575
+      ]
+    },
+    {
+      "id": "dinerDining_counter_zone",
+      "name": "Diner_Main_Counter",
+      "type": "box",
+      "category": "counter",
+      "position": [
+        2.34,
+        0.898,
+        -3.232
+      ],
+      "size": [
+        2.85,
+        1.8,
+        0.69
+      ],
+      "min": [
+        0.915,
+        -0.002,
+        -3.577
+      ],
+      "max": [
+        3.765,
+        1.798,
+        -2.887
+      ],
+      "worldPosition": [
+        -84.525,
+        0.9,
+        -50.527
+      ]
+    }
+  ]
+}
