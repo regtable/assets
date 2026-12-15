@@ -14,20 +14,20 @@
     "min": [
       -5.0176,
       0,
-      -4.7341
+      -4.97
     ],
     "max": [
       4.99,
-      2.47,
+      2.56,
       5.0176
     ],
     "size": [
       10.0076,
-      2.47,
-      9.7517
+      2.56,
+      9.9876
     ]
   },
-  "colliders_count": 60,
+  "colliders_count": 62,
   "colliders": [
     {
       "id": "plushie_palace_obstacle_1",
@@ -1834,12 +1834,12 @@
       "category": "furniture",
       "position": [
         -3.45,
-        0.1925,
+        0.2375,
         -4.15
       ],
       "size": [
         0.5,
-        0.385,
+        0.475,
         0.5
       ],
       "min": [
@@ -1849,12 +1849,12 @@
       ],
       "max": [
         -3.2,
-        0.385,
+        0.475,
         -3.9
       ],
       "worldPosition": [
         -3.45,
-        0.1975,
+        0.2425,
         -4.15
       ]
     },
@@ -1865,12 +1865,12 @@
       "category": "furniture",
       "position": [
         -1.23,
-        0.1825,
+        0.2225,
         3.25
       ],
       "size": [
         0.46,
-        0.365,
+        0.445,
         0.46
       ],
       "min": [
@@ -1880,13 +1880,75 @@
       ],
       "max": [
         -1,
-        0.365,
+        0.445,
         3.48
       ],
       "worldPosition": [
         -1.23,
-        0.1875,
+        0.2275,
         3.25
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_61",
+      "name": "ClawMachine_CLOUDY_CLAW",
+      "type": "box",
+      "category": "appliance",
+      "position": [
+        4.3325,
+        1.28,
+        -4.33
+      ],
+      "size": [
+        1.295,
+        2.56,
+        1.28
+      ],
+      "min": [
+        3.685,
+        0,
+        -4.97
+      ],
+      "max": [
+        4.98,
+        2.56,
+        -3.69
+      ],
+      "worldPosition": [
+        4.3325,
+        1.285,
+        -4.33
+      ]
+    },
+    {
+      "id": "plushie_palace_obstacle_62",
+      "name": "ClawMachine_STARLIGHT_GACHA",
+      "type": "box",
+      "category": "appliance",
+      "position": [
+        4.3325,
+        1.28,
+        -2.98
+      ],
+      "size": [
+        1.295,
+        2.56,
+        1.28
+      ],
+      "min": [
+        3.685,
+        0,
+        -3.62
+      ],
+      "max": [
+        4.98,
+        2.56,
+        -2.34
+      ],
+      "worldPosition": [
+        4.3325,
+        1.285,
+        -2.98
       ]
     }
   ]
