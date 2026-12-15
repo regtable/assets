@@ -16,6 +16,7 @@ function release(root) {
 
 // Footprints in the exported room coordinates. Leave the aisle along the fronts open.
 function blocked(p, r, loaded) {
+  if (loaded.has('pinball') && p.y > 0 && p.y < 3.6 && Math.hypot(Math.max(-65.235-p.x,0,p.x+63.005),Math.max(-47.461-p.z,0,p.z+46.595)) <= r) return true;
   if (p.y > 3.65 || p.y <= 0 || p.z < -42 || p.z > -37 || p.x < -74 || p.x > -62) return false;
   const box = (x0,x1,z0,z1) => Math.hypot(Math.max(x0-p.x,0,p.x-x1),Math.max(z0-p.z,0,p.z-z1)) <= r;
   if (loaded.has('machines') && box(-72.86,-70.01,-39.13,-38.13)) return true;
@@ -53,8 +54,9 @@ export async function createLoaf(options) {
     } finally {pending.delete(name)}
   }
   function ensure() {
-    if (!disposed && parent.visible && loaded.size < 2) {
+    if (!disposed && parent.visible && loaded.size < 3) {
       if (!pending.has('machines') && !loaded.has('machines')) void load('machines');
+      if (!pending.has('pinball') && !loaded.has('pinball')) void load('pinball');
       if (!pending.has('desks') && !loaded.has('desks')) void load('desks');
     }
   }
@@ -73,4 +75,5 @@ export async function createLoaf(options) {
     }
   };
 }
+
 
