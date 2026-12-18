@@ -1,11 +1,61 @@
 {
-  "version": 3,
+  "version": 4,
   "imagePromptPrefix": "Use the following schema to infer an image to add for the selected channel as a splash while the song plays.",
   "channels": [
     {
       "id": "crime",
       "name": "Crime",
-      "prompt": ""
+      "prompt": {
+        "genre": {
+          "primary": "Spoken word",
+          "secondary": [
+            "Documentary score",
+            "Minimalism"
+          ],
+          "tempo": "68 BPM, slow county-road pulse",
+          "groove": "Soft rim taps two beats apart with occasional skipped bars"
+        },
+        "vocal": {
+          "lead": "One seasoned Midwestern American local TV reporter, warm low register",
+          "delivery": [
+            "Conversational field report",
+            "More deliberate evidence recap"
+          ],
+          "layers": [
+            "Single dry voice with brief changes of room tone"
+          ]
+        },
+        "instrument": {
+          "rhythm": [
+            "Muted floor tom",
+            "Dashboard indicator tick"
+          ],
+          "melody": [
+            "Felt piano",
+            "Low bowed viola"
+          ],
+          "atmosphere": [
+            "Wind in corn stubble",
+            "Distant freight crossing"
+          ]
+        },
+        "style": {
+          "mood": "Neighbourly concern and restrained suspense",
+          "arrangement": "Cold open, timeline, discovery, practical sign-off",
+          "identity": "Local public safety television with a sharp ear for ordinary details"
+        },
+        "production_level": {
+          "quality": "Clear broadcast dialogue",
+          "dynamics": "Drop the score under the crucial observation",
+          "mix": "Centre speech, keep location sound wide and quiet"
+        },
+        "wildcard": {
+          "twist": "An ordinary background noise helps establish the time",
+          "musical_device": "Repeat that sound alone when its significance becomes clear"
+        },
+        "sound_vibe": "Make a late evening Midwest public safety documentary. Begin on location with one credible reporter already speaking. Let a 68 BPM felt piano figure follow the cadence of the report, with brushed low drums and a single viola note stretching across a change of scene. Leave room for a passing train or the buzz of a parking lot light. End in the real acoustics of the opening location.",
+        "lyrical_vibe": "Spoken narration only. Invent a fresh fictional Midwestern town, season, everyday business and plausible local crime each episode. Choose a new case such as missing fair receipts, a bogus utility visit or a string of shed thefts. Open on one odd detail a neighbour noticed. Reconstruct two or three timed events, test a tempting wrong assumption against a mundane piece of evidence and distinguish what is known from what remains uncertain. Return to the opening detail with its new meaning. Close with one useful precaution specific to this case. Use plain local language, empathy and no rhyme, sung hook, gore or real accusations."
+      }
     },
     {
       "id": "nature",
@@ -157,22 +207,223 @@
     {
       "id": "i-make",
       "name": "i-make",
-      "prompt": ""
+      "prompt": {
+        "genre": {
+          "primary": "Library music",
+          "secondary": [
+            "Jazz funk",
+            "Spoken word"
+          ],
+          "tempo": "104 BPM, lightly swung",
+          "groove": "Syncopated little loops assembled from bench sounds"
+        },
+        "vocal": {
+          "lead": "One enthusiastic hands-on YouTube maker with a close conversational voice",
+          "delivery": [
+            "Thinking aloud to camera",
+            "Quick amused voiceover over time lapses"
+          ],
+          "layers": [
+            "Same host on a slightly distant workshop mic during tests"
+          ]
+        },
+        "instrument": {
+          "rhythm": [
+            "Ratchet clicks",
+            "Pencil taps",
+            "Dry snare"
+          ],
+          "melody": [
+            "Muted electric bass",
+            "Clavinet",
+            "Pizzicato strings"
+          ],
+          "atmosphere": [
+            "Drawer runners",
+            "Workbench creaks"
+          ]
+        },
+        "style": {
+          "mood": "Curious, resourceful, slightly overconfident",
+          "arrangement": "Pitch, bench montage, failed test, rebuild, reveal",
+          "identity": "The invention supplies the beat"
+        },
+        "production_level": {
+          "quality": "Intimate workshop stereo",
+          "dynamics": "Let the host interrupt the groove",
+          "mix": "Duck instruments under speech and keep mechanical transients crisp"
+        },
+        "wildcard": {
+          "twist": "A fault in the prototype knocks the beat out of time",
+          "musical_device": "The repaired mechanism lands on the downbeat"
+        },
+        "sound_vibe": "Score a self-contained maker video with an easy 104 BPM jazz funk pocket. Start with a close voice and the sound of an object misbehaving. Sample the actual imagined mechanism into a sprightly rhythm against clavinet and short bass notes. Cut the music dead for the first demonstration. Let the second build sound quicker and end on a satisfying mechanical click.",
+        "lyrical_vibe": "Speak in first person to returning viewers. Invent a different absurdly specific household inconvenience every episode. Pick two unrelated everyday objects and a simple mechanical principle that could actually connect them. Name the contraption after explaining its job. Describe what moves what in plain language while building. Let the first test fail for a visible reason, improvise one clever fix and run a fair second test. A partial success is welcome. Finish with a deadpan verdict on whether it saved any effort. No singing, rhyme, stock intro or recycled invention."
+      }
     },
     {
       "id": "life",
       "name": "Life",
-      "prompt": ""
+      "prompt": {
+        "genre": {
+          "primary": "Field recording",
+          "secondary": [
+            "Soundscape",
+            "Ambient"
+          ],
+          "tempo": "Free time, no BPM",
+          "groove": "Irregular bird phrases and the rise and fall of passing traffic"
+        },
+        "vocal": {
+          "lead": "Instrumental; no vocals",
+          "delivery": [
+            "Natural location sound only"
+          ],
+          "layers": [
+            "No human voice or whispering"
+          ]
+        },
+        "instrument": {
+          "rhythm": [
+            "Raindrops on a railing",
+            "Tyres crossing a road joint"
+          ],
+          "melody": [
+            "Near and distant birdsong"
+          ],
+          "atmosphere": [
+            "Road wash",
+            "Leaves stirring above the microphones"
+          ]
+        },
+        "style": {
+          "mood": "Calm, observant, lived-in",
+          "arrangement": "One uninterrupted take with a changing foreground",
+          "identity": "Quiet outdoor ASMR within earshot of a road"
+        },
+        "production_level": {
+          "quality": "Natural binaural perspective",
+          "dynamics": "Preserve soft gaps and slow approaches",
+          "mix": "Gentle wind protection, accurate distances, no hard panning"
+        },
+        "wildcard": {
+          "twist": "A small sound becomes audible when traffic clears",
+          "musical_device": "Let a far bird answer a close call across the road"
+        },
+        "sound_vibe": "Generate a convincing stereo field recording from a fixed listening position. Choose a new roadside habitat, time of day and weather on each play. Keep a low bed of distant traffic beneath distinct local birds. Let one vehicle approach, pass and recede with believable tyre texture and Doppler shift. Capture a close delicate detail appropriate to the weather. Maintain natural silence between calls. No musical score, synthesizers, quantised loops or voice.",
+        "lyrical_vibe": "Wordless environmental audio only. Generate no lyrics, speech, humming or narration. Tell the passage of a few quiet minutes entirely through sound. Establish a place, let traffic briefly mask its smallest resident sounds, then reveal those sounds again as the road empties. Leave the location carrying on after the listener goes."
+      }
     },
     {
       "id": "cosmos",
       "name": "Cosmos",
-      "prompt": ""
+      "prompt": {
+        "genre": {
+          "primary": "Space ambient",
+          "secondary": [
+            "Lo-fi hip hop",
+            "Spoken word"
+          ],
+          "tempo": "66 BPM, weightless half-time",
+          "groove": "Lazy rimshot behind the beat, long rests"
+        },
+        "vocal": {
+          "lead": "One calm, weathered voice speaking close to the listener",
+          "delivery": [
+            "Measured, clear speech",
+            "Long contemplative pauses"
+          ],
+          "layers": [
+            "A faint tape echo on the final word of selected lines"
+          ]
+        },
+        "instrument": {
+          "rhythm": [
+            "Soft filtered kick",
+            "Dusty rim clicks"
+          ],
+          "melody": [
+            "Detuned Rhodes ninths",
+            "Slow analogue pads",
+            "Sub bass"
+          ],
+          "atmosphere": [
+            "Tape hiss",
+            "Distant radio chirps"
+          ]
+        },
+        "style": {
+          "mood": "Intimate awe with a trace of foreboding",
+          "arrangement": "Drift into a beat, lose it in orbit, return altered",
+          "identity": "A late transmission from a future observatory"
+        },
+        "production_level": {
+          "quality": "Soft tape saturation",
+          "dynamics": "Keep most of the running time instrumental",
+          "mix": "Dry centred narrator floating above very wide chords"
+        },
+        "wildcard": {
+          "twist": "A radio signal predicts the next chord",
+          "musical_device": "Three tiny tones recur as a Rhodes voicing"
+        },
+        "sound_vibe": "Build a lo-fi orbital drift at 66 BPM. Let worn electric piano chords bend gently in pitch against a deep steady bass and luminous slow synth swells. Introduce a dusty half-time beat almost unnoticed. A solitary voice occasionally crosses the stereo expanse in sharp focus. Strip the drums away for the most unsettling prediction, then let the opening signal resolve into warm harmony.",
+        "lyrical_vibe": "Spoken word only. Invent three to five short original prophetic quotations from an imagined future observer. Choose a different celestial event and an ordinary human keepsake each time. Begin with a precise physical observation, predict an unexpected consequence for people back on Earth and let the last prediction change the meaning of the keepsake. Use simple future tense, startling concrete images and long instrumental gaps. Avoid attribution to real people, familiar inspirational slogans, rhymed verses and sung choruses."
+      }
     },
     {
       "id": "after-hours",
       "name": "After Hours",
-      "prompt": ""
+      "prompt": {
+        "genre": {
+          "primary": "Electronic music",
+          "secondary": [
+            "Trance",
+            "Glitch",
+            "Trip hop"
+          ],
+          "tempo": "Choose one per play, 138 BPM trance, 112 BPM glitch or 82 BPM trip hop",
+          "groove": "Keep the selected pulse throughout, with brief dropouts"
+        },
+        "vocal": {
+          "lead": "A breathless clubgoer barely above a whisper",
+          "delivery": [
+            "Slurred half-thoughts",
+            "Chopped vowel fragments"
+          ],
+          "layers": [
+            "One pitched-down ghost of the same voice"
+          ]
+        },
+        "instrument": {
+          "rhythm": [
+            "Four-on-the-floor kick or fractured clicks or heavy breakbeat"
+          ],
+          "melody": [
+            "Gated supersaw or granular keys or woozy electric piano"
+          ],
+          "atmosphere": [
+            "Keys hitting a counter",
+            "Muffled bass through plaster",
+            "Fridge hum"
+          ]
+        },
+        "style": {
+          "mood": "Euphoric, wired, exhausted and a little unreal",
+          "arrangement": "Door shuts, the night surges back, daylight leaks in",
+          "identity": "The club keeps playing inside a silent flat"
+        },
+        "production_level": {
+          "quality": "Immersive headphone mix",
+          "dynamics": "Surges of pressure against sudden domestic quiet",
+          "mix": "Solid mono sub, unstable stereo tails, gentle high-end rolloff"
+        },
+        "wildcard": {
+          "twist": "A household appliance seems to join the track",
+          "musical_device": "Tune the fridge motor to the bass root and leave it running at the end"
+        },
+        "sound_vibe": "Randomly choose ONE style for this entire play with equal odds. Trance at 138 BPM gets a pounding kick, rolling offbeat bass and ecstatic gated supersaws. Glitch at 112 BPM gets stuttering micro-edits, bit-crushed keys and abrupt holes in the beat. Trip hop at 82 BPM gets a dragging sampled break, dub bass and warped Rhodes. Stay in the chosen style. Open with a key missing the lock. Let the full club sound flood back in waves as if the listener is still rushing at 5am. Dissolve into the hum of the kitchen.",
+        "lyrical_vibe": "Mostly instrumental. Improvise a few fragmented first-person thoughts from someone home from a huge night, jaw tight, ears ringing, too wired to sleep. Pick a different tiny domestic detail and a half-remembered dancefloor moment each time. Let the two blur together. Repeat one short bewildered phrase as a chopped rhythmic hook until only its breath remains. Dry humour, tender comedown, no full verses, DJ announcements or polished pop chorus."
+      }
     }
   ]
 }
