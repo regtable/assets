@@ -17,7 +17,12 @@ export function createTuner({ generateImage, generateSong, onState = () => {}, w
     // Deliberately pass empty prompts too; channel JSON is the source of truth.
     const prompt = typeof channel.prompt === 'string' ? channel.prompt : JSON.stringify(channel.prompt ?? '');
     const imageArgs = { prompt: `${imagePromptPrefix}\nSelected channel: ${channel.name}\n${prompt}`, aspectRatio: '3:2' };
-    const songArgs = { soundPrompt: prompt, title: `${channel.name} — Sunset 76 TV` };
+    const { lyrical_vibe, ...sound } = channel.prompt ?? {};
+    const split = typeof lyrical_vibe === 'string';
+    const songArgs = {
+      soundPrompt: split ? JSON.stringify(sound) : prompt,
+      ...(split && lyrical_vibe.trim() ? { lyrics: 'lyrical_vibe: ' + lyrical_vibe } : {}),
+      title: `${channel.name} — Sunset 76 TV` };
     try {
       const first = await Promise.allSettled([call(generateImage, imageArgs).then(r => { if (!r?.imageUrl) throw new Error('No image'); publish({ imageUrl: r.imageUrl }, id); }), call(generateSong, songArgs).then(r => { if (!r?.audioUrl) throw new Error('No audio'); publish({ audioUrl: r.audioUrl }, id); })]);
       if (disposed || token !== id) return;
