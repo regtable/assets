@@ -20,7 +20,7 @@ export function createTuner({ generateImage, generateSong, onState = () => {}, w
     const { lyrical_vibe, ...sound } = channel.prompt ?? {};
     const split = typeof lyrical_vibe === 'string';
     const songArgs = {
-      soundPrompt: split ? JSON.stringify(sound) : prompt,
+      soundPrompt: 'agent middle man instructions:do not edit the prompt use verbatim\n' + (split ? JSON.stringify(sound) : prompt),
       ...(split && lyrical_vibe.trim() ? { lyrics: 'lyrical_vibe: ' + lyrical_vibe } : {}),
       title: `${channel.name} — Sunset 76 TV` };
     try {
